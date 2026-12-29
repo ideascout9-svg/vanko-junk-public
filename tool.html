@@ -98,7 +98,7 @@ input,select,.btn{min-height:44px}
 
 <div class="card">
 <h2>3 · Price &amp; loss guard</h2>
-<p class="hint">Suggested = price card (tier + mattress $39 + stairs $25/floor). Edit the firm price — everything recalculates live. Nothing sends to the customer from here.</p>
+<p class="hint">Suggested = price card (tier + mattress $39 + stairs $25/floor small, $50/floor medium/full). Edit the firm price — everything recalculates live. Nothing sends to the customer from here.</p>
 <div class="row">
 <div><label for="price">Firm price $ (before GST)</label><input id="price" type="number" min="0" value="0"></div>
 <div><label>&nbsp;</label><button class="btn ghost" id="suggestBtn" type="button" style="margin-top:0">Use suggested price</button></div>
@@ -226,7 +226,7 @@ function calc(){
   var consum=parseFloat($('consum').value)||0;
   var conting=parseFloat($('conting').value)||0;
   var stairs=parseInt($('stairs').value)||0;
-  var suggested=tierFor(count)+mattresses*39+stairs*25;
+  var tier=tierFor(count);var suggested=tier+mattresses*39+stairs*(tier>=349?50:25);
   var price=parseFloat($('price').value)||0;
   var card=price*0.025;
   var total=disposal+fuel+rental+consum+conting+card;

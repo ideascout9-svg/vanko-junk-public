@@ -220,7 +220,7 @@ footer a{display:inline-block;padding:12px 0}
 <div><label class="f" for="building">Building type</label><select id="building"><option value="">Select…</option><option>House</option><option>Townhouse</option><option>Condo / apartment</option><option>Office / commercial</option><option>Garage / storage</option></select></div>
 <div><label class="f" for="floor">Floor</label><select id="floor"><option value="">Select…</option><option value="0">Ground / basement</option><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="5">5th or higher</option></select></div>
 <div><label class="f" for="elevator">Elevator?</label><select id="elevator"><option value="">Select…</option><option value="yes">Yes, elevator</option><option value="no">No elevator — stairs</option><option value="na">Not needed (ground)</option></select></div>
-<div id="stairsWrap" hidden><label class="f" for="stairs">Stair floors to carry (+$25 each)</label><input type="number" id="stairs" min="0" max="10" value="1"></div>
+<div id="stairsWrap" hidden><label class="f" for="stairs">Stair floors to carry ($25/floor small, $50/floor medium/full)</label><input type="number" id="stairs" min="0" max="10" value="1"></div>
 <div><label class="f" for="parking">Truck parking</label><select id="parking"><option value="">Select…</option><option>Driveway</option><option>Street parking</option><option>Loading dock / parkade</option><option>Tight / permit needed</option></select></div>
 <div><label class="f" for="carry">Carry distance</label><select id="carry"><option value="">Select…</option><option>Under 15 m</option><option>15–40 m</option><option>Over 40 m / long hallway</option></select></div>
 <div><label class="f" for="date">Preferred date</label><input type="date" id="date"></div>
@@ -374,7 +374,7 @@ var names=selected(),count=0,mattresses=0,manual=[],cleanout=false;
 names.forEach(function(n){var d=ITEMS[n];if(d.manual)manual.push(n);if(d.cleanout)cleanout=true;count+=d.qty*d.count;if(d.mattress)mattresses+=d.qty});
 var t=tier(count,cleanout);
 var stairs=($("elevator").value==="no")?Math.max(0,parseInt($("stairs").value)||0):0;
-var mattressFee=mattresses*39,stairsFee=stairs*25,subtotal=t.base+mattressFee+stairsFee,gst=subtotal*0.05,total=subtotal+gst;
+var mattressFee=mattresses*39,stairsRate=(t.base>=349?50:25),stairsFee=stairs*stairsRate,subtotal=t.base+mattressFee+stairsFee,gst=subtotal*0.05,total=subtotal+gst;
 var hazards=Array.prototype.filter.call($("hazards").querySelectorAll("input:checked"),function(i){return i.value}).map(function(i){return i.value});
 var clearPhoto=photos.some(function(p){return p.status==="clear"});
 var accessDone=!!($("city").value&&$("building").value&&$("floor").value!==""&&$("elevator").value&&$("parking").value&&$("carry").value);
@@ -386,7 +386,7 @@ if(!accessDone)missing.push("finish the access details");
 var email=$("email").value.trim(),emailValid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 if(!email)missing.push("add your email so we can send you the quote");else if(!emailValid)missing.push("enter a valid email so we can send you the quote");
 var firm=names.length>0&&clearPhoto&&$("confirm").checked&&accessDone&&emailValid&&!manual.length&&!hazards.length;
-return{email:email,emailValid:emailValid,names:names,count:count,mattresses:mattresses,manual:manual,cleanout:cleanout,tier:t,stairs:stairs,mattressFee:mattressFee,stairsFee:stairsFee,subtotal:subtotal,gst:gst,total:total,hazards:hazards,clearPhoto:clearPhoto,accessDone:accessDone,missing:missing,firm:firm};
+return{email:email,emailValid:emailValid,names:names,count:count,mattresses:mattresses,manual:manual,cleanout:cleanout,tier:t,stairs:stairs,mattressFee:mattressFee,stairsFee:stairsFee,stairsRate:stairsRate,subtotal:subtotal,gst:gst,total:total,hazards:hazards,clearPhoto:clearPhoto,accessDone:accessDone,missing:missing,firm:firm};
 }
 function mailto(q,firm){
 var lines=[firm?"Hi VANKO JUNK, I'd like to book at my firm price.":"Hi VANKO JUNK, please confirm my firm price from the attached photos.","","Items:"];
@@ -411,7 +411,7 @@ var rows="";
 if(q.subtotal>0){
 rows+="<div><span>"+q.tier.label+"</span><span>"+money(q.tier.base)+"</span></div>";
 if(q.mattressFee)rows+="<div><span>Mattress disposal × "+q.mattresses+"</span><span>"+money(q.mattressFee)+"</span></div>";
-if(q.stairsFee)rows+="<div><span>Stairs × "+q.stairs+" floor(s)</span><span>"+money(q.stairsFee)+"</span></div>";
+if(q.stairsFee)rows+="<div><span>Stairs × "+q.stairs+" floor(s) @ $"+q.stairsRate+"</span><span>"+money(q.stairsFee)+"</span></div>";
 rows+="<div><span>Subtotal</span><span>"+money(q.subtotal)+"</span></div>";
 rows+="<div><span>GST (5%)</span><span>"+money2(q.gst)+"</span></div>";
 rows+='<div class="tot"><span>Total</span><span>'+money2(q.total)+"</span></div>";
