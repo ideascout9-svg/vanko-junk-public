@@ -8,6 +8,7 @@
 <meta property="og:title" content="VANKO JUNK — Junk Removal Metro Vancouver">
 <meta property="og:description" content="From $99. Pick your items, add a clear photo, get a firm price instantly — before we come, not at your door.">
 <meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"VANKO JUNK","description":"Junk removal in Metro Vancouver. Firm price from photos before arrival.","email":"vankojunk@gmail.com","areaServed":"Metro Vancouver","priceRange":"$99-$499"}
 </script>
@@ -18,78 +19,161 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1060px;margin:0 auto;padding:0 24px;width:100%}
-header{background:var(--ink);color:#fff}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.logo{font-family:var(--cond);font-weight:700;font-size:30px;white-space:nowrap;letter-spacing:.02em;text-decoration:none;text-transform:uppercase}
-.logo b{color:var(--yellow)}
+/* header + logo */
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:42px;height:42px;flex:none;display:block}
+.logo .word{font-family:var(--cond);font-weight:700;font-size:31px;white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.logo .word b{color:var(--yellow)}
+.hbar .right{display:flex;align-items:center;gap:18px}
 .hbar a.mail{font-size:14px;font-weight:600;text-decoration:none;opacity:.85}
 .hbar a.mail:hover{opacity:1;color:var(--yellow)}
-main{flex:1;display:flex;align-items:center;padding:64px 0 72px}
+/* nav dropdown */
+.menu-wrap{position:relative}
+.menu-btn{display:inline-flex;align-items:center;gap:9px;background:transparent;color:#fff;border:2px solid #3d3d38;border-radius:99px;padding:9px 18px;font:700 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.menu-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.menu-btn .chev{transition:transform .25s}
+.menu-wrap.open .menu-btn{border-color:var(--yellow);color:var(--yellow)}
+.menu-wrap.open .chev{transform:rotate(180deg)}
+.menu-panel{position:absolute;right:0;top:calc(100% + 14px);width:264px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--yellow);opacity:0;transform:translateY(-10px);visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s}
+.menu-wrap.open .menu-panel{opacity:1;transform:none;visibility:visible}
+.menu-panel a{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;font-weight:700;font-size:16px;text-decoration:none;border-bottom:1px solid #e7e2d4;transition:background .15s,padding-left .15s}
+.menu-panel a:last-child{border-bottom:none}
+.menu-panel a:hover{background:var(--yellow);padding-left:24px}
+.menu-panel a .arr{font-family:var(--cond);font-size:20px}
+/* hero */
+main{flex:1;display:flex;align-items:center;padding:56px 0 64px;position:relative;overflow:hidden}
+.ghost{position:absolute;right:-14px;bottom:-34px;font-family:var(--cond);font-weight:700;font-size:clamp(170px,27vw,350px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(17,17,16,.16);pointer-events:none;text-transform:uppercase;user-select:none;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-36px)}}
+main .wrap{position:relative;z-index:1}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.24s}.d4{animation-delay:.34s}.d5{animation-delay:.44s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px}
-.kicker span{background:var(--yellow);padding:3px 8px}
-h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(54px,9vw,118px);line-height:.92;letter-spacing:.005em}
+.kicker span{background:var(--yellow);padding:3px 8px;white-space:nowrap}
+h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(52px,8.2vw,104px);line-height:.92;letter-spacing:.005em}
 h1 .hl{background:var(--yellow);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lede{margin-top:26px;font-size:19px;max-width:36rem;color:#2c2a24}
-.prices{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border:3px solid var(--ink);background:#fff;max-width:820px}
-.prices>div{flex:1 1 160px;padding:18px 20px;border-right:2px solid var(--ink)}
+/* price ticket */
+.prices{display:flex;flex-wrap:wrap;margin-top:46px;border:3px solid var(--ink);background:#fff;max-width:840px;box-shadow:10px 10px 0 var(--ink);transform:rotate(-.6deg);transition:transform .3s,box-shadow .3s}
+.prices:hover{transform:rotate(0) translateY(-4px);box-shadow:14px 16px 0 var(--ink)}
+.prices>div{flex:1 1 160px;padding:18px 20px;border-right:2px solid var(--ink);transition:background .18s}
 .prices>div:last-child{border-right:none}
-.prices .amt{font-family:var(--cond);font-weight:700;font-size:44px;line-height:1}
+.prices>div:hover{background:var(--yellow)}
+.prices .amt{font-family:var(--cond);font-weight:700;font-size:46px;line-height:1}
 .prices .lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-top:6px}
-.fine{margin-top:12px;font-size:13.5px;color:var(--grey);font-weight:600}
-.how{margin-top:40px;font-size:17px;line-height:1.9;font-weight:600}
-.how b{font-family:var(--cond);font-size:20px;background:var(--ink);color:var(--yellow);padding:1px 9px;margin-right:10px}
-.cta{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-block;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);padding:18px 38px;font:800 18px var(--sans);text-decoration:none;text-transform:uppercase;letter-spacing:.04em;box-shadow:8px 8px 0 var(--ink)}
-.btn:hover{background:var(--ink);color:var(--yellow)}
+.prices>div:hover .lbl{color:var(--ink)}
+.fine{margin-top:14px;font-size:13.5px;color:var(--grey);font-weight:600}
+.how{margin-top:38px;font-size:17px;line-height:2;font-weight:600}
+.how b{display:inline-block;font-family:var(--cond);font-size:20px;background:var(--ink);color:var(--yellow);padding:0 10px;margin-right:12px;line-height:1.5}
+.cta{margin-top:42px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);padding:18px 36px;font:800 18px var(--sans);text-decoration:none;text-transform:uppercase;letter-spacing:.04em;box-shadow:8px 8px 0 var(--ink);transition:transform .18s,box-shadow .18s,background .18s,color .18s}
+.btn .arr{font-family:var(--cond);font-size:24px;line-height:1;transition:transform .18s}
+.btn:hover{background:var(--ink);color:var(--yellow);transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
 .cta-note{font-size:14.5px;color:var(--grey);font-weight:600}
+/* marquee */
+.marquee{background:var(--yellow);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;padding:11px 0}
+.marquee .track{display:flex;width:max-content;animation:scroll 26s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:var(--cond);font-weight:700;font-size:23px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;padding-right:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
 footer{background:var(--ink);color:#cfcab9;padding:30px 0 36px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;font-size:14px}
-footer .logo{color:#fff;font-size:24px}
-footer a{color:var(--yellow);font-weight:700;text-decoration:none}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;font-size:14px}
+footer .logo .word{color:#fff;font-size:24px}
+footer .logo svg{width:34px;height:34px}
+footer a.mail{color:var(--yellow);font-weight:700;text-decoration:none}
 @media(max-width:640px){
-.logo{font-size:22px}.hbar a.mail{font-size:12.5px}
-main{padding:44px 0 56px}
+.kicker{font-size:11.5px;letter-spacing:.15em}
+.logo .word{font-size:23px}.logo svg{width:34px;height:34px}
+.hbar a.mail{display:none}
+main{padding:42px 0 54px}
 .prices>div{flex:1 1 42%;border-bottom:2px solid var(--ink)}
 .prices>div:nth-child(2){border-right:none}
 .prices>div:nth-child(3),.prices>div:nth-child(4){border-bottom:none}
-.btn{width:100%;text-align:center}
+.btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+.rise,.ghost,.marquee .track{animation:none}
+.prices,.btn,.menu-panel{transition:none}
 }
 </style>
 </head>
 <body>
 <header><div class="wrap hbar">
-<span class="logo">Vanko <b>Junk!</b></span>
+<a class="logo" href="index.html" aria-label="VANKO JUNK home">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#111110"/><polygon points="4,10 18,10 26,36 34,10 48,10 32,54 20,54" fill="#ffd400"/><rect x="51" y="10" width="7" height="30" fill="#ffd400"/><circle cx="54.5" cy="49" r="4" fill="#ffd400"/></svg>
+<span class="word">Vanko <b>Junk!</b></span>
+</a>
+<div class="right">
 <a class="mail" href="mailto:vankojunk@gmail.com">vankojunk@gmail.com</a>
+<div class="menu-wrap" id="navMenu">
+<button class="menu-btn" id="navBtn" aria-haspopup="true" aria-expanded="false">Menu
+<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
+</button>
+<nav class="menu-panel" aria-label="Site">
+<a href="index.html">Home <span class="arr">&rarr;</span></a>
+<a href="quote.html">Get a quote <span class="arr">&rarr;</span></a>
+<a href="#prices">Prices <span class="arr">&rarr;</span></a>
+<a href="mailto:vankojunk@gmail.com">Email us <span class="arr">&rarr;</span></a>
+</nav>
+</div>
+</div>
 </div></header>
 
-<main><div class="wrap">
-<p class="kicker"><span>Junk removal · Metro Vancouver</span></p>
-<h1>Pick it. Snap it.<br><span class="hl">Price locked.</span></h1>
-<p class="lede">Select what you have, add a clear photo, and get a firm price on the spot — before we come, not at your door. We carry it out from inside and haul it away.</p>
+<main>
+<div class="ghost" aria-hidden="true">Gone!</div>
+<div class="wrap">
+<p class="kicker rise"><span>Junk removal · Metro Vancouver</span></p>
+<h1 class="rise d1">Pick it. Snap it.<br><span class="hl">Price locked.</span></h1>
+<p class="lede rise d2">Select what you have, add a clear photo, and get a firm price on the spot — before we come, not at your door. We carry it out from inside and haul it away.</p>
 
-<div class="prices" aria-label="Flat load pricing">
+<div class="prices rise d3" id="prices" aria-label="Flat load pricing">
 <div><div class="amt">$99</div><div class="lbl">Single large item</div></div>
 <div><div class="amt">$199</div><div class="lbl">Small load · up to 6</div></div>
 <div><div class="amt">$349</div><div class="lbl">Medium load · up to 12</div></div>
 <div><div class="amt">$499</div><div class="lbl">Full load / cleanout</div></div>
 </div>
-<p class="fine">Mattress +$39 each · stairs without elevator +$25/floor · plus GST. Lower written quote? We beat it by 10%.</p>
+<p class="fine rise d3">Mattress +$39 each · stairs without elevator +$25/floor · plus GST. Lower written quote? We beat it by 10%.</p>
 
-<p class="how">
+<p class="how rise d4">
 <b>1</b>Pick your items<br>
 <b>2</b>Add a clear photo<br>
 <b>3</b>Firm price instantly — pay after the job
 </p>
 
-<div class="cta">
-<a class="btn" href="quote.html">Get my quote</a>
+<div class="cta rise d5">
+<a class="btn" href="quote.html">Get my quote <span class="arr">&rarr;</span></a>
 <span class="cta-note">Two minutes · no payment to get your price</span>
 </div>
 </div></main>
 
+<div class="marquee" aria-hidden="true"><div class="track">
+<span>Coquitlam / Port Coquitlam / Port Moody / Burnaby / Vancouver / New Westminster / Surrey / Richmond / Langley / Maple Ridge / North Vancouver / Sofas / Mattresses / Fridges / Cleanouts /&nbsp;</span>
+<span>Coquitlam / Port Coquitlam / Port Moody / Burnaby / Vancouver / New Westminster / Surrey / Richmond / Langley / Maple Ridge / North Vancouver / Sofas / Mattresses / Fridges / Cleanouts /&nbsp;</span>
+</div></div>
+
 <footer><div class="wrap">
-<span class="logo">Vanko <b>Junk!</b></span>
-<span>Serving Metro Vancouver · <a href="mailto:vankojunk@gmail.com">vankojunk@gmail.com</a></span>
+<a class="logo" href="index.html" aria-label="VANKO JUNK home">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#111110"/><polygon points="4,10 18,10 26,36 34,10 48,10 32,54 20,54" fill="#ffd400"/><rect x="51" y="10" width="7" height="30" fill="#ffd400"/><circle cx="54.5" cy="49" r="4" fill="#ffd400"/></svg>
+<span class="word">Vanko <b>Junk!</b></span>
+</a>
+<span>Serving Metro Vancouver · <a class="mail" href="mailto:vankojunk@gmail.com">vankojunk@gmail.com</a></span>
 </div></footer>
+
+<script>
+"use strict";
+(function(){
+var wrap=document.getElementById("navMenu"),btn=document.getElementById("navBtn");
+function set(open){wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",open?"true":"false")}
+btn.addEventListener("click",function(e){e.stopPropagation();set(!wrap.classList.contains("open"))});
+document.addEventListener("click",function(e){if(!wrap.contains(e.target))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&wrap.classList.contains("open")){set(false);btn.focus()}});
+wrap.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
+if(new URLSearchParams(location.search).get("menu")==="open")set(true);
+})();
+</script>
 </body>
 </html>
