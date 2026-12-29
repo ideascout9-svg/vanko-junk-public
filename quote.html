@@ -526,18 +526,6 @@ return q;
 $("elevator").addEventListener("change",function(){var no=$("elevator").value==="no";$("stairsWrap").hidden=!no;if(no){var f=parseInt($("floor").value)||0;$("stairs").value=Math.max(1,f-1||1)}update()});
 Array.prototype.forEach.call($("hazards").querySelectorAll("input"),function(i){i.addEventListener("change",function(){i.closest(".haz").classList.toggle("on",i.checked);update()})});
 renderTabs();renderPanel();update();
-(function(){
-var t=new URLSearchParams(location.search).get("test");if(!t)return;
-ITEMS["Sofa (3-seat)"].qty=1;ITEMS["Mattress — double / queen"].qty=1;ITEMS["Boxes (each)"].qty=4;
-if(t==="manual")ITEMS["Renovation debris"].qty=1;
-$("city").value="Coquitlam";$("building").value="Condo / apartment";$("floor").value="3";
-$("elevator").value="yes";$("parking").value="Loading dock / parkade";$("carry").value="15–40 m";
-$("name").value="Test";$("mobile").value="604-000-0000";if(t!=="noemail")$("email").value="test@gmail.com";$("confirm").checked=true;
-if(t==="hazard"){$("hazards").querySelector("input").checked=true}
-photos.push({name:"test-photo",url:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200'%3E%3Crect width='1600' height='1200' fill='%23ffd400'/%3E%3C/svg%3E",w:1600,h:1200,status:t==="unclear"?"bad":"clear",label:t==="unclear"?"Too dark — add light":"Clear ✓"});
-renderTabs();renderPanel();renderPhotos();update();
-if(t==="dropdown")setCat(true);
-})();
 </script>
 </body>
 </html>
