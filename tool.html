@@ -132,6 +132,19 @@ textarea{min-height:170px}
 <div class="stat"><div class="v" id="checkState">0/0 seen</div><div class="l">Quoted items seen</div></div>
 </div>
 <p class="small">After the job: record actual scale weight, disposal cost, hours and distance from the receipt — correct the item ranges here so the next quote is sharper.</p>
+
+<div class="card">
+<h2>6 · Receipt — give to customer</h2>
+<p class="hint">Built from the same items + approved extras above. Add deposit paid and payment method, then copy/send or print.</p>
+<div class="row">
+<div><label for="depositPaid">Deposit already paid $</label><input id="depositPaid" type="number" min="0" value="50"></div>
+<div><label for="payMethod">Paid by</label><select id="payMethod"><option>Card</option><option>E-transfer</option><option>Cash</option><option>Debit</option></select></div>
+</div>
+<label for="receipt">Receipt</label><textarea id="receipt" readonly></textarea>
+<button class="btn" id="copyReceiptBtn" type="button">Copy receipt</button>
+<button class="btn ghost" id="printReceiptBtn" type="button">Print / save PDF</button>
+<span class="small" id="receiptCopied"></span>
+</div>
 <button class="btn ghost" id="resetBtn" type="button">Reset for next quote</button>
 </div>
 
@@ -240,7 +253,7 @@ function calc(){
     ok.textContent='✅ Healthy: '+money(remaining)+' remaining ('+money(remaining/people)+' each) before labour value, tax and insurance.';}
   else{warn.style.display='none';ok.style.display='none'}
   renderChecklist(price);
-  renderMsg(price,mattresses,stairs);
+  renderMsg(price,mattresses,stairs);renderReceipt(price);
   save();
   return{suggested:suggested};
 }
@@ -297,9 +310,21 @@ function renderMsg(price,mattresses,stairs){
 'Found a lower written quote? Send it to us and we beat it by 10%. This quote is valid for '+($('validDays').value||7)+' days.\n\n'+
 '— VANKO JUNK\nvankojunk@gmail.com';
 }
+
+function renderReceipt(price){
+  var extraTotal=extras.filter(function(e){return e.approved}).reduce(function(s,e){return s+e.price},0);
+  var subtotal=price+extraTotal, gst=Math.round(subtotal*0.05*100)/100, total=subtotal+gst;
+  var deposit=parseFloat($('depositPaid').value)||0, balance=Math.max(0,total-deposit);
+  var lines=items.map(function(it){return '• '+it.name+(it.qty>1?' × '+it.qty:'')});
+  extras.filter(function(e){return e.approved}).forEach(function(e){lines.push('• EXTRA (approved on site): '+e.name+' — '+money(e.price))});
+  var d=new Date(), date=d.toLocaleDateString('en-CA');
+  $('receipt').value='VANKO JUNK — RECEIPT\nJunk Removal · Metro Vancouver\nvankojunk@gmail.com\n'+
+  'Date: '+date+'\nCustomer: '+($('custName').value.trim()||'—')+'\nCity: '+($('city').value||'—')+'\n\nItems removed:\n'+(lines.join('\n')||'• —')+'\n\n'+
+  'Subtotal: '+money(subtotal)+'\nGST (5%): $'+gst.toFixed(2)+'\nTotal: $'+total.toFixed(2)+'\nDeposit paid: '+money(deposit)+'\nBalance paid ('+$('payMethod').value+'): $'+balance.toFixed(2)+'\n\nPaid in full. Thank you!\nSend a photo. Get a firm price. Gone.';
+}
 function save(){
   try{localStorage.setItem('vanko-tool',JSON.stringify({items:items,extras:extras,seen:seen,
-    fields:['city','distance','stairs','fuelRate','rental','consum','conting','people','price','custName','window','validDays'].reduce(function(o,id){o[id]=$(id).value;return o},{})}))}catch(e){}
+    fields:['depositPaid','payMethod','city','distance','stairs','fuelRate','rental','consum','conting','people','price','custName','window','validDays'].reduce(function(o,id){o[id]=$(id).value;return o},{})}))}catch(e){}
 }
 function load(){
   try{var s=JSON.parse(localStorage.getItem('vanko-tool'));if(!s)return;
@@ -333,12 +358,21 @@ $('copyBtn').addEventListener('click',function(){
   $('copied').textContent='Copied ✓';
   setTimeout(function(){$('copied').textContent=''},2500);
 });
+
+$('copyReceiptBtn').addEventListener('click',function(){
+  $('receipt').select();
+  if(navigator.clipboard)navigator.clipboard.writeText($('receipt').value);else document.execCommand('copy');
+  $('receiptCopied').textContent='Copied ✓';setTimeout(function(){$('receiptCopied').textContent=''},2500);
+});
+$('printReceiptBtn').addEventListener('click',function(){
+  var w=window.open('','_blank');w.document.write('<pre style="font:16px monospace;white-space:pre-wrap">'+$('receipt').value.replace(/</g,'&lt;')+'</pre>');w.document.close();w.print();
+});
 $('resetBtn').addEventListener('click',function(){
   if(!confirm('Clear this quote and start fresh?'))return;
   items=[];extras=[];seen={};$('price').value=0;$('custName').value='';$('window').value='';
   localStorage.removeItem('vanko-tool');renderItems();calc();
 });
-['city','distance','stairs','fuelRate','rental','consum','conting','people','hours','price','custName','window','validDays'].forEach(function(id){
+['depositPaid','payMethod','city','distance','stairs','fuelRate','rental','consum','conting','people','hours','price','custName','window','validDays'].forEach(function(id){
   $(id).addEventListener('input',calc);
 });
 load();renderItems();calc();
