@@ -14,8 +14,11 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"VANKO JUNK","description":"Junk removal in Metro Vancouver. Firm price from photos before arrival.","email":"quote@vankojunk.ca","url":"https://vankojunk.ca/","areaServed":"Metro Vancouver","priceRange":"$99-$499"}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111110;--paper:#f5f2ea;--paper2:#ede8dc;--yellow:#ffd400;--grey:#5c594f;--ok:#0c6b34;--warn:#9a4a00;--bad:#a11212;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--cond:"Arial Narrow","HelveticaNeue-CondensedBold","Roboto Condensed",Impact,sans-serif}
+:root{--ink:#111110;--paper:#f5f2ea;--paper2:#ede8dc;--yellow:#ffd400;--grey:#5c594f;--ok:#0c6b34;--warn:#9a4a00;--bad:#a11212;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--cond:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -26,7 +29,7 @@ header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
 .logo svg{width:42px;height:42px;flex:none;display:block}
-.logo .word{font-family:var(--cond);font-weight:700;font-size:31px;white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.logo .word{font-family:var(--cond);font-weight:800;font-size:26px;white-space:nowrap;letter-spacing:-.01em;text-transform:uppercase;line-height:1}
 .logo .word b{color:var(--yellow)}
 .hbar .right{display:flex;align-items:center;gap:18px}
 .hbar a.mail{font-size:14px;font-weight:600;text-decoration:none;opacity:.85}
@@ -526,6 +529,9 @@ if(!email)missing.push("add your email so we can send you the quote");else if(!e
 var firm=names.length>0&&clearPhoto&&$("confirm").checked&&accessDone&&emailValid&&!manual.length&&!hazards.length;
 return{email:email,emailValid:emailValid,names:names,count:count,mattresses:mattresses,manual:manual,cleanout:cleanout,tier:t,stairs:stairs,mattressFee:mattressFee,stairsFee:stairsFee,stairsRate:stairsRate,subtotal:subtotal,gst:gst,total:total,hazards:hazards,clearPhoto:clearPhoto,accessDone:accessDone,missing:missing,firm:firm};
 }
+function quoteCode(q){var items={};q.names.forEach(function(n){items[n]=ITEMS[n].qty});
+var p={v:1,name:$("name").value.trim(),mobile:$("mobile").value.trim(),email:q.email,city:$("city").value,date:$("date").value,stairs:q.stairs,notes:($("building").value||"")+" floor "+($("floor").value||"")+" elevator "+($("elevator").value||"")+" parking "+($("parking").value||"")+" carry "+($("carry").value||""),items:items,custom:[],override:"",total:q.total};
+return "VJ1."+btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function mailto(q,firm){
 var lines=[firm?"Hi VANKO JUNK, I'd like to book at my firm price.":"Hi VANKO JUNK, please confirm my firm price from the attached photos.","","Items:"];
 q.names.forEach(function(n){lines.push("- "+n+" x "+ITEMS[n].qty)});
@@ -538,7 +544,7 @@ lines.push("Parking: "+($("parking").value||"-")+" · Carry: "+($("carry").value
 lines.push("Preferred date: "+($("date").value||"-")+" · "+($("urgency").value||"-"));
 if(q.hazards.length)lines.push("HAZARD flagged: "+q.hazards.join(", "));
 if(q.manual.length)lines.push("Manual-review items: "+q.manual.join(", "));
-lines.push("","Name: "+($("name").value||"-"),"Mobile: "+($("mobile").value||"-"),"Email: "+(q.email||"-"),"","(Photos attached — please attach the same photos you added on the site. You are cc\u2019d on this email so you keep a copy of your quote.)");
+lines.push("","Quote code (for our team): "+quoteCode(q),"","Name: "+($("name").value||"-"),"Mobile: "+($("mobile").value||"-"),"Email: "+(q.email||"-"),"","(Photos attached — please attach the same photos you added on the site. You are cc\u2019d on this email so you keep a copy of your quote.)");
 var subject=(firm?"Booking — firm price "+money2(q.total):"Quote request")+" — VANKO JUNK";
 return "mailto:quote@vankojunk.ca?"+(q.emailValid?"cc="+encodeURIComponent(q.email)+"&":"")+"subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
 }

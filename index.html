@@ -15,8 +15,11 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"VANKO JUNK","description":"Junk removal in Metro Vancouver. Firm price from photos before arrival.","email":"quote@vankojunk.ca","url":"https://vankojunk.ca/","areaServed":"Metro Vancouver","priceRange":"$99-$499"}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111110;--paper:#f5f2ea;--yellow:#ffd400;--grey:#5c594f;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--cond:"Arial Narrow","HelveticaNeue-CondensedBold","Roboto Condensed",Impact,sans-serif}
+:root{--ink:#111110;--paper:#f5f2ea;--yellow:#ffd400;--grey:#5c594f;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--cond:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
 a{color:inherit}
@@ -27,7 +30,7 @@ header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
 .logo svg{width:42px;height:42px;flex:none;display:block}
-.logo .word{font-family:var(--cond);font-weight:700;font-size:31px;white-space:nowrap;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.logo .word{font-family:var(--cond);font-weight:800;font-size:26px;white-space:nowrap;letter-spacing:-.01em;text-transform:uppercase;line-height:1}
 .logo .word b{color:var(--yellow)}
 .hbar .right{display:flex;align-items:center;gap:18px}
 .hbar a.mail{font-size:14px;font-weight:600;text-decoration:none;opacity:.85}
@@ -55,7 +58,7 @@ main .wrap{position:relative;z-index:1}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px}
 .kicker span{background:var(--yellow);padding:3px 8px;white-space:nowrap}
-h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(52px,8.2vw,104px);line-height:.92;letter-spacing:.005em}
+h1{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.02em}
 h1 .hl{background:var(--yellow);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lede{margin-top:26px;font-size:19px;max-width:36rem;color:#2c2a24}
 /* price ticket */
@@ -195,7 +198,7 @@ h1,h1 .hl{color:var(--txt);background:none}
 .btn:hover{background:linear-gradient(#000,#000) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#fff}
 .marquee{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mut)}
 /* city-rgb 2026-12-29: subtle RGB gradient text on city marquee only */
-.marquee span{background:linear-gradient(90deg,#c94f4f,#d98a3d,#b8a62e,#4f9e5f,#3d7fc4,#7a5fc0,#c04f8a,#c94f4f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:rgbflow 9s linear infinite}
+.marquee .track{gap:10px;padding-right:10px}.marquee span{color:var(--ink);-webkit-text-fill-color:var(--ink);background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#ff5a5a,#ffb84d,#f7e463,#5ad06e,#4db8ff,#8a6bff,#ff5ab0) border-box;border:1.5px solid transparent;border-radius:999px;padding:7px 16px;font-size:14px;letter-spacing:.14em}
 @media(max-width:640px){.prices>div{border-bottom:1px solid var(--line)}}
 
 /* Trust lines 2026-12-29: playbook promises, simple list */
@@ -269,10 +272,7 @@ h1,h1 .hl{color:var(--txt);background:none}
 </div>
 </div></main>
 
-<div class="marquee" aria-hidden="true"><div class="track">
-<span>Coquitlam / Port Coquitlam / Port Moody / Burnaby / Vancouver / New Westminster / Surrey / Richmond / Langley / Maple Ridge / North Vancouver / Sofas / Mattresses / Fridges / Cleanouts /&nbsp;</span>
-<span>Coquitlam / Port Coquitlam / Port Moody / Burnaby / Vancouver / New Westminster / Surrey / Richmond / Langley / Maple Ridge / North Vancouver / Sofas / Mattresses / Fridges / Cleanouts /&nbsp;</span>
-</div></div>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Coquitlam</span><span>Port Coquitlam</span><span>Port Moody</span><span>Burnaby</span><span>Vancouver</span><span>New Westminster</span><span>Surrey</span><span>Richmond</span><span>Langley</span><span>Maple Ridge</span><span>North Vancouver</span><span>Sofas</span><span>Mattresses</span><span>Fridges</span><span>Cleanouts</span><span>Coquitlam</span><span>Port Coquitlam</span><span>Port Moody</span><span>Burnaby</span><span>Vancouver</span><span>New Westminster</span><span>Surrey</span><span>Richmond</span><span>Langley</span><span>Maple Ridge</span><span>North Vancouver</span><span>Sofas</span><span>Mattresses</span><span>Fridges</span><span>Cleanouts</span></div></div>
 
 <footer><div class="wrap">
 <a class="logo" href="index.html" aria-label="VANKO JUNK home">
