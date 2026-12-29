@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VANKO JUNK — Owner Quote Tool</title>
+<link rel="icon" href="/assets/logo.png">
+<style>
+:root{--y:#ffc900;--k:#0a0a0a;--g:#f4f4f2;--mut:#555;--red:#c0392b;--grn:#1e7d32}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--g);color:#111;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--k);color:#fff;padding:14px 0}
+.brand{font-weight:900;font-size:22px}.brand span{color:var(--y)}
+header p{color:#bbb;font-size:13.5px}
+.card{background:#fff;border:2px solid #111;border-radius:16px;box-shadow:5px 5px 0 var(--y);padding:20px;margin:18px 0}
+h2{font-size:21px;font-weight:900;margin-bottom:6px}
+.hint{color:var(--mut);font-size:14px;margin-bottom:14px}
+label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1.5px solid #bbb;border-radius:9px;font:inherit;font-size:15.5px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--y);color:#000;font-weight:900;border:0;border-radius:999px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:14px}
+.btn.ghost{background:#fff;border:2px solid #111}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5e5e0;vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+td input{padding:6px;font-size:14.5px}
+.qty{width:64px!important}
+.del{background:none;border:0;color:var(--red);font-weight:900;font-size:17px;cursor:pointer}
+.tag{display:inline-block;background:var(--k);color:var(--y);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--k);color:#eee;border-radius:14px;padding:14px}
+.stat .v{font-size:27px;font-weight:900;color:var(--y)}
+.stat .l{font-size:12.5px;color:#bbb;text-transform:uppercase;letter-spacing:.4px}
+#warn{display:none;background:#fdecea;border:2px solid var(--red);color:#7b1d12;border-radius:12px;padding:14px;font-weight:700;margin-top:14px}
+#ok{display:none;background:#e8f5e9;border:2px solid var(--grn);color:#14532d;border-radius:12px;padding:14px;font-weight:700;margin-top:14px}
+textarea{min-height:170px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eee;font-weight:600}
+.check input{width:auto;transform:scale(1.3);margin-top:3px}
+.check.done span{text-decoration:line-through;color:var(--mut)}
+.small{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">VANKO <span>JUNK!</span> — Owner Quote Tool</div>
+<p>Internal only. Weight ranges, disposal routing, costs, loss guard, on-site checklist, customer message. Saved on this device only.</p>
+</div></header>
+<div class="wrap">
+
+<div class="card">
+<h2>1 · Items</h2>
+<p class="hint">Add everything in the photos. Weight = typical range from manufacturer/retail specs — disposal sites weigh the truck, so quote on the heavy end.</p>
+<div class="row">
+<div><label for="picker">Item</label><select id="picker"></select></div>
+<div><label for="pickQty">Qty</label><input id="pickQty" type="number" min="1" value="1"></div>
+</div>
+<button class="btn" id="addBtn" type="button">+ Add item</button>
+<button class="btn ghost" id="customBtn" type="button">+ Custom / unknown item</button>
+<table id="itemsTbl"><thead><tr><th>Item</th><th>Qty</th><th>Weight range</th><th>Stream → disposal</th><th>Dismantle</th><th></th></tr></thead><tbody></tbody></table>
+<div class="big">
+<div class="stat"><div class="v" id="wRange">0 kg</div><div class="l">Est. total weight</div></div>
+<div class="stat"><div class="v" id="itemCount">0</div><div class="l">Large items</div></div>
+<div class="stat"><div class="v" id="tierOut">—</div><div class="l">Price-card tier</div></div>
+</div>
+<p class="small" id="routing"></p>
+</div>
+
+<div class="card">
+<h2>2 · Job &amp; costs</h2>
+<div class="row3">
+<div><label for="city">Customer city</label><input id="city" placeholder="Port Moody"></div>
+<div><label for="distance">Total distance (km, base→customer→site→base)</label><input id="distance" type="number" min="0" value="28"></div>
+<div><label for="stairs">Stair floors, no elevator</label><input id="stairs" type="number" min="0" value="0"></div>
+</div>
+<div class="row3">
+<div><label for="fuelRate">Fuel $/km</label><input id="fuelRate" type="number" step="0.01" value="0.43"></div>
+<div><label for="rental">Rental share $</label><input id="rental" type="number" value="28"></div>
+<div><label for="consum">Consumables $</label><input id="consum" type="number" value="5"></div>
+</div>
+<div class="row3">
+<div><label for="conting">Contingency $</label><input id="conting" type="number" value="10"></div>
+<div><label for="people">People splitting</label><input id="people" type="number" min="1" value="2"></div>
+<div><label for="hours">Work hours (auto, editable)</label><input id="hours" type="number" step="0.25" value="2"></div>
+</div>
+<table><tbody id="costTbl"></tbody></table>
+</div>
+
+<div class="card">
+<h2>3 · Price &amp; loss guard</h2>
+<p class="hint">Suggested = price card (tier + mattress $39 + stairs $25/floor). Edit the firm price — everything recalculates live. Nothing sends to the customer from here.</p>
+<div class="row">
+<div><label for="price">Firm price $ (before GST)</label><input id="price" type="number" min="0" value="0"></div>
+<div><label>&nbsp;</label><button class="btn ghost" id="suggestBtn" type="button" style="margin-top:0">Use suggested price</button></div>
+</div>
+<div class="big">
+<div class="stat"><div class="v" id="suggested">$0</div><div class="l">Suggested</div></div>
+<div class="stat"><div class="v" id="totalCost">$0</div><div class="l">Direct costs</div></div>
+<div class="stat"><div class="v" id="remaining">$0</div><div class="l">Remaining</div></div>
+<div class="stat"><div class="v" id="perPerson">$0</div><div class="l">Per person</div></div>
+</div>
+<div id="warn"></div><div id="ok"></div>
+<p class="small">Remaining is before your labour value, income tax/CPP, insurance and ads. $99 jobs only paired with another job the same day.</p>
+</div>
+
+<div class="card">
+<h2>4 · Customer message (copy-ready)</h2>
+<div class="row3">
+<div><label for="custName">Customer name</label><input id="custName" placeholder="Sarah"></div>
+<div><label for="window">Date / time window</label><input id="window" placeholder="Saturday 10am–12pm"></div>
+<div><label for="validDays">Quote valid (days)</label><input id="validDays" type="number" value="7"></div>
+</div>
+<label for="msg">Message</label><textarea id="msg" readonly></textarea>
+<button class="btn" id="copyBtn" type="button">Copy message</button>
+<span class="small" id="copied"></span>
+</div>
+
+<div class="card">
+<h2>5 · On-site checklist — before loading</h2>
+<p class="hint">Tick each quoted item as you see it. Extra items: add name + price, customer approves BEFORE loading. Refused extras stay; quoted items proceed at the firm price.</p>
+<div id="checklist"></div>
+<div class="row">
+<div><label for="extraName">Extra item found on site</label><input id="extraName" placeholder="Wooden dresser"></div>
+<div><label for="extraPrice">Extra price $</label><input id="extraPrice" type="number" min="0" placeholder="35"></div>
+</div>
+<button class="btn" id="extraBtn" type="button">+ Add extra (needs customer OK)</button>
+<div class="big">
+<div class="stat"><div class="v" id="checkTotal">$0</div><div class="l">Job total incl. approved extras</div></div>
+<div class="stat"><div class="v" id="checkState">0/0 seen</div><div class="l">Quoted items seen</div></div>
+</div>
+<p class="small">After the job: record actual scale weight, disposal cost, hours and distance from the receipt — correct the item ranges here so the next quote is sharper.</p>
+<button class="btn ghost" id="resetBtn" type="button">Reset for next quote</button>
+</div>
+
+</div>
+<script>
+var DB=[
+{name:"Sofa (3-seat)",lo:45,hi:75,stream:"general",dismantle:"Legs off if tight",extra:49},
+{name:"Sofa (2-seat / loveseat)",lo:35,hi:55,stream:"general",dismantle:"Legs off if tight",extra:39},
+{name:"Sectional sofa",lo:70,hi:120,stream:"general",dismantle:"Split sections, legs off",extra:79},
+{name:"Armchair / recliner",lo:25,hi:45,stream:"general",dismantle:"Recliner back off",extra:35},
+{name:"Mattress — twin/single",lo:15,hi:25,stream:"mattress",dismantle:"Bag it",extra:39},
+{name:"Mattress — double/queen",lo:25,hi:40,stream:"mattress",dismantle:"Bag it",extra:39},
+{name:"Mattress — king",lo:30,hi:50,stream:"mattress",dismantle:"Bag it",extra:39},
+{name:"Box spring",lo:15,hi:30,stream:"mattress",dismantle:"—",extra:39},
+{name:"Bed frame",lo:20,hi:45,stream:"general",dismantle:"Take apart",extra:35},
+{name:"Dresser / wardrobe",lo:35,hi:70,stream:"general",dismantle:"Drawers out, doors off",extra:35},
+{name:"Dining table",lo:25,hi:55,stream:"general",dismantle:"Legs off",extra:35},
+{name:"Chair (each)",lo:5,hi:12,stream:"general",dismantle:"—",extra:15},
+{name:"Desk",lo:25,hi:50,stream:"general",dismantle:"Top off if needed",extra:35},
+{name:"Bookshelf",lo:20,hi:45,stream:"general",dismantle:"Shelves out",extra:29},
+{name:"Fridge / freezer",lo:90,hi:160,stream:"metal",dismantle:"Doors off, empty it",extra:49},
+{name:"Washer",lo:60,hi:90,stream:"metal",dismantle:"Hoses drained",extra:39},
+{name:"Dryer",lo:35,hi:55,stream:"metal",dismantle:"—",extra:35},
+{name:"Stove / range",lo:50,hi:80,stream:"metal",dismantle:"—",extra:39},
+{name:"Dishwasher",lo:35,hi:55,stream:"metal",dismantle:"—",extra:35},
+{name:"TV (flat screen)",lo:8,hi:25,stream:"electronics",dismantle:"Stand off",extra:25},
+{name:"Treadmill / exercise machine",lo:70,hi:130,stream:"metal",dismantle:"Fold / split frame",extra:49},
+{name:"Boxes (each, household)",lo:5,hi:15,stream:"general",dismantle:"—",extra:10},
+{name:"Heavy bags (each)",lo:10,hi:20,stream:"general",dismantle:"—",extra:12},
+{name:"Piano — upright (specialty, 2+ people)",lo:200,hi:320,stream:"general",dismantle:"Specialty — price manually",extra:199},
+{name:"Hot tub (EXCLUDED from test — manual quote only)",lo:150,hi:350,stream:"general",dismantle:"Cut up — manual quote",extra:299},
+{name:"Renovation debris (per load share)",lo:100,hi:400,stream:"general",dismantle:"Sort streams first",extra:99},
+{name:"Soil / concrete / asphalt (per ~0.5 m³)",lo:400,hi:800,stream:"soil",dismantle:"—",extra:99},
+{name:"Wood / lumber pile",lo:50,hi:200,stream:"general",dismantle:"Cut to length",extra:49},
+{name:"Scrap metal pile",lo:50,hi:300,stream:"metal",dismantle:"—",extra:0}
+];
+var STREAMS={
+general:{label:"General",site:"United Boulevard Recycling & Waste Centre (Coquitlam) / nearest Metro Vancouver site",rate:0.19,cap:175,fee:5},
+mattress:{label:"Mattress",site:"United Boulevard — $25/mattress",perItem:25},
+metal:{label:"Metal / appliance",site:"Free sorted at United Boulevard, or Regional Recycling Burnaby (sell copper/brass/aluminum)",rate:0},
+electronics:{label:"Electronics",site:"Free sorted drop-off (United Boulevard / Regional Recycling)",rate:0},
+soil:{label:"Soil / concrete",site:"Burnaby Blacktop (weekdays) — clean concrete/asphalt ~$13/t, fill/soil ~$26–37/t",rate:0.03}
+};
+var $=function(id){return document.getElementById(id)};
+var items=[],extras=[],seen={};
+var picker=$('picker');
+DB.forEach(function(d,i){var o=document.createElement('option');o.value=i;o.textContent=d.name+' ('+d.lo+'–'+d.hi+' kg)';picker.appendChild(o)});
+
+function money(n){return '$'+Math.round(n).toLocaleString('en-CA')}
+function tierFor(n){return n===0?0:n===1?99:n<=6?199:n<=12?349:499}
+function tierName(n){return n===0?'—':n===1?'Single $99':n<=6?'Small $199':n<=12?'Medium $349':'Full $499'}
+
+function calc(){
+  var lo=0,hi=0,count=0,mattresses=0,dismantles=0,byStream={};
+  items.forEach(function(it){
+    lo+=it.lo*it.qty;hi+=it.hi*it.qty;count+=it.qty;
+    if(it.stream==='mattress')mattresses+=it.qty;
+    if(it.dismantle&&it.dismantle!=='—')dismantles+=it.qty;
+    byStream[it.stream]=(byStream[it.stream]||0)+((it.lo+it.hi)/2)*it.qty;
+  });
+  var disposal=0,routes=[];
+  Object.keys(byStream).forEach(function(s){
+    var st=STREAMS[s],kg=byStream[s],cost=0;
+    if(st.perItem)cost=mattresses*st.perItem;
+    else if(st.rate){cost=Math.min(kg*st.rate,st.cap||1e9)+(st.fee||0)}
+    disposal+=cost;
+    routes.push('<span class="tag">'+st.label+'</span> ~'+Math.round(kg)+' kg → '+st.site+' · est. '+money(cost));
+  });
+  var dist=parseFloat($('distance').value)||0;
+  var fuel=dist*(parseFloat($('fuelRate').value)||0);
+  var rental=parseFloat($('rental').value)||0;
+  var consum=parseFloat($('consum').value)||0;
+  var conting=parseFloat($('conting').value)||0;
+  var stairs=parseInt($('stairs').value)||0;
+  var suggested=tierFor(count)+mattresses*39+stairs*25;
+  var price=parseFloat($('price').value)||0;
+  var card=price*0.025;
+  var total=disposal+fuel+rental+consum+conting+card;
+  var remaining=price-total;
+  var people=Math.max(1,parseInt($('people').value)||2);
+  var autoHours=count?Math.round((0.5+count*0.12+dismantles*0.2+dist/35)*4)/4:0;
+  if(document.activeElement!==$('hours'))$('hours').value=autoHours;
+
+  $('wRange').textContent=Math.round(lo)+'–'+Math.round(hi)+' kg';
+  $('itemCount').textContent=count;
+  $('tierOut').textContent=tierName(count);
+  $('routing').innerHTML=routes.length?routes.join('<br>'):'Add items to see disposal routing.';
+  $('costTbl').innerHTML=[
+    ['Disposal (all streams, mid-weight)',disposal],
+    ['Fuel ('+dist+' km)',fuel],
+    ['Rental share',rental],
+    ['Consumables',consum],
+    ['Contingency',conting],
+    ['Card fee 2.5% of price',card]
+  ].map(function(r){return '<tr><td>'+r[0]+'</td><td style="text-align:right"><b>'+money(r[1])+'</b></td></tr>'}).join('');
+  $('suggested').textContent=money(suggested);
+  $('totalCost').textContent=money(total);
+  $('remaining').textContent=money(remaining);
+  $('perPerson').textContent=money(remaining/people);
+  var warn=$('warn'),ok=$('ok');
+  if(price>0&&remaining<0){warn.style.display='block';ok.style.display='none';
+    warn.textContent='⛔ LOSS: price is '+money(-remaining)+' under direct costs. Raise the price or decline the job.';}
+  else if(price>0&&remaining<80){warn.style.display='block';ok.style.display='none';
+    warn.textContent='⚠️ THIN: only '+money(remaining)+' left before labour/tax/insurance ('+money(remaining/people)+' each). Pair it with another job, raise price, or decline.';}
+  else if(price>0){warn.style.display='none';ok.style.display='block';
+    ok.textContent='✅ Healthy: '+money(remaining)+' remaining ('+money(remaining/people)+' each) before labour value, tax and insurance.';}
+  else{warn.style.display='none';ok.style.display='none'}
+  renderChecklist(price);
+  renderMsg(price,mattresses,stairs);
+  save();
+  return{suggested:suggested};
+}
+function renderItems(){
+  var tb=$('itemsTbl').querySelector('tbody');tb.innerHTML='';
+  items.forEach(function(it,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+it.name+'</b></td>'+
+    '<td><input class="qty" type="number" min="1" value="'+it.qty+'" data-i="'+i+'"></td>'+
+    '<td>'+(it.lo*it.qty)+'–'+(it.hi*it.qty)+' kg</td>'+
+    '<td><span class="tag">'+STREAMS[it.stream].label+'</span></td>'+
+    '<td>'+it.dismantle+'</td>'+
+    '<td><button class="del" data-del="'+i+'" title="Remove">✕</button></td>';
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('.qty').forEach(function(inp){inp.addEventListener('input',function(){items[+inp.dataset.i].qty=Math.max(1,parseInt(inp.value)||1);renderItems();calc()})});
+  tb.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){items.splice(+b.dataset.del,1);renderItems();calc()})});
+}
+function renderChecklist(price){
+  var box=$('checklist');box.innerHTML='';
+  var seenCount=0,totalItems=0;
+  items.forEach(function(it,i){
+    for(var q=0;q<it.qty;q++){
+      totalItems++;var key=i+'-'+q;
+      if(seen[key])seenCount++;
+      var lab=document.createElement('label');lab.className='check'+(seen[key]?' done':'');
+      lab.innerHTML='<input type="checkbox" '+(seen[key]?'checked':'')+' data-key="'+key+'"><span>'+it.name+(it.qty>1?' #'+(q+1):'')+' — '+it.lo+'–'+it.hi+' kg'+(it.dismantle!=='—'?' · '+it.dismantle:'')+'</span>';
+      box.appendChild(lab);
+    }
+  });
+  extras.forEach(function(ex,i){
+    var lab=document.createElement('label');lab.className='check'+(ex.approved?' done':'');
+    lab.innerHTML='<input type="checkbox" '+(ex.approved?'checked':'')+' data-extra="'+i+'"><span>EXTRA: '+ex.name+' — +'+money(ex.price)+' (customer approved before loading)</span>';
+    box.appendChild(lab);
+  });
+  if(!items.length)box.innerHTML='<p class="hint">No items yet — add items above.</p>';
+  box.querySelectorAll('[data-key]').forEach(function(c){c.addEventListener('change',function(){seen[c.dataset.key]=c.checked;calc()})});
+  box.querySelectorAll('[data-extra]').forEach(function(c){c.addEventListener('change',function(){extras[+c.dataset.extra].approved=c.checked;calc()})});
+  var extraTotal=extras.filter(function(e){return e.approved}).reduce(function(s,e){return s+e.price},0);
+  $('checkTotal').textContent=money(price+extraTotal);
+  $('checkState').textContent=seenCount+'/'+totalItems+' seen';
+}
+function renderMsg(price,mattresses,stairs){
+  var name=$('custName').value.trim()||'there';
+  var win=$('window').value.trim();
+  var list=items.map(function(it){return '• '+it.name+(it.qty>1?' × '+it.qty:'')}).join('\n');
+  var gst=Math.round(price*0.05*100)/100;
+  $('msg').value=
+'Hi '+name+', thanks for the photos!\n\n'+
+'Your firm price is '+money(price)+' + GST ('+money(price+gst)+' total) for:\n'+(list||'• (items from your photos)')+'\n\n'+
+'This price is firm — it covers exactly the photographed items, carried out from inside'+(stairs?', including '+stairs+' stair floor(s)':'')+(mattresses?', including mattress disposal':'')+'. If there are extra items on the day, we price them and get your OK before loading anything extra.\n\n'+
+(win?'We can come '+win+'.\n':'')+
+'To book, a $50 deposit holds your spot (deducted from the total, refundable until 48 hours before). The rest is paid after the job is done, by card or e-transfer.\n\n'+
+'Found a lower written quote? Send it to us and we beat it by 10%. This quote is valid for '+($('validDays').value||7)+' days.\n\n'+
+'— VANKO JUNK\nvankojunk@gmail.com';
+}
+function save(){
+  try{localStorage.setItem('vanko-tool',JSON.stringify({items:items,extras:extras,seen:seen,
+    fields:['city','distance','stairs','fuelRate','rental','consum','conting','people','price','custName','window','validDays'].reduce(function(o,id){o[id]=$(id).value;return o},{})}))}catch(e){}
+}
+function load(){
+  try{var s=JSON.parse(localStorage.getItem('vanko-tool'));if(!s)return;
+    items=s.items||[];extras=s.extras||[];seen=s.seen||{};
+    Object.keys(s.fields||{}).forEach(function(id){if($(id))$(id).value=s.fields[id]});
+  }catch(e){}
+}
+$('addBtn').addEventListener('click',function(){
+  var d=DB[+picker.value],qty=Math.max(1,parseInt($('pickQty').value)||1);
+  var ex=items.find(function(it){return it.name===d.name});
+  if(ex)ex.qty+=qty;else items.push({name:d.name,lo:d.lo,hi:d.hi,stream:d.stream,dismantle:d.dismantle,qty:qty});
+  renderItems();calc();
+});
+$('customBtn').addEventListener('click',function(){
+  var name=prompt('Item name (unknown item — check weight online or estimate heavy):');if(!name)return;
+  var kg=parseFloat(prompt('Estimated weight in kg (heavy end):','40'))||40;
+  items.push({name:name,lo:Math.round(kg*0.75),hi:kg,stream:'general',dismantle:'Check on site',qty:1});
+  renderItems();calc();
+});
+$('suggestBtn').addEventListener('click',function(){$('price').value=calc().suggested;calc()});
+$('extraBtn').addEventListener('click',function(){
+  var n=$('extraName').value.trim(),p=parseFloat($('extraPrice').value)||0;
+  if(!n||!p){alert('Add the extra item name and its price.');return}
+  extras.push({name:n,price:p,approved:false});
+  $('extraName').value='';$('extraPrice').value='';calc();
+});
+$('copyBtn').addEventListener('click',function(){
+  $('msg').select();
+  if(navigator.clipboard)navigator.clipboard.writeText($('msg').value);
+  else document.execCommand('copy');
+  $('copied').textContent='Copied ✓';
+  setTimeout(function(){$('copied').textContent=''},2500);
+});
+$('resetBtn').addEventListener('click',function(){
+  if(!confirm('Clear this quote and start fresh?'))return;
+  items=[];extras=[];seen={};$('price').value=0;$('custName').value='';$('window').value='';
+  localStorage.removeItem('vanko-tool');renderItems();calc();
+});
+['city','distance','stairs','fuelRate','rental','consum','conting','people','hours','price','custName','window','validDays'].forEach(function(id){
+  $(id).addEventListener('input',calc);
+});
+load();renderItems();calc();
+</script>
+</body>
+</html>
