@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://vankojunk.ca/quote.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"VANKO JUNK","description":"Junk removal in Metro Vancouver. Firm price from photos before arrival.","email":"vankojunk@gmail.com","url":"https://vankojunk.ca/","areaServed":"Metro Vancouver","priceRange":"$99-$499"}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"VANKO JUNK","description":"Junk removal in Metro Vancouver. Firm price from photos before arrival.","email":"quote@vankojunk.ca","url":"https://vankojunk.ca/","areaServed":"Metro Vancouver","priceRange":"$99-$499"}
 </script>
 <style>
 :root{--ink:#111110;--paper:#f5f2ea;--paper2:#ede8dc;--yellow:#ffd400;--grey:#5c594f;--ok:#0c6b34;--warn:#9a4a00;--bad:#a11212;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--cond:"Arial Narrow","HelveticaNeue-CondensedBold","Roboto Condensed",Impact,sans-serif}
@@ -305,7 +305,7 @@ select:focus,input:focus{border-color:rgba(28,28,26,.55);outline:none;box-shadow
 <a class="logo" href="index.html" aria-label="VANKO JUNK home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#111110"/><polygon points="3,10 15,10 21,34 27,10 39,10 27,54 15,54" fill="#ffd400"/><polygon points="42,10 61,10 61,40 58,49 52,54 44,54 38,49 38,38 47,43 50,41 50,21 42,21" fill="#ffd400"/></svg>
 <span class="word">Vanko <b>Junk!</b></span></a>
 <div class="right">
-<a class="mail" href="mailto:vankojunk@gmail.com">vankojunk@gmail.com</a>
+<a class="mail" href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a>
 <div class="menu-wrap" id="navMenu">
 <button class="menu-btn" id="navBtn" aria-haspopup="true" aria-expanded="false">Menu
 <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
@@ -314,7 +314,7 @@ select:focus,input:focus{border-color:rgba(28,28,26,.55);outline:none;box-shadow
 <a href="index.html">Home <span class="arr">&rarr;</span></a>
 <a href="quote.html">Get a quote <span class="arr">&rarr;</span></a>
 <a href="index.html#prices">Prices <span class="arr">&rarr;</span></a>
-<a href="mailto:vankojunk@gmail.com">Email us <span class="arr">&rarr;</span></a>
+<a href="mailto:quote@vankojunk.ca">Email us <span class="arr">&rarr;</span></a>
 </nav>
 </div>
 </div>
@@ -398,7 +398,7 @@ select:focus,input:focus{border-color:rgba(28,28,26,.55);outline:none;box-shadow
 <footer><div class="wrap">
 <div><a class="logo" href="index.html" aria-label="VANKO JUNK home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#111110"/><polygon points="3,10 15,10 21,34 27,10 39,10 27,54 15,54" fill="#ffd400"/><polygon points="42,10 61,10 61,40 58,49 52,54 44,54 38,49 38,38 47,43 50,41 50,21 42,21" fill="#ffd400"/></svg><span class="word">Vanko <b>Junk!</b></span></a>
 <p>Junk removal across Metro Vancouver — Coquitlam, Port Coquitlam, Port Moody, Burnaby, Vancouver, Surrey and beyond. Send a photo. Get a firm price. Gone.</p></div>
-<div><p style="margin-top:0">Quotes &amp; booking<br><a href="mailto:vankojunk@gmail.com">vankojunk@gmail.com</a></p>
+<div><p style="margin-top:0">Quotes &amp; booking<br><a href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a></p>
 <p>Weekend pickups available.<br>Flat prices. No tax added.</p></div>
 </div></footer>
 
@@ -539,7 +539,7 @@ if(q.hazards.length)lines.push("HAZARD flagged: "+q.hazards.join(", "));
 if(q.manual.length)lines.push("Manual-review items: "+q.manual.join(", "));
 lines.push("","Name: "+($("name").value||"-"),"Mobile: "+($("mobile").value||"-"),"Email: "+(q.email||"-"),"","(Photos attached — please attach the same photos you added on the site. You are cc\u2019d on this email so you keep a copy of your quote.)");
 var subject=(firm?"Booking — firm price "+money2(q.total):"Quote request")+" — VANKO JUNK";
-return "mailto:vankojunk@gmail.com?"+(q.emailValid?"cc="+encodeURIComponent(q.email)+"&":"")+"subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+return "mailto:quote@vankojunk.ca?"+(q.emailValid?"cc="+encodeURIComponent(q.email)+"&":"")+"subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
 }
 function update(){
 var q=compute(),st=$("qStatus"),amt=$("qAmount"),btn=$("qBtn");
