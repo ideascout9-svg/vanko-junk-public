@@ -154,7 +154,8 @@ h1 .hl{background:none;color:var(--txt);padding:0}
 .btn:active{transform:none;box-shadow:none}
 .cta-note{color:var(--mut);font-weight:500}
 .marquee{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mut);padding:14px 0}
-.marquee span{font-size:17px;font-weight:600;letter-spacing:.18em}
+.marquee span{font-size:17px;font-weight:600;letter-spacing:.18em;background:linear-gradient(90deg,#ff5a5a,#ffb84d,#f7e463,#5ad06e,#4db8ff,#8a6bff,#ff5ab0,#ff5a5a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbflow 6s linear infinite}
+@keyframes rgbflow{to{background-position:200% 0}}
 @media(max-width:640px){main{padding:56px 0 64px}.prices>div{border-bottom:1px solid var(--line)}}
 </style>
 </head>
