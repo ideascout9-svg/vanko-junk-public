@@ -507,9 +507,10 @@ if(count<=12)return{base:349,label:"Medium load (up to 12 items)"};
 return{base:499,label:"Full load"};
 }
 function compute(){
-var names=selected(),count=0,mattresses=0,manual=[],cleanout=false;
-names.forEach(function(n){var d=ITEMS[n];if(d.manual)manual.push(n);if(d.cleanout)cleanout=true;count+=d.qty*d.count;if(d.mattress)mattresses+=d.qty});
-var t=tier(count,cleanout);
+var names=selected(),count=0,tierCount=0,mattresses=0,manual=[],cleanout=false;
+names.forEach(function(n){var d=ITEMS[n];if(d.manual)manual.push(n);if(d.cleanout)cleanout=true;count+=d.qty*d.count;if(d.mattress)mattresses+=d.qty;else tierCount+=d.qty*d.count});
+if(!tierCount&&names.length)tierCount=1; /* mattress disposal is a +$39 add-on: it never bumps the load tier (sofa + mattress = $99 + $39) */
+var t=tier(tierCount,cleanout);
 var stairs=($("elevator").value==="no")?Math.max(0,parseInt($("stairs").value)||0):0;
 var mattressFee=mattresses*39,stairsRate=(t.base>=349?50:25),stairsFee=stairs*stairsRate,subtotal=t.base+mattressFee+stairsFee,gst=0,total=subtotal;
 var hazards=Array.prototype.filter.call($("hazards").querySelectorAll("input:checked"),function(i){return i.value}).map(function(i){return i.value});
