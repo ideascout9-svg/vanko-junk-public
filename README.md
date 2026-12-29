@@ -8,5 +8,5 @@ Static site, no backend, no paid services, **no photos anywhere** (owner verdict
 - `logo.svg` — standalone vector logo lockup (dark square, RGB-gradient VJ mark, VANKO JUNK! wordmark). Site theme: dark premium base with animated flowing RGB gradient accents (logo glow, headline, CTA, price ticket, dropdowns, marquee); `prefers-reduced-motion` stops the animation. `favicon.svg` — the mark alone. Same inline SVG mark in every page header/footer.
 - `.claude/skills/design-taste-frontend/` — vendored design skill from github.com/Leonxlnx/taste-skill (MIT; upstream Stop hook that executed a script was stripped on audit, no scripts vendored or run).
 
-Prices: $99 single / $199 small (≤6) / $349 medium (≤12) / $499 full, mattress +$39, stairs $25/floor small, $50/floor medium/full, plus GST, beat a lower written quote by 10%.
+Prices: $99 single / $199 small (≤6) / $349 medium (≤12) / $499 full, mattress +$39, stairs $25/floor small, $50/floor medium/full, flat prices (no GST while small supplier under $30k), beat a lower written quote by 10%.
 No home address anywhere — service-area business, Metro Vancouver.

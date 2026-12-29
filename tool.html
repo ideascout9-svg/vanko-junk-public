@@ -143,7 +143,7 @@ th,td{border-bottom:1px solid var(--line)}
 <h2>3 · Price &amp; loss guard</h2>
 <p class="hint">Suggested = price card (tier + mattress $39 + stairs $25/floor small, $50/floor medium/full). Edit the firm price — everything recalculates live. Nothing sends to the customer from here.</p>
 <div class="row">
-<div><label for="price">Firm price $ (before GST)</label><input id="price" type="number" min="0" value="0"></div>
+<div><label for="price">Firm price $ (flat)</label><input id="price" type="number" min="0" value="0"></div>
 <div><label>&nbsp;</label><button class="btn ghost" id="suggestBtn" type="button" style="margin-top:0">Use suggested price</button></div>
 </div>
 <div class="big">
@@ -350,10 +350,9 @@ function renderMsg(price,mattresses,stairs){
   var name=$('custName').value.trim()||'there';
   var win=$('window').value.trim();
   var list=items.map(function(it){return '• '+it.name+(it.qty>1?' × '+it.qty:'')}).join('\n');
-  var gst=Math.round(price*0.05*100)/100;
   $('msg').value=
 'Hi '+name+', thanks for the photos!\n\n'+
-'Your firm price is '+money(price)+' + GST ('+money(price+gst)+' total) for:\n'+(list||'• (items from your photos)')+'\n\n'+
+'Your firm price is '+money(price)+' flat for:\n'+(list||'• (items from your photos)')+'\n\n'+
 'This price is firm — it covers exactly the photographed items, carried out from inside'+(stairs?', including '+stairs+' stair floor(s)':'')+(mattresses?', including mattress disposal':'')+'. If there are extra items on the day, we price them and get your OK before loading anything extra.\n\n'+
 (win?'We can come '+win+'.\n':'')+
 'To book, a $50 deposit holds your spot (deducted from the total, refundable until 48 hours before). The rest is paid after the job is done, by card or e-transfer.\n\n'+
@@ -363,14 +362,14 @@ function renderMsg(price,mattresses,stairs){
 
 function renderReceipt(price){
   var extraTotal=extras.filter(function(e){return e.approved}).reduce(function(s,e){return s+e.price},0);
-  var subtotal=price+extraTotal, gst=Math.round(subtotal*0.05*100)/100, total=subtotal+gst;
+  var subtotal=price+extraTotal, total=subtotal;
   var deposit=parseFloat($('depositPaid').value)||0, balance=Math.max(0,total-deposit);
   var lines=items.map(function(it){return '• '+it.name+(it.qty>1?' × '+it.qty:'')});
   extras.filter(function(e){return e.approved}).forEach(function(e){lines.push('• EXTRA (approved on site): '+e.name+' — '+money(e.price))});
   var d=new Date(), date=d.toLocaleDateString('en-CA');
   $('receipt').value='VANKO JUNK — RECEIPT\nJunk Removal · Metro Vancouver\nvankojunk@gmail.com\n'+
   'Date: '+date+'\nCustomer: '+($('custName').value.trim()||'—')+'\nCity: '+($('city').value||'—')+'\n\nItems removed:\n'+(lines.join('\n')||'• —')+'\n\n'+
-  'Subtotal: '+money(subtotal)+'\nGST (5%): $'+gst.toFixed(2)+'\nTotal: $'+total.toFixed(2)+'\nDeposit paid: '+money(deposit)+'\nBalance paid ('+$('payMethod').value+'): $'+balance.toFixed(2)+'\n\nPaid in full. Thank you!\nSend a photo. Get a firm price. Gone.';
+  'Total: $'+total.toFixed(2)+'\nDeposit paid: '+money(deposit)+'\nBalance paid ('+$('payMethod').value+'): $'+balance.toFixed(2)+'\n\nPaid in full. Thank you!\nSend a photo. Get a firm price. Gone.';
 }
 function save(){
   try{localStorage.setItem('vanko-tool',JSON.stringify({items:items,extras:extras,seen:seen,

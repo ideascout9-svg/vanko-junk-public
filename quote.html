@@ -338,7 +338,7 @@ select:focus,input:focus{border-color:rgba(244,241,234,.55);box-shadow:none;outl
 <div><a class="logo" href="index.html" aria-label="VANKO JUNK home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#111110"/><polygon points="3,10 15,10 21,34 27,10 39,10 27,54 15,54" fill="#ffd400"/><polygon points="42,10 61,10 61,40 58,49 52,54 44,54 38,49 38,38 47,43 50,41 50,21 42,21" fill="#ffd400"/></svg><span class="word">Vanko <b>Junk!</b></span></a>
 <p>Junk removal across Metro Vancouver — Coquitlam, Port Coquitlam, Port Moody, Burnaby, Vancouver, Surrey and beyond. Send a photo. Get a firm price. Gone.</p></div>
 <div><p style="margin-top:0">Quotes &amp; booking<br><a href="mailto:vankojunk@gmail.com">vankojunk@gmail.com</a></p>
-<p>Weekend pickups available.<br>Prices plus GST.</p></div>
+<p>Weekend pickups available.<br>Flat prices. No tax added.</p></div>
 </div></footer>
 
 <div class="mbar"><div><div class="sub" id="mSub">Your quote</div><div class="amt" id="mAmt">$0</div></div><a href="#result">See quote</a></div>
@@ -450,7 +450,7 @@ var names=selected(),count=0,mattresses=0,manual=[],cleanout=false;
 names.forEach(function(n){var d=ITEMS[n];if(d.manual)manual.push(n);if(d.cleanout)cleanout=true;count+=d.qty*d.count;if(d.mattress)mattresses+=d.qty});
 var t=tier(count,cleanout);
 var stairs=($("elevator").value==="no")?Math.max(0,parseInt($("stairs").value)||0):0;
-var mattressFee=mattresses*39,stairsRate=(t.base>=349?50:25),stairsFee=stairs*stairsRate,subtotal=t.base+mattressFee+stairsFee,gst=subtotal*0.05,total=subtotal+gst;
+var mattressFee=mattresses*39,stairsRate=(t.base>=349?50:25),stairsFee=stairs*stairsRate,subtotal=t.base+mattressFee+stairsFee,gst=0,total=subtotal;
 var hazards=Array.prototype.filter.call($("hazards").querySelectorAll("input:checked"),function(i){return i.value}).map(function(i){return i.value});
 var clearPhoto=photos.some(function(p){return p.status==="clear"});
 var accessDone=!!($("city").value&&$("building").value&&$("floor").value!==""&&$("elevator").value&&$("parking").value&&$("carry").value);
@@ -468,8 +468,8 @@ function mailto(q,firm){
 var lines=[firm?"Hi VANKO JUNK, I'd like to book at my firm price.":"Hi VANKO JUNK, please confirm my firm price from the attached photos.","","Items:"];
 q.names.forEach(function(n){lines.push("- "+n+" x "+ITEMS[n].qty)});
 lines.push("");
-if(firm)lines.push("Firm price shown on site: "+money2(q.total)+" incl. GST ("+money(q.subtotal)+" + GST)");
-else if(q.subtotal)lines.push("Estimate shown on site: "+money(q.subtotal*0.85)+"-"+money(q.subtotal*1.15)+" + GST (to confirm)");
+if(firm)lines.push("Firm price shown on site: "+money2(q.total)+" flat");
+else if(q.subtotal)lines.push("Estimate shown on site: "+money(q.subtotal*0.85)+"-"+money(q.subtotal*1.15)+" (to confirm)");
 lines.push("City: "+($("city").value||"-"));
 lines.push("Building: "+($("building").value||"-")+", floor "+($("floor").value||"-")+", elevator: "+($("elevator").value||"-")+(q.stairs?", "+q.stairs+" stair floor(s)":""));
 lines.push("Parking: "+($("parking").value||"-")+" · Carry: "+($("carry").value||"-"));
@@ -489,14 +489,14 @@ rows+="<div><span>"+q.tier.label+"</span><span>"+money(q.tier.base)+"</span></di
 if(q.mattressFee)rows+="<div><span>Mattress disposal × "+q.mattresses+"</span><span>"+money(q.mattressFee)+"</span></div>";
 if(q.stairsFee)rows+="<div><span>Stairs × "+q.stairs+" floor(s) @ $"+q.stairsRate+"</span><span>"+money(q.stairsFee)+"</span></div>";
 rows+="<div><span>Subtotal</span><span>"+money(q.subtotal)+"</span></div>";
-rows+="<div><span>GST (5%)</span><span>"+money2(q.gst)+"</span></div>";
+
 rows+='<div class="tot"><span>Total</span><span>'+money2(q.total)+"</span></div>";
 }
 $("qLines").innerHTML=rows;
 btn.disabled=!q.names.length;
 if(q.hazards.length){
 st.className="status block";st.textContent="Manual review — hazardous items";
-amt.innerHTML=q.subtotal?money(q.subtotal)+"<small> + GST est.</small>":"$0";
+amt.innerHTML=q.subtotal?money(q.subtotal)+"<small> est.</small>":"$0";
 $("qMissing").textContent="We can't price "+q.hazards.join(", ").toLowerCase()+" instantly. Send the details and photos — we'll review and reply with next steps. Never mix asbestos into a load.";
 btn.textContent="Email for manual review";
 }else if(q.firm){
@@ -506,19 +506,19 @@ $("qMissing").textContent="Clear photo + complete selection. This price covers e
 btn.textContent="Email my quote — $50 deposit to book";
 }else if(q.manual.length){
 st.className="status est";st.textContent="Estimate — manual review item";
-amt.innerHTML=money(q.subtotal*0.85)+"–"+money(q.subtotal*1.15)+"<small> + GST</small>";
+amt.innerHTML=money(q.subtotal*0.85)+"–"+money(q.subtotal*1.15)+"";
 $("qMissing").textContent=q.manual.join(", ")+" is priced by weight/volume. Send your photos and we confirm one firm price before booking — no surprises.";
 btn.textContent="Email photos for firm price";
 }else if(q.names.length){
 st.className="status est";st.textContent="Estimate — almost firm";
-amt.innerHTML=money(q.subtotal)+"<small> + GST</small>";
+amt.innerHTML=money(q.subtotal)+"";
 $("qMissing").textContent="To lock this price instantly: "+q.missing.join(", ")+".";
 btn.textContent="Email photos for firm price";
 }else{
 st.className="status wait";st.textContent="Pick items to start";amt.textContent="$0";$("qMissing").textContent="";btn.textContent="Email my quote";
 }
 btn.onclick=function(){if(q.names.length)window.location.href=mailto(q,q.firm)};
-$("mAmt").textContent=q.firm?money2(q.total):(q.subtotal?money(q.subtotal)+" +GST":"$0");
+$("mAmt").textContent=q.firm?money2(q.total):(q.subtotal?money(q.subtotal):"$0");
 $("mSub").textContent=q.firm?"Firm price ✓":(q.count?q.count+" item(s) · estimate":"Your quote");
 return q;
 }
