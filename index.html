@@ -231,7 +231,6 @@ btn.addEventListener("click",function(e){e.stopPropagation();set(!wrap.classList
 document.addEventListener("click",function(e){if(!wrap.contains(e.target))set(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&wrap.classList.contains("open")){set(false);btn.focus()}});
 wrap.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
-if(new URLSearchParams(location.search).get("menu")==="open")set(true);
 })();
 </script>
 </body>
