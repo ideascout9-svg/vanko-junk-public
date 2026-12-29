@@ -239,6 +239,65 @@ select:focus,input:focus{border-color:rgba(244,241,234,.55);box-shadow:none;outl
 .quote .btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#101012;border:none;box-shadow:none;font-weight:700;animation:rgbFlow 14s linear infinite}
 .quote .btn:hover{filter:brightness(1.06)}
 @media(max-width:960px){.mbar{background:rgba(16,16,18,.97);border-top:1px solid var(--line)}.mbar .sub{color:var(--mut)}.mbar a{background:var(--txt);color:#101012;font-weight:700}}
+
+/* Light premium chic 2026-12-29: ivory bg, charcoal text, thin RGB hairline ONLY */
+:root{--bg:#f7f4ec;--panel:#fffdf8;--line:rgba(28,28,26,.15);--txt:#1c1c1a;--mut:#6f6a5f;--ink:#1c1c1a;--paper:#f7f4ec;--grey:#6f6a5f}
+body{background:var(--bg);color:var(--txt)}
+header{background:rgba(247,244,236,.97);color:var(--txt);border-bottom:2px solid transparent;background-image:linear-gradient(rgba(247,244,236,.97),rgba(247,244,236,.97)),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%}
+.logo svg{border:1px solid var(--line);background:var(--panel)}
+.logo svg rect{fill:transparent}
+.logo svg polygon{fill:var(--txt)}
+.logo .word,.logo .word b{color:var(--txt);-webkit-text-fill-color:var(--txt)}
+.hbar a.mail{color:var(--mut)} .hbar a.mail:hover{color:var(--txt)}
+.menu-btn{border:1px solid var(--line);color:var(--txt);background:transparent}
+.menu-btn:hover,.menu-wrap.open .menu-btn{border-color:rgba(28,28,26,.5);color:var(--txt)}
+.menu-panel{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 24px 48px rgba(28,28,26,.14)}
+.menu-panel a{border-bottom:1px solid var(--line)}
+.menu-panel a:hover{background:rgba(28,28,26,.05);color:var(--txt)}
+:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
+footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line)}
+footer .logo .word,footer a.mail,footer a{color:var(--txt)}
+
+.sec-head h2,.step-h h3{color:var(--txt)}
+.sec-head p,.step-h p{color:var(--mut)}
+.step-h .num{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.cat-btn{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 10px 28px rgba(28,28,26,.07)}
+.cat-btn:hover{border-color:rgba(28,28,26,.45);box-shadow:0 10px 28px rgba(28,28,26,.07)}
+.cat-btn .lab{color:var(--mut)} .cat-btn .chev{stroke:var(--mut)}
+.cat-btn .cnt,.cat-opt .cnt{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.cat-menu{background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 48px rgba(28,28,26,.16)}
+.cat-opt{background:transparent;color:var(--txt);border-bottom:1px solid var(--line)}
+.cat-opt:hover,.cat-opt:focus-visible{background:rgba(28,28,26,.05)}
+.cat-opt.sel{background:var(--txt);color:#f7f4ec}
+.cat-opt.sel .cnt{border-color:rgba(247,244,236,.4);color:#f7f4ec}
+.panel{background:var(--panel);border:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)} .item .name{color:var(--txt)} .item .note{color:var(--mut)}
+.item .flag{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.item .flag.manual{color:#8a5a12;border-color:rgba(138,90,18,.4);background:transparent}
+.stepper{border:1px solid var(--line)} .stepper button{background:transparent;color:var(--txt)}
+.stepper button:hover{background:rgba(28,28,26,.06)}
+.item.on{background:rgba(28,28,26,.03)} .item.on .q{background:transparent;color:var(--txt)}
+.drop{border:1px dashed rgba(28,28,26,.35);background:var(--panel);color:var(--txt)}
+.drop:hover,.drop.over{background:rgba(28,28,26,.03)} .drop p{color:var(--mut)}
+.photo{border:1px solid var(--line);background:var(--panel)}
+.confirm{background:var(--panel);border:1px solid var(--line);color:var(--txt)}
+.confirm input{accent-color:var(--txt)}
+label.f{color:var(--txt)}
+select,input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number]{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
+select:focus,input:focus{border-color:rgba(28,28,26,.55);outline:none;box-shadow:none}
+.haz{background:var(--panel);border:1px solid var(--line);color:var(--txt)}
+.haz.on{background:rgba(161,18,18,.06);border-color:rgba(161,18,18,.45)}
+.quote{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 18px 40px rgba(28,28,26,.08)}
+.status.firm{color:#0c6b34}.status.est{color:#9a4a00}.status.wait{color:var(--mut)}.status.block{color:#a11212}
+.quote .amount{color:var(--txt)} .quote .amount small{color:var(--mut)}
+.quote .lines{border-top:1px solid var(--line)} .quote .lines div{color:var(--mut)}
+.quote .lines .tot{border-top:1px solid var(--line);color:var(--txt)}
+.sel-list{color:var(--mut)} .sel-list b{color:var(--txt)}
+.missing{color:#9a4a00} .quote .terms{color:var(--mut)}
+.beat{border:1px solid var(--line);color:var(--mut)}
+.quote .btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#f7f4ec;border:none;box-shadow:none}
+.quote .btn:hover{filter:brightness(1.15)}
+@media(max-width:960px){.mbar{background:rgba(247,244,236,.98);color:var(--txt);border-top:1px solid var(--line)}.mbar .sub{color:var(--mut)}.mbar a{background:var(--txt);color:#f7f4ec}}
 </style>
 </head>
 <body>
@@ -272,7 +331,7 @@ select:focus,input:focus{border-color:rgba(244,241,234,.55);box-shadow:none;outl
 <button class="cat-btn" id="catBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose a category">
 <span><span class="lab">Category</span><br><span class="cur" id="catCur">Furniture</span></span>
 <span class="cnt" id="catCnt" hidden>0</span>
-<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
+<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6f6a5f" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
 </button>
 <div class="cat-menu" id="catMenu" role="listbox" aria-label="Item categories"></div>
 </div>

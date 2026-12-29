@@ -160,6 +160,42 @@ h1 .hl{background:none;color:var(--txt);padding:0}
 .marquee span{font-size:17px;font-weight:600;letter-spacing:.18em;background:linear-gradient(90deg,#ff5a5a,#ffb84d,#f7e463,#5ad06e,#4db8ff,#8a6bff,#ff5ab0,#ff5a5a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbflow 6s linear infinite}
 @keyframes rgbflow{to{background-position:200% 0}}
 @media(max-width:640px){main{padding:56px 0 64px}.prices>div{border-bottom:1px solid var(--line)}}
+
+/* Light premium chic 2026-12-29: ivory bg, charcoal text, thin RGB hairline ONLY */
+:root{--bg:#f7f4ec;--panel:#fffdf8;--line:rgba(28,28,26,.15);--txt:#1c1c1a;--mut:#6f6a5f;--ink:#1c1c1a;--paper:#f7f4ec;--grey:#6f6a5f}
+body{background:var(--bg);color:var(--txt)}
+header{background:rgba(247,244,236,.97);color:var(--txt);border-bottom:2px solid transparent;background-image:linear-gradient(rgba(247,244,236,.97),rgba(247,244,236,.97)),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%}
+.logo svg{border:1px solid var(--line);background:var(--panel)}
+.logo svg rect{fill:transparent}
+.logo svg polygon{fill:var(--txt)}
+.logo .word,.logo .word b{color:var(--txt);-webkit-text-fill-color:var(--txt)}
+.hbar a.mail{color:var(--mut)} .hbar a.mail:hover{color:var(--txt)}
+.menu-btn{border:1px solid var(--line);color:var(--txt);background:transparent}
+.menu-btn:hover,.menu-wrap.open .menu-btn{border-color:rgba(28,28,26,.5);color:var(--txt)}
+.menu-panel{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 24px 48px rgba(28,28,26,.14)}
+.menu-panel a{border-bottom:1px solid var(--line)}
+.menu-panel a:hover{background:rgba(28,28,26,.05);color:var(--txt)}
+:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
+footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line)}
+footer .logo .word,footer a.mail,footer a{color:var(--txt)}
+
+.ghost{-webkit-text-stroke:1px rgba(28,28,26,.08)}
+.kicker,.kicker span{color:var(--mut);background:none}
+h1,h1 .hl{color:var(--txt);background:none}
+.lede{color:#3d3a33}
+.prices{background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px rgba(28,28,26,.07)}
+.prices>div{border-right:1px solid var(--line)}
+.prices>div:hover{background:rgba(28,28,26,.03)}
+.prices .amt,.prices>div:hover .amt{color:var(--txt);background:none}
+.prices .lbl,.prices>div:hover .lbl{color:var(--mut)}
+.fine,.cta-note{color:var(--mut)}
+.how{color:var(--txt)}
+.how b{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#f7f4ec;border:none;box-shadow:none}
+.btn:hover{background:linear-gradient(#000,#000) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#fff}
+.marquee{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mut)}
+.marquee span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#555148;animation:none}
+@media(max-width:640px){.prices>div{border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
