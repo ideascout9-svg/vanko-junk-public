@@ -50,37 +50,48 @@ input,select,.btn{min-height:44px}
 .check{min-height:44px}
 @media(max-width:700px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{white-space:nowrap}.card{padding:16px}.wrap{padding:12px}}
 
-/* RGB theme 2026-12-29: dark premium base, flowing RGB accents (owner: black/yellow retired) */
-:root{--rgb:linear-gradient(90deg,#ff2e63,#ff8a00,#ffe600,#2eff8f,#00d5ff,#7c4dff,#ff2ee6,#ff2e63);--bg:#0b0d12;--panel:#12151d;--line:#262c3a;--mut:#9aa3b5}
+/* Chic theme 2026-12-29: charcoal + off-white, one thin animated RGB hairline only (owner: full RGB too much) */
+:root{--rgb:linear-gradient(90deg,#ff2e63,#ff8a00,#ffe600,#2eff8f,#00d5ff,#7c4dff,#ff2ee6,#ff2e63);--bg:#101012;--panel:#161619;--line:rgba(244,241,234,.14);--txt:#f4f1ea;--mut:#a8a49b}
 @keyframes rgbFlow{to{background-position:300% 50%}}
-@keyframes rgbGlow{0%{box-shadow:0 0 14px rgba(255,46,99,.55),0 0 3px rgba(255,46,99,.8)}33%{box-shadow:0 0 14px rgba(46,255,143,.5),0 0 3px rgba(46,255,143,.8)}66%{box-shadow:0 0 14px rgba(0,213,255,.55),0 0 3px rgba(0,213,255,.8)}100%{box-shadow:0 0 14px rgba(255,46,230,.55),0 0 3px rgba(255,46,230,.8)}}
-@keyframes rgbHue{to{filter:hue-rotate(360deg)}}
-.rgb-text,.logo .word b{background:var(--rgb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbFlow 7s linear infinite}
-.logo svg{border-radius:11px;animation:rgbGlow 6s ease-in-out infinite alternate}
-.logo svg polygon{animation:rgbHue 9s linear infinite}
-:focus-visible{outline-color:#00d5ff}
+body{background:var(--bg);color:var(--txt)}
+header{background:rgba(16,16,18,.96);border-bottom:1px solid transparent;background-image:linear-gradient(rgba(16,16,18,.96),rgba(16,16,18,.96)),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:rgbFlow 14s linear infinite}
+.logo svg{border:1px solid var(--line);border-radius:8px}
+.logo svg rect{fill:transparent}
+.logo svg polygon{fill:var(--txt)}
+.logo .word,.logo .word b{color:var(--txt);background:none;-webkit-text-fill-color:var(--txt)}
+.hbar a.mail{color:var(--mut)}
+.hbar a.mail:hover{color:var(--txt)}
+.menu-btn{border:1px solid var(--line);background:transparent;color:var(--txt);font-weight:600}
+.menu-btn:hover,.menu-wrap.open .menu-btn{border-color:rgba(244,241,234,.45);color:var(--txt)}
+.menu-panel{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.menu-panel a{border-bottom:1px solid var(--line);font-weight:600}
+.menu-panel a:hover{background:rgba(244,241,234,.05);color:var(--txt);padding-left:22px}
+.menu-panel a .arr{color:var(--mut)}
+:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
+footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line)}
+footer a.mail,footer a{color:var(--txt)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 
-body{background:radial-gradient(860px 440px at 90% -6%,rgba(124,77,255,.15),transparent 60%),radial-gradient(720px 420px at -12% 20%,rgba(0,213,255,.09),transparent 60%),var(--bg);color:#f2f3f7}
-header{background:#07080c;border-bottom:2px solid transparent;background-image:linear-gradient(#07080c,#07080c),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:rgbFlow 9s linear infinite}
-.brand svg{border-radius:9px;animation:rgbGlow 6s ease-in-out infinite alternate}.brand svg polygon{animation:rgbHue 9s linear infinite}
-.brand span{background:var(--rgb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbFlow 7s linear infinite}
-header p{color:#aeb6c6}
-.card{background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--rgb) border-box;background-size:auto,300% 100%;border:2px solid transparent;box-shadow:0 18px 44px rgba(0,0,0,.5);animation:rgbFlow 10s linear infinite}
+.brand svg{border:1px solid var(--line);border-radius:8px}
+.brand svg rect{fill:transparent}
+.brand svg polygon{fill:var(--txt)}
+.brand span{color:var(--txt);background:none;-webkit-text-fill-color:var(--txt)}
+header p{color:var(--mut)}
+.card{background:transparent;border:1px solid var(--line);box-shadow:none}
 .hint,.small,th{color:var(--mut)}
-input,select,textarea{background:#0e1118;color:#fff;border:1.5px solid #2c3446}
-input:focus,select:focus,textarea:focus{border-color:#00d5ff;box-shadow:0 0 0 3px rgba(0,213,255,.2);outline:none}
-.btn{background:var(--rgb);background-size:300% 100%;color:#0b0d12;box-shadow:0 0 20px rgba(0,213,255,.28);animation:rgbFlow 7s linear infinite}
-.btn.ghost{background:linear-gradient(#0d1017,#0d1017) padding-box,var(--rgb) border-box;background-size:auto,300% 100%;border:2px solid transparent;color:#fff}
-th,td{border-bottom-color:var(--line)}
-.tag{background:var(--rgb);background-size:300% 100%;color:#0b0d12;animation:rgbFlow 8s linear infinite}
-.stat{background:#0d1017;border:1.5px solid var(--line)}
-.stat .v{background:var(--rgb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbFlow 7s linear infinite}
+input,select,textarea{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
+input:focus,select:focus,textarea:focus{border-color:rgba(244,241,234,.55);box-shadow:none;outline:none}
+.btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#101012;border:none;box-shadow:none;font-weight:700;animation:rgbFlow 14s linear infinite}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+th,td{border-bottom:1px solid var(--line)}
+.tag{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.stat{background:transparent;border:1px solid var(--line)}
+.stat .v{color:var(--txt);background:none}
 .stat .l{color:var(--mut)}
-#warn{background:#2b1418;border-color:#ff5c7a;color:#ffb3c0}
-#ok{background:#0f2417;border-color:#2eff8f;color:#a7f3c5}
-.check{border-bottom-color:var(--line)}
-.check input{accent-color:#00d5ff}
+#warn{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.5);color:#eec3cb}
+#ok{background:rgba(143,214,168,.08);border:1px solid rgba(143,214,168,.45);color:#cfe8d8}
+.check{border-bottom:1px solid var(--line)}
+.check input{accent-color:var(--txt)}
 </style>
 </head>
 <body>

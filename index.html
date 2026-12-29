@@ -108,46 +108,54 @@ html,body{overflow-x:hidden}
 @media(max-width:400px){.hbar{gap:8px}.logo .word{font-size:19px}.logo svg{width:30px;height:30px}.menu-btn{padding:9px 12px;font-size:13px}.hbar .right{gap:8px}}
 footer a{display:inline-block;padding:12px 0}
 
-/* RGB theme 2026-12-29: dark premium base, flowing RGB accents (owner: black/yellow retired) */
-:root{--rgb:linear-gradient(90deg,#ff2e63,#ff8a00,#ffe600,#2eff8f,#00d5ff,#7c4dff,#ff2ee6,#ff2e63);--bg:#0b0d12;--panel:#12151d;--line:#262c3a;--mut:#9aa3b5}
+/* Chic theme 2026-12-29: charcoal + off-white, one thin animated RGB hairline only (owner: full RGB too much) */
+:root{--rgb:linear-gradient(90deg,#ff2e63,#ff8a00,#ffe600,#2eff8f,#00d5ff,#7c4dff,#ff2ee6,#ff2e63);--bg:#101012;--panel:#161619;--line:rgba(244,241,234,.14);--txt:#f4f1ea;--mut:#a8a49b}
 @keyframes rgbFlow{to{background-position:300% 50%}}
-@keyframes rgbGlow{0%{box-shadow:0 0 14px rgba(255,46,99,.55),0 0 3px rgba(255,46,99,.8)}33%{box-shadow:0 0 14px rgba(46,255,143,.5),0 0 3px rgba(46,255,143,.8)}66%{box-shadow:0 0 14px rgba(0,213,255,.55),0 0 3px rgba(0,213,255,.8)}100%{box-shadow:0 0 14px rgba(255,46,230,.55),0 0 3px rgba(255,46,230,.8)}}
-@keyframes rgbHue{to{filter:hue-rotate(360deg)}}
-.rgb-text,.logo .word b{background:var(--rgb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbFlow 7s linear infinite}
-.logo svg{border-radius:11px;animation:rgbGlow 6s ease-in-out infinite alternate}
-.logo svg polygon{animation:rgbHue 9s linear infinite}
-:focus-visible{outline-color:#00d5ff}
+body{background:var(--bg);color:var(--txt)}
+header{background:rgba(16,16,18,.96);border-bottom:1px solid transparent;background-image:linear-gradient(rgba(16,16,18,.96),rgba(16,16,18,.96)),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:rgbFlow 14s linear infinite}
+.logo svg{border:1px solid var(--line);border-radius:8px}
+.logo svg rect{fill:transparent}
+.logo svg polygon{fill:var(--txt)}
+.logo .word,.logo .word b{color:var(--txt);background:none;-webkit-text-fill-color:var(--txt)}
+.hbar a.mail{color:var(--mut)}
+.hbar a.mail:hover{color:var(--txt)}
+.menu-btn{border:1px solid var(--line);background:transparent;color:var(--txt);font-weight:600}
+.menu-btn:hover,.menu-wrap.open .menu-btn{border-color:rgba(244,241,234,.45);color:var(--txt)}
+.menu-panel{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.menu-panel a{border-bottom:1px solid var(--line);font-weight:600}
+.menu-panel a:hover{background:rgba(244,241,234,.05);color:var(--txt);padding-left:22px}
+.menu-panel a .arr{color:var(--mut)}
+:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
+footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line)}
+footer a.mail,footer a{color:var(--txt)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 
-body{background:radial-gradient(900px 480px at 85% -10%,rgba(124,77,255,.16),transparent 60%),radial-gradient(800px 460px at -10% 30%,rgba(0,213,255,.10),transparent 60%),var(--bg);color:#f2f3f7}
-header{background:#07080c;border-bottom:2px solid transparent;background-image:linear-gradient(#07080c,#07080c),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:rgbFlow 9s linear infinite}
-.hbar a.mail:hover{color:#00d5ff}
-.menu-btn{border:2px solid transparent;background:linear-gradient(#0d1017,#0d1017) padding-box,var(--rgb) border-box;background-size:auto,300% 100%;animation:rgbFlow 8s linear infinite}
-.menu-btn:hover,.menu-wrap.open .menu-btn{color:#fff;border-color:transparent}
-.menu-panel{background:var(--panel);color:#f2f3f7;border:2px solid transparent;background-image:linear-gradient(var(--panel),var(--panel)),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:rgbFlow 8s linear infinite;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 22px rgba(0,213,255,.18)}
-.menu-panel a{border-bottom-color:var(--line)}
-.menu-panel a:hover{background:rgba(255,255,255,.07);color:#fff}
-.menu-panel a:hover .arr{color:#2eff8f}
-.ghost{-webkit-text-stroke:2px rgba(255,255,255,.13)}
-.kicker span{background:linear-gradient(#0d1017,#0d1017) padding-box,var(--rgb) border-box;background-size:auto,300% 100%;border:2px solid transparent;color:#fff;animation:rgbFlow 8s linear infinite}
-h1 .hl{background:var(--rgb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0;animation:rgbFlow 7s linear infinite}
-.lede{color:#c9cdd6}
-.prices{background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--rgb) border-box;background-size:auto,300% 100%;border:3px solid transparent;box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 26px rgba(124,77,255,.22);animation:rgbFlow 9s linear infinite}
-.prices:hover{box-shadow:0 26px 56px rgba(0,0,0,.55),0 0 34px rgba(0,213,255,.3)}
-.prices>div{border-right-color:var(--line)}
-.prices>div:hover{background:rgba(255,255,255,.06)}
-.prices>div:hover .amt{background:var(--rgb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbFlow 6s linear infinite}
-.prices .lbl{color:var(--mut)}
-.prices>div:hover .lbl{color:#fff}
-.fine{color:var(--mut)}
-.how b{background:var(--rgb);background-size:300% 100%;color:#0b0d12;animation:rgbFlow 8s linear infinite}
-.btn{background:linear-gradient(#0d1017,#0d1017) padding-box,var(--rgb) border-box;background-size:auto,300% 100%;border:3px solid transparent;color:#fff;box-shadow:0 0 22px rgba(255,46,99,.28);animation:rgbFlow 7s linear infinite}
-.btn:hover{background:var(--rgb);background-size:300% 100%;color:#0b0d12;box-shadow:0 0 34px rgba(0,213,255,.45)}
-.cta-note{color:var(--mut)}
-.marquee{background:#0e1118;border-top:3px solid transparent;border-bottom:3px solid transparent;border-image:var(--rgb) 1;color:#e8eaf0}
-footer{background:#07080c;color:#aeb6c6;border-top:2px solid transparent;background-image:linear-gradient(#07080c,#07080c),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:rgbFlow 9s linear infinite}
-footer a.mail{color:#00d5ff}
-@media(max-width:640px){.prices>div{border-bottom-color:var(--line)}}
+main{padding:84px 0 92px}
+.ghost{-webkit-text-stroke:1px rgba(244,241,234,.05)}
+.kicker{color:var(--mut);font-weight:600;letter-spacing:.3em}
+.kicker span{background:none;padding:0;color:var(--mut)}
+h1{font-weight:600;letter-spacing:.01em}
+h1 .hl{background:none;color:var(--txt);padding:0}
+.lede{color:var(--mut);font-size:18px;line-height:1.65;margin-top:30px}
+.prices{background:transparent;border:1px solid var(--line);box-shadow:none;transform:none;margin-top:56px}
+.prices:hover{transform:none;box-shadow:none}
+.prices>div{border-right:1px solid var(--line);padding:24px 22px}
+.prices>div:hover{background:rgba(244,241,234,.03)}
+.prices .amt{color:var(--txt);font-weight:600;font-size:42px}
+.prices>div:hover .amt{background:none;color:var(--txt)}
+.prices .lbl{color:var(--mut);font-weight:600;letter-spacing:.12em}
+.prices>div:hover .lbl{color:var(--mut)}
+.fine{color:var(--mut);font-weight:500;margin-top:18px}
+.how{color:var(--txt);font-weight:500;line-height:2.3;margin-top:48px}
+.how b{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:99px;width:30px;height:30px;display:inline-grid;place-items:center;font-size:16px;padding:0;margin-right:16px;vertical-align:middle}
+.cta{margin-top:52px}
+.btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#101012;border:none;padding:19px 38px;font-weight:700;box-shadow:none;animation:rgbFlow 14s linear infinite}
+.btn:hover{background:linear-gradient(#fff,#fff) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#101012;transform:translateY(-2px);box-shadow:none}
+.btn:active{transform:none;box-shadow:none}
+.cta-note{color:var(--mut);font-weight:500}
+.marquee{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mut);padding:14px 0}
+.marquee span{font-size:17px;font-weight:600;letter-spacing:.18em}
+@media(max-width:640px){main{padding:56px 0 64px}.prices>div{border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
