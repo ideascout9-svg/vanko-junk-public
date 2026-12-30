@@ -281,27 +281,7 @@ header{background:rgba(251,246,236,.96);box-shadow:0 10px 34px rgba(15,47,68,.07
 .navlinks a:hover{background:#eef6df;color:var(--green-dark)}
 .nav .btn-sm{padding:13px 22px;box-shadow:0 12px 28px rgba(111,174,22,.30)}
 @media(max-width:640px){.nav{padding:10px 0}.nav>a:first-child{padding:5px 10px;border-radius:14px}.logo{height:38px}.nav .btn-sm{padding:11px 16px}}
-/* Example items gallery: real licensed stock photos of the items
-   themselves, each labelled as an example only (not VANKO work),
-   with a labelled example price for that item. Desktop shows a
-   clean grid; mobile becomes a swipeable row of cards. */
-.example{background:var(--cream)}
-.example-items{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.example-item{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin:0}
-.example-item .ph{position:relative;aspect-ratio:4/3;background:#ddd}
-.example-item img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
-.example-badge{position:absolute;left:12px;top:12px;background:rgba(15,47,68,.92);color:#fff;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;padding:6px 10px;border-radius:999px}
-.example-item figcaption{padding:16px 18px 18px}
-.example-item h3{margin:0;font-size:19px;color:var(--navy)}
-.example-item .price{font-family:var(--font-display);font-size:34px;font-weight:900;letter-spacing:-.04em;color:var(--navy);margin:6px 0 2px}
-.example-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
-.example-combo{margin-top:22px;background:var(--navy);color:#fff;border-radius:24px;padding:26px 30px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
-.example-combo h3{margin:0;font-size:22px}
-.example-combo p{margin:4px 0 0;color:#cfe0ea;font-size:15px}
-.example-combo .total{font-family:var(--font-display);font-size:52px;font-weight:900;letter-spacing:-.04em}
-@media(max-width:1000px){.example-items{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.example-items{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}.example-item{flex:0 0 78%;scroll-snap-align:start}.example-combo{padding:22px}.example-combo .total{font-size:44px}}
-
+/* Example-items gallery removed 2026-12-30 at owner request to keep the home page uncluttered; its section markup and photos were removed with these styles. */
 /* Safety: never allow horizontal page overflow on small screens. */
 html,body{overflow-x:hidden}
 </style>
@@ -432,46 +412,7 @@ html,body{overflow-x:hidden}
 </section>
 
 
-<!-- EXAMPLE ITEMS: real licensed stock photos of the items themselves,
-     clearly labelled example only (not VANKO work). Prices here are
-     labelled example prices only (mattress $89, 55-inch TV $69 because
-     TV size affects price, microwave $49, table $79, sofa $99, all five
-     $238) and do not change quote-system logic or tier pricing. -->
-<section class="example" id="example">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Example items</p>
-      <h2>Send a photo of the item. Get its flat price.</h2>
-      <p>These are example photos of the items themselves — not our crew and not past Vanko jobs. Prices below are example prices; your firm price is confirmed from your photos before booking.</p>
-    </div>
-    <div class="example-items">
-      <figure class="example-item">
-        <div class="ph"><img src="example-mattress.jpg" alt="Example photo of a mattress corner" width="640" height="480" loading="lazy" style="object-position:right center"><span class="example-badge">Example photo</span></div>
-        <figcaption><h3>Mattress</h3><div class="price">$89</div><p>Example price for one mattress.</p></figcaption>
-      </figure>
-      <figure class="example-item">
-        <div class="ph"><img src="example-tv.jpg" alt="Example photo of a flat-screen TV on a wall" width="640" height="480" loading="lazy" style="object-position:center"><span class="example-badge">Example photo</span></div>
-        <figcaption><h3>TV — 55-inch</h3><div class="price">$69</div><p>Example price for a 55-inch TV. Size matters: smaller or larger TVs can change the price.</p></figcaption>
-      </figure>
-      <figure class="example-item">
-        <div class="ph"><img src="example-microwave.jpg" alt="Example photo of a microwave on a kitchen counter" width="640" height="480" loading="lazy" style="object-position:center"><span class="example-badge">Example photo</span></div>
-        <figcaption><h3>Microwave</h3><div class="price">$49</div><p>Example price for one microwave.</p></figcaption>
-      </figure>
-      <figure class="example-item">
-        <div class="ph"><img src="example-table.jpg" alt="Example photo of a wooden dining table" width="640" height="480" loading="lazy" style="object-position:center"><span class="example-badge">Example photo</span></div>
-        <figcaption><h3>Table</h3><div class="price">$79</div><p>Example price for one dining table.</p></figcaption>
-      </figure>
-      <figure class="example-item">
-        <div class="ph"><img src="example-sofa.jpg" alt="Example photo of a white sofa" width="640" height="480" loading="lazy" style="object-position:center"><span class="example-badge">Example photo</span></div>
-        <figcaption><h3>Sofa</h3><div class="price">$99</div><p>Example price for one sofa.</p></figcaption>
-      </figure>
-    </div>
-    <div class="example-combo">
-      <div><h3>All five together?</h3><p>Example bundle: sofa + mattress + table + 55-inch TV + microwave. Your firm price is locked from your photos before we arrive.</p></div>
-      <div class="total">$238</div>
-    </div>
-  </div>
-</section>
+<!-- Example-items section removed 2026-12-30 at owner request; pricing tiers above remain the published price card. -->
 
 <!-- HOW IT WORKS: three steps - photo/price, crew texts and lifts, sweep/proof/pay. --><!-- HOW -->
 <section id="how">
