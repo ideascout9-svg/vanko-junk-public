@@ -7,7 +7,7 @@
      GET  /api/photo?key=   owner only, streams one R2 photo
    Security: origin check, honeypot, size/type caps, per-IP rate limit in D1,
    no customer data in logs, owner routes fail closed without Access identity. */
-const MAX_TOTAL=10*1024*1024, MAX_FILES=8;
+const MAX_TOTAL=10*1024*1024, MAX_FILES=10;
 /* json — Build JSON Response. Inputs: object, status. Returns Response, no-store. */
 const json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json','cache-control':'no-store'}});
 /* esc — Escape HTML. Input: any value. Returns safe string. */
