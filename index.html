@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CODE COMMENTS: VANKO JUNK home page. Purpose: explain flat-price photo quote, show prices/trust/service area, send visitors to /quote. Inputs: none (static). Side effects: menu toggle + analytics beacon only. -->
+<!-- CODE COMMENTS: VANKO JUNK home page. Purpose: explain flat-price photo quote, show prices/trust/service area, send visitors to /quote. Inputs: none (static). Side effects: analytics beacon only (no inline JS; FAQ uses native details). -->
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
@@ -29,336 +29,519 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- ===== CSS: layout, brand tokens (cream/charcoal/navy/green), components, responsive rules ===== -->
+<!-- ===== CSS: approved CEO design (cream/navy/green), grouped by section ===== -->
 <style>
-:root{--ink:#111110;--paper:#f5f2ea;--yellow:#ffd400;--grey:#5c594f;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--cond:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+/* Design tokens: brand colours, corner radius, card shadow. */
+:root{
+  --cream:#fbf6ec; --paper:#fffdf8; --ink:#20242a; --muted:#62676f;
+  --navy:#0f2f44; --green:#6fae16; --green-dark:#4f7d0e; --line:#e6ddcb;
+  --radius:22px; --shadow:0 24px 60px rgba(15,47,68,.12);
+}
+/* Base reset and page defaults (cream background, system font stack). */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.55}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.wrap{max-width:1060px;margin:0 auto;padding:0 24px;width:100%}
-/* header + logo */
-header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
-.logo svg{width:42px;height:42px;flex:none;display:block}
-.logo .word{font-family:var(--cond);font-weight:800;font-size:26px;white-space:nowrap;letter-spacing:-.01em;text-transform:uppercase;line-height:1}
-.logo .word b{color:var(--yellow)}
-.hbar .right{display:flex;align-items:center;gap:18px}
-.hbar a.mail{font-size:14px;font-weight:600;text-decoration:none;opacity:.85}
-.hbar a.mail:hover{opacity:1;color:var(--yellow)}
-/* nav dropdown */
-.menu-wrap{position:relative}
-.menu-btn{display:inline-flex;align-items:center;gap:9px;background:transparent;color:#fff;border:2px solid #3d3d38;border-radius:99px;padding:9px 18px;font:700 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
-.menu-btn:hover{border-color:var(--yellow);color:var(--yellow)}
-.menu-btn .chev{transition:transform .25s}
-.menu-wrap.open .menu-btn{border-color:var(--yellow);color:var(--yellow)}
-.menu-wrap.open .chev{transform:rotate(180deg)}
-.menu-panel{position:absolute;right:0;top:calc(100% + 14px);width:264px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--yellow);opacity:0;transform:translateY(-10px);visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s}
-.menu-wrap.open .menu-panel{opacity:1;transform:none;visibility:visible}
-.menu-panel a{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;font-weight:700;font-size:16px;text-decoration:none;border-bottom:1px solid #e7e2d4;transition:background .15s,padding-left .15s}
-.menu-panel a:last-child{border-bottom:none}
-.menu-panel a:hover{background:var(--yellow);padding-left:24px}
-.menu-panel a .arr{font-family:var(--cond);font-size:20px}
+/* Thin RGB hairline strip shown at the very top of the page. */
+.rgb{height:3px;background:linear-gradient(90deg,#e5484d 0 33%,#6fae16 33% 66%,#2563eb 66% 100%)}
+/* Centred content column shared by every section. */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* Sticky top header: logo, section links, quote button. */
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.logo{height:54px;width:auto;display:block}
+.navlinks{display:flex;gap:28px;font-size:15px;font-weight:600;color:#3c434c}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{color:var(--green-dark)}
+/* Buttons: base pill shape plus green/ghost/navy variants and small size. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+  font-weight:800;border-radius:999px;padding:15px 26px;font-size:16px;border:1px solid transparent;
+  transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 12px 28px rgba(111,174,22,.28)}
+.btn-green:hover{background:var(--green-dark)}
+.btn-ghost{background:transparent;border-color:#cfc4ab;color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-sm{padding:11px 20px;font-size:15px}
+/* Facebook icon button (header and footer): circular bordered link holding
+   an inline SVG "f" in currentColor; navy on paper, green fill on hover.
+   .nav-actions groups it with the header quote button so they stay together. */
+.nav-actions{display:flex;align-items:center;gap:14px;flex:none}
+.fb-link{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid #cfc4ab;
+  background:var(--paper);color:var(--navy);display:inline-flex;align-items:center;
+  justify-content:center;text-decoration:none;
+  transition:transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.fb-link svg{width:20px;height:20px;display:block;fill:currentColor}
+.fb-link:hover{background:var(--green);border-color:var(--green);color:#fff;transform:translateY(-1px)}
+.fb-link:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+/* Shared typography: eyebrow labels, headings, lead paragraph, section spacing. */
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--green-dark);margin:0 0 16px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.035em;margin:0;color:var(--navy)}
+h1{font-size:clamp(48px,7vw,88px);font-weight:900}
+h1 .gone{color:var(--green)}
+h2{font-size:clamp(34px,4.4vw,54px);font-weight:900}
+h3{font-size:21px;letter-spacing:-.02em}
+.lead{font-size:clamp(18px,2vw,22px);color:#454c55;max-width:620px;margin:24px 0 0}
+section{padding:88px 0}
+.sec-head{max-width:760px;margin-bottom:42px}
+.sec-head p:not(.eyebrow){color:var(--muted);font-size:18px;margin:16px 0 0}
+/* Hero section: two-column grid (copy left, example quote card right). */
 /* hero */
-main{flex:1;display:flex;align-items:center;padding:56px 0 64px;position:relative;overflow:hidden}
-.ghost{position:absolute;right:-14px;bottom:-34px;font-family:var(--cond);font-weight:700;font-size:clamp(170px,27vw,350px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(17,17,16,.16);pointer-events:none;text-transform:uppercase;user-select:none;animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-36px)}}
-main .wrap{position:relative;z-index:1}
-.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
-.d1{animation-delay:.06s}.d2{animation-delay:.14s}.d3{animation-delay:.24s}.d4{animation-delay:.34s}.d5{animation-delay:.44s}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px}
-.kicker span{background:var(--yellow);padding:3px 8px;white-space:nowrap}
-h1{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.02em}
-h1 .hl{background:var(--yellow);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.lede{margin-top:26px;font-size:19px;max-width:36rem;color:#2c2a24}
-/* price ticket */
-.prices{display:flex;flex-wrap:wrap;margin-top:46px;border:3px solid var(--ink);background:#fff;max-width:840px;box-shadow:10px 10px 0 var(--ink);transform:rotate(-.6deg);transition:transform .3s,box-shadow .3s}
-.prices:hover{transform:rotate(0) translateY(-4px);box-shadow:14px 16px 0 var(--ink)}
-.prices>div{flex:1 1 160px;padding:18px 20px;border-right:2px solid var(--ink);transition:background .18s}
-.prices>div:last-child{border-right:none}
-.prices>div:hover{background:var(--yellow)}
-.prices .amt{font-family:var(--cond);font-weight:700;font-size:46px;line-height:1}
-.prices .lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-top:6px}
-.prices>div:hover .lbl{color:var(--ink)}
-.fine{margin-top:14px;font-size:13.5px;color:var(--grey);font-weight:600}
-.how{margin-top:38px;font-size:17px;line-height:2;font-weight:600}
-.how b{display:inline-block;font-family:var(--cond);font-size:20px;background:var(--ink);color:var(--yellow);padding:0 10px;margin-right:12px;line-height:1.5}
-.cta{margin-top:42px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);padding:18px 36px;font:800 18px var(--sans);text-decoration:none;text-transform:uppercase;letter-spacing:.04em;box-shadow:8px 8px 0 var(--ink);transition:transform .18s,box-shadow .18s,background .18s,color .18s}
-.btn .arr{font-family:var(--cond);font-size:24px;line-height:1;transition:transform .18s}
-.btn:hover{background:var(--ink);color:var(--yellow);transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink)}
-.btn:hover .arr{transform:translateX(5px)}
-.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
-.cta-note{font-size:14.5px;color:var(--grey);font-weight:600}
-/* marquee */
-.marquee{background:var(--yellow);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;padding:11px 0}
-.marquee .track{display:flex;width:max-content;animation:scroll 26s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.marquee span{font-family:var(--cond);font-weight:700;font-size:23px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;padding-right:14px}
-@keyframes scroll{to{transform:translateX(-50%)}}
-footer{background:var(--ink);color:#cfcab9;padding:30px 0 36px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;font-size:14px}
-footer .logo .word{color:#fff;font-size:24px}
-footer .logo svg{width:34px;height:34px}
-footer a.mail{color:var(--yellow);font-weight:700;text-decoration:none}
-@media(max-width:640px){
-.kicker{font-size:11.5px;letter-spacing:.15em}
-.logo .word{font-size:23px}.logo svg{width:34px;height:34px}
-.hbar a.mail{display:none}
-main{padding:42px 0 54px}
-.prices>div{flex:1 1 42%;border-bottom:2px solid var(--ink)}
-.prices>div:nth-child(2){border-right:none}
-.prices>div:nth-child(3),.prices>div:nth-child(4){border-bottom:none}
-.btn{width:100%;justify-content:center}
+.hero{padding-top:72px;padding-bottom:84px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+.hero-note{font-size:14px;color:var(--muted);margin-top:16px}
+.hero-note strong{color:var(--navy)}
+.trust-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);
+  font-size:14.5px;font-weight:700;color:#3c434c}
+.trust-row span::before{content:"✓ ";color:var(--green-dark);font-weight:900}
+/* Example quote card: static mock UI showing a locked price breakdown.
+   It is illustrative only and submits nothing. */
+/* quote card (example UI, not a real job) */
+.quote-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+  padding:28px;position:relative}
+.quote-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:28px 28px 0 0;
+  background:linear-gradient(90deg,#e5484d,#6fae16,#2563eb)}
+.qc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.qc-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.qc-title{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-top:4px}
+.locked{background:#eef6df;color:var(--green-dark);font-weight:800;font-size:13px;border-radius:999px;padding:7px 13px;white-space:nowrap}
+.qc-photo{margin:22px 0;border:1.5px dashed #cfc4ab;border-radius:18px;background:var(--cream);
+  padding:26px 20px;text-align:center;color:var(--muted)}
+.qc-photo .cam{font-size:30px;line-height:1}
+.qc-photo strong{display:block;color:var(--navy);margin-top:8px;font-size:16px}
+.qc-photo small{font-size:13px}
+.qc-rows{border-top:1px solid var(--line)}
+.qc-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.qc-row span{color:#454c55}
+.qc-row b{color:var(--navy);white-space:nowrap}
+.qc-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px}
+.qc-total span{font-weight:800;color:var(--navy)}
+.qc-total b{font-size:44px;letter-spacing:-.04em;color:var(--navy)}
+.qc-total small{color:var(--muted);font-weight:600}
+.qc-foot{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.qc-example{position:absolute;right:22px;bottom:-13px;background:var(--navy);color:#fff;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:6px 12px;border-radius:999px}
+/* Prices section: four flat-price tiers, extras row, closing price bar. */
+/* prices */
+.prices{background:var(--paper);border-block:1px solid var(--line)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tier{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;
+  display:flex;flex-direction:column;min-height:300px}
+.tier.pop{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:var(--shadow)}
+.tier.pop h3,.tier.pop .amount{color:#fff}
+.tier .tag{align-self:flex-start;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  color:var(--green-dark);background:#eef6df;border-radius:999px;padding:6px 11px;margin-bottom:18px}
+.tier.pop .tag{background:var(--green);color:#fff}
+.amount{font-size:56px;font-weight:900;letter-spacing:-.045em;color:var(--navy);line-height:1;margin:14px 0 4px}
+.amount small{font-size:15px;letter-spacing:0;color:var(--muted);font-weight:700}
+.tier.pop .amount small{color:#c9d6df}
+.tier p{color:var(--muted);margin:10px 0 0;font-size:15.5px}
+.tier.pop p{color:#d7e1e8}
+.tier ul{margin:18px 0 0;padding:0;list-style:none;font-size:14.5px}
+.tier li{padding:5px 0 5px 22px;position:relative}
+.tier li::before{content:"✓";position:absolute;left:0;color:var(--green-dark);font-weight:900}
+.tier.pop li::before{color:#a8d95e}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.extra{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff}
+.extra b{display:block;font-size:19px;color:var(--navy);letter-spacing:-.02em}
+.extra span{color:var(--muted);font-size:15px}
+.extra .big{font-size:32px;font-weight:900;color:var(--green-dark);letter-spacing:-.03em}
+.price-foot{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  background:#eef6df;border-radius:var(--radius);padding:24px 28px}
+.price-foot p{margin:0;font-size:17px;color:var(--navy)}
+.price-foot strong{font-weight:900}
+/* How-it-works section: three numbered step cards. */
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+.step .num{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;
+  display:grid;place-items:center;font-size:19px;margin-bottom:22px}
+.step:nth-child(2) .num{background:var(--green)}
+.step p{color:var(--muted);margin:12px 0 0;font-size:16px}
+.step .say{margin-top:18px;background:var(--cream);border-left:3px solid var(--green);border-radius:0 12px 12px 0;
+  padding:13px 16px;font-size:15px;color:var(--navy);font-weight:600}
+/* Why-Vanko section: comparison table rows plus the owners card. */
+/* why / compare */
+.why{background:var(--paper);border-block:1px solid var(--line)}
+.compare{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#fff}
+.crow{display:grid;grid-template-columns:1fr 1.25fr;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.crow>div{padding:22px 26px;font-size:16px}
+.crow .them{color:var(--muted);background:var(--cream)}
+.crow .us{font-weight:650;color:#2c333c}
+.crow .us b{color:var(--navy)}
+.crow.head>div{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;padding:16px 26px}
+.crow.head .them{color:var(--muted)}
+.crow.head .us{color:var(--green-dark);background:#eef6df}
+/* Owners card: single column (no initials circles) - heading over copy. */
+.crew{margin-top:18px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center;
+  background:var(--navy);color:#fff;border-radius:26px;padding:30px}
+.crew h3{color:#fff;font-size:24px}
+.crew p{margin:8px 0 0;color:#d7e1e8;font-size:16px;max-width:760px}
+/* Service-area section: city pills (home city highlighted) and note. */
+/* area */
+.cities{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.city{border:1px solid #cfc4ab;background:var(--paper);border-radius:999px;padding:12px 20px;font-weight:750;color:var(--navy);font-size:16px}
+.city.home{background:var(--navy);color:#fff;border-color:var(--navy)}
+.area-note{color:var(--muted);font-size:16.5px;max-width:720px;margin-top:24px}
+/* FAQ section: native <details>/<summary> accordions (no JavaScript).
+ */
+/* faq */
+.faq{background:var(--paper);border-block:1px solid var(--line)}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:800;color:var(--navy);font-size:18px;
+  padding:20px 44px 20px 0;position:relative;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font-size:26px;font-weight:400;color:var(--green-dark)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 22px;color:#454c55;max-width:820px;font-size:16.5px}
+/* Final call-to-action section and page footer. */
+/* final */
+.final{text-align:center;padding:96px 0}
+.final h2{font-size:clamp(40px,5.5vw,68px)}
+.final p:not(.eyebrow){color:var(--muted);font-size:19px;max-width:620px;margin:20px auto 0}
+.final .hero-cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:14.5px}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.foot img{height:42px;width:auto}
+/* Sticky mobile quote button: hidden here, enabled in the small-screen
+   media query below. */
+.sticky{display:none}
+/* Responsive: tablet width - hero stacks, price ladder goes 2-wide,
+   steps/extras stack, header section links hide. */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .ladder{grid-template-columns:repeat(2,1fr)}
+  .steps,.extras{grid-template-columns:1fr}
+  .navlinks{display:none}
+  section{padding:64px 0}
 }
-@media(prefers-reduced-motion:reduce){
-.rise,.ghost,.marquee .track{animation:none}
-.prices,.btn,.menu-panel{transition:none}
+/* Responsive: phone width - single-column prices, full-width buttons,
+   comparison rows stack, sticky quote button appears. */
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .logo{height:44px}
+  /* Phone header: tighter gaps and a slightly smaller quote button so the
+     logo, Facebook icon and button all fit on one row without overflow. */
+  .nav{gap:12px}
+  .nav-actions{gap:10px}
+  .nav .btn-sm{padding:10px 16px;font-size:14.5px;white-space:nowrap}
+  .fb-link{width:40px;height:40px}
+  .hero{padding-top:44px;padding-bottom:64px}
+  .eyebrow{letter-spacing:.12em}
+  h1{font-size:52px}
+  .ladder{grid-template-columns:1fr}
+  .tier{min-height:0}
+  .crow{grid-template-columns:1fr}
+  .crow .them{padding-bottom:6px}
+  .crow .us{padding-top:6px}
+  .crew{grid-template-columns:1fr;gap:16px}
+  .btn{width:100%}
+  .nav .btn{width:auto}
+  .price-foot{flex-direction:column;align-items:stretch;text-align:center}
+  .sticky{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30}
+  .sticky a{display:flex;justify-content:center;background:var(--green);color:#fff;text-decoration:none;
+    font-weight:900;font-size:17px;border-radius:999px;padding:17px 20px;box-shadow:0 16px 36px rgba(15,47,68,.3)}
+  footer{padding-bottom:120px}
 }
 
-/* responsive audit 2026-12-29: all devices */
+/* Facebook icon link: header + footer, navy circle with white f glyph. */
+.fb{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;
+  border-radius:50%;background:var(--navy);color:#fff;text-decoration:none;transition:background .15s ease}
+.fb:hover{background:#1877f2}
+.fb svg{width:20px;height:20px;fill:currentColor;display:block}
+/* Safety: never allow horizontal page overflow on small screens. */
 html,body{overflow-x:hidden}
-.menu-btn{min-height:44px}
-.logo{min-height:44px;display:inline-flex;align-items:center}
-.hbar a.mail{padding:12px 0}
-@media(max-width:400px){.hbar{gap:8px}.logo .word{font-size:19px}.logo svg{width:30px;height:30px}.menu-btn{padding:9px 12px;font-size:13px}.hbar .right{gap:8px}}
-footer a{display:inline-block;padding:12px 0}
-
-/* Chic theme 2026-12-29: charcoal + off-white, one thin animated navy/green brand hairline only (owner: full RGB too much) */
-:root{--brand-gradient:linear-gradient(90deg,#082d40,#80bf00,#082d40);--bg:#101012;--panel:#161619;--line:rgba(244,241,234,.14);--txt:#f4f1ea;--mut:#a8a49b}
-@keyframes brandFlow{to{background-position:300% 50%}}
-body{background:var(--bg);color:var(--txt)}
-header{background:rgba(16,16,18,.96);border-bottom:1px solid transparent;background-image:linear-gradient(rgba(16,16,18,.96),rgba(16,16,18,.96)),var(--brand-gradient);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:brandFlow 14s linear infinite}
-.logo svg{border:1px solid var(--line);border-radius:8px}
-.logo svg rect{fill:transparent}
-.logo svg polygon{fill:var(--txt)}
-.logo .word,.logo .word b{color:var(--txt);background:none;-webkit-text-fill-color:var(--txt)}
-.hbar a.mail{color:var(--mut)}
-.hbar a.mail:hover{color:var(--txt)}
-.menu-btn{border:1px solid var(--line);background:transparent;color:var(--txt);font-weight:600}
-.menu-btn:hover,.menu-wrap.open .menu-btn{border-color:rgba(244,241,234,.45);color:var(--txt)}
-.menu-panel{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.45)}
-.menu-panel a{border-bottom:1px solid var(--line);font-weight:600}
-.menu-panel a:hover{background:rgba(244,241,234,.05);color:var(--txt);padding-left:22px}
-.menu-panel a .arr{color:var(--mut)}
-:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
-footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line)}
-footer a.mail,footer a{color:var(--txt)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
-
-main{padding:84px 0 92px}
-.ghost{-webkit-text-stroke:1px rgba(244,241,234,.05)}
-.kicker{color:var(--mut);font-weight:600;letter-spacing:.3em}
-.kicker span{background:none;padding:0;color:var(--mut)}
-h1{font-weight:600;letter-spacing:.01em}
-h1 .hl{background:none;color:var(--txt);padding:0}
-.lede{color:var(--mut);font-size:18px;line-height:1.65;margin-top:30px}
-.prices{background:transparent;border:1px solid var(--line);box-shadow:none;transform:none;margin-top:56px}
-.prices:hover{transform:none;box-shadow:none}
-.prices>div{border-right:1px solid var(--line);padding:24px 22px}
-.prices>div:hover{background:rgba(244,241,234,.03)}
-.prices .amt{color:var(--txt);font-weight:600;font-size:42px}
-.prices>div:hover .amt{background:none;color:var(--txt)}
-.prices .lbl{color:var(--mut);font-weight:600;letter-spacing:.12em}
-.prices>div:hover .lbl{color:var(--mut)}
-.fine{color:var(--mut);font-weight:500;margin-top:18px}
-.how{color:var(--txt);font-weight:500;line-height:2.3;margin-top:48px}
-.how b{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:99px;width:30px;height:30px;display:inline-grid;place-items:center;font-size:16px;padding:0;margin-right:16px;vertical-align:middle}
-.cta{margin-top:52px}
-.btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--brand-gradient);background-size:100% calc(100% - 2px),300% 100%;color:#101012;border:none;padding:19px 38px;font-weight:700;box-shadow:none;animation:brandFlow 14s linear infinite}
-.btn:hover{background:linear-gradient(#fff,#fff) top/100% calc(100% - 2px) no-repeat,var(--brand-gradient);background-size:100% calc(100% - 2px),300% 100%;color:#101012;transform:translateY(-2px);box-shadow:none}
-.btn:active{transform:none;box-shadow:none}
-.cta-note{color:var(--mut);font-weight:500}
-.marquee{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mut);padding:14px 0}
-.marquee span{font-size:17px;font-weight:600;letter-spacing:.18em;background:linear-gradient(90deg,#082d40,#80bf00,#082d40);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brandflow 6s linear infinite}
-@keyframes brandflow{to{background-position:200% 0}}
-@media(max-width:640px){main{padding:56px 0 64px}.prices>div{border-bottom:1px solid var(--line)}}
-
-/* Light premium chic 2026-12-29: ivory bg, charcoal text, thin navy/green brand hairline ONLY */
-:root{--bg:#f7f4ec;--panel:#fffdf8;--line:rgba(28,28,26,.15);--txt:#1c1c1a;--mut:#6f6a5f;--ink:#1c1c1a;--paper:#f7f4ec;--grey:#6f6a5f}
-body{background:var(--bg);color:var(--txt)}
-header{background:rgba(247,244,236,.97);color:var(--txt);border-bottom:2px solid transparent;background-image:linear-gradient(rgba(247,244,236,.97),rgba(247,244,236,.97)),var(--brand-gradient);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%}
-.logo svg{border:1px solid var(--line);background:var(--panel)}
-.logo svg rect{fill:transparent}
-.logo svg polygon{fill:var(--txt)}
-.logo .word,.logo .word b{color:var(--txt);-webkit-text-fill-color:var(--txt)}
-.hbar a.mail{color:var(--mut)} .hbar a.mail:hover{color:var(--txt)}
-.menu-btn{border:1px solid var(--line);color:var(--txt);background:transparent}
-.menu-btn:hover,.menu-wrap.open .menu-btn{border-color:rgba(28,28,26,.5);color:var(--txt)}
-.menu-panel{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 24px 48px rgba(28,28,26,.14)}
-.menu-panel a{border-bottom:1px solid var(--line)}
-.menu-panel a:hover{background:rgba(28,28,26,.05);color:var(--txt)}
-:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
-footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line)}
-footer .logo .word,footer a.mail,footer a{color:var(--txt)}
-
-.ghost{-webkit-text-stroke:1px rgba(28,28,26,.08)}
-.kicker,.kicker span{color:var(--mut);background:none}
-h1,h1 .hl{color:var(--txt);background:none}
-.lede{color:#3d3a33}
-.prices{background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px rgba(28,28,26,.07)}
-.prices>div{border-right:1px solid var(--line)}
-.prices>div:hover{background:rgba(28,28,26,.03)}
-.prices .amt,.prices>div:hover .amt{color:var(--txt);background:none}
-.prices .lbl,.prices>div:hover .lbl{color:var(--mut)}
-.fine,.cta-note{color:var(--mut)}
-.how{color:var(--txt)}
-.how b{background:transparent;color:var(--mut);border:1px solid var(--line)}
-.btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--brand-gradient);background-size:100% calc(100% - 2px),300% 100%;color:#f7f4ec;border:none;box-shadow:none}
-.btn:hover{background:linear-gradient(#000,#000) top/100% calc(100% - 2px) no-repeat,var(--brand-gradient);background-size:100% calc(100% - 2px),300% 100%;color:#fff}
-.marquee{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mut)}
-/* city-brand 2026-12-29: navy/green logo gradient border on city marquee only */
-.marquee .track{gap:10px;padding-right:10px}.marquee span{color:var(--ink);-webkit-text-fill-color:var(--ink);background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#082d40,#80bf00,#082d40) border-box;border:1.5px solid transparent;border-radius:999px;padding:7px 16px;font-size:14px;letter-spacing:.14em}
-@media(max-width:640px){.prices>div{border-bottom:1px solid var(--line)}}
-
-/* Trust lines 2026-12-29: playbook promises, simple list */
-.trust{margin-top:44px;max-width:840px;border-top:1px solid var(--line);padding-top:26px}
-.trust h2{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
-.trust ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 36px;font-size:15.5px;line-height:1.55;color:#3d3a33}
-.trust li{padding-left:22px;position:relative}
-.trust li::before{content:"✓";position:absolute;left:0;color:var(--txt);font-weight:700}
-.trust b{color:var(--txt)}
-@media(max-width:640px){.trust ul{grid-template-columns:1fr}}
-
-/* smaller premium type scale */
-body{font-size:15px}
-h1{font-size:clamp(34px,5vw,58px)!important;line-height:1.05}
-.lede{font-size:16px!important;line-height:1.6}
-.prices .amt{font-size:32px!important}
-.how{font-size:15px}
-.trust ul{font-size:14.5px}
-.sec-head h2{font-size:clamp(30px,4vw,44px)!important}
-.step-h h3{font-size:22px!important}
-.cat-btn .cur{font-size:22px!important}
-.item .name{font-size:15px}
-.quote .amount{font-size:40px!important}
-.quote h3{font-size:20px!important}
-.drop .big{font-size:20px!important}
-
-/* Alignment pass 2026-12-29: consistent left alignment, centered only where it belongs */
-body{text-align:left}
-h1,h2,h3,h4,p,li,label{text-align:left}
-button,a.btn,.btn{text-align:center}
-input,select,textarea{text-align:left}
-
-.kicker,h1,.lede,.fine{text-align:left}
-.prices{align-items:stretch}
-.prices>div{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left}
-.prices .amt{text-align:left;font-variant-numeric:tabular-nums;line-height:1}
-.prices .lbl{text-align:left;margin-top:8px;padding-top:0;line-height:1.35}
-.how{display:grid;grid-template-columns:30px 1fr;column-gap:16px;row-gap:14px;align-items:center;line-height:1.45;max-width:840px}
-.how b{margin:0;justify-self:start}
-.how br{display:none}
-.trust h2{text-align:left}
-.trust li{text-align:left}
-.cta{align-items:center}
-.cta .btn{justify-content:center;text-align:center}
-.cta-note{text-align:left}
-.marquee span{text-align:center}
-footer .wrap{align-items:center}
-footer span{text-align:right}
-.menu-panel a{text-align:left}
-@media(max-width:640px){
- .cta .btn{width:100%}
- .cta-note{width:100%;text-align:center}
- footer .wrap{flex-direction:column;align-items:flex-start}
- footer span{text-align:left}
- .prices>div{min-height:104px}
-}
-.logo-img{height:54px;width:auto;display:block}@media(max-width:640px){.logo-img{height:42px}}footer .logo-img{height:48px}
-/* Animated VANKO! outline 2026-12-29: final-logo navy/green */
-.ghost{display:block;font-size:clamp(120px,18vw,240px);right:-10px;bottom:-18px;color:transparent;background:linear-gradient(90deg,rgba(8,45,64,.05),rgba(128,191,0,.09));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px rgba(8,45,64,.16);animation:vanko-drift 9s ease-in-out infinite alternate}
-@keyframes vanko-drift{from{transform:translateX(28px)}to{transform:translateX(-56px)}}
-@media(max-width:640px){.ghost{font-size:112px;right:-16px;bottom:-8px;-webkit-text-stroke-width:1.5px}}
-@media(prefers-reduced-motion:reduce){.ghost{animation:none}}
 </style>
 </head>
-<!-- ===== PAGE BODY: visible sections in reading order ===== -->
+<!-- ===== PAGE BODY: header, hero, prices, how, why, area, FAQ, final CTA, footer, sticky mobile quote button ===== -->
 <body>
-<header><div class="wrap hbar">
-<a class="logo" href="./" aria-label="VANKO JUNK home">
-<img class="logo-img" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314">
-</a>
-<div class="right">
-<a class="mail" href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a>
-<div class="menu-wrap" id="navMenu">
-<button class="menu-btn" id="navBtn" aria-haspopup="true" aria-expanded="false">Menu
-<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
-</button>
-<nav class="menu-panel" aria-label="Site">
-<a href="./">Home <span class="arr">&rarr;</span></a>
-<a href="quote">Get a quote <span class="arr">&rarr;</span></a>
-<a href="#prices">Prices <span class="arr">&rarr;</span></a>
-<a href="mailto:quote@vankojunk.ca">Email us <span class="arr">&rarr;</span></a>
-</nav>
+<!-- Top decoration: thin RGB hairline. -->
+<div class="rgb" aria-hidden="true"></div>
+
+<!-- Sticky header: logo (back to top), section anchor links, Facebook
+     icon link and quote CTA (grouped in .nav-actions). -->
+<header>
+  <div class="wrap nav">
+    <a href="./" aria-label="VANKO JUNK home"><img class="logo" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#prices">Prices</a><a href="#how">How it works</a><a href="#why">Why Vanko</a>
+      <a href="#area">Service area</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Facebook page link: inline SVG "f" icon (currentColor, no emoji). -->
+      <a class="fb-link" href="https://www.facebook.com/profile.php?id=61598058157777" target="_blank" rel="noopener" aria-label="VANKO JUNK on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.947 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a class="btn btn-green btn-sm" href="quote">Get my firm price</a>
+    </div>
+  </div>
+</header>
+
+<!-- Main content sections, in order: hero, prices, how, why, area, FAQ, final CTA. -->
+<main id="top">
+<!-- HERO: headline, quote/price CTAs, trust points, example locked-quote card. --><!-- HERO -->
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Junk removal · Metro Vancouver &amp; the Tri-Cities</p>
+      <h1>Send a photo.<br>Get a firm price.<br><span class="gone">Gone.</span></h1>
+      <p class="lead">No volume guessing at your door. No price that doubles after loading.
+        Pick your items, add a clear photo, and see your locked flat price before we ever arrive.</p>
+      <div class="hero-cta">
+        <a class="btn btn-green" href="quote">Get my firm price →</a>
+        <a class="btn btn-ghost" href="#prices">See flat prices</a>
+      </div>
+      <p class="hero-note">Takes about two minutes at <strong>vankojunk.ca/quote</strong> · Getting your price costs nothing</p>
+      <div class="trust-row">
+        <span>Price locked before arrival</span>
+        <span>Pay after the job</span>
+        <span>No tip ask</span>
+        <span>Weekend pickups</span>
+      </div>
+    </div>
+
+    <aside class="quote-card" aria-label="Example firm quote">
+      <div class="qc-top">
+        <div>
+          <div class="qc-label">Your firm photo quote</div>
+          <div class="qc-title">Small load · up to 6 items</div>
+        </div>
+        <span class="locked">🔒 Locked</span>
+      </div>
+      <div class="qc-photo">
+        <div class="cam" aria-hidden="true">▣</div>
+        <strong>Your photo goes here</strong>
+        <small>One clear photo of everything going</small>
+      </div>
+      <div class="qc-rows">
+        <div class="qc-row"><span>Small load — flat price</span><b>$199</b></div>
+        <div class="qc-row"><span>Mattress disposal × 1</span><b>+$39</b></div>
+        <div class="qc-row"><span>Stairs, no elevator</span><b>Shown up front</b></div>
+        <div class="qc-row"><span>GST added to price shown</span><b>None</b></div>
+      </div>
+      <div class="qc-total"><span>You pay after</span><b>$238</b></div>
+      <p class="qc-foot">The price we quote from your photos is the price you pay.
+        If the load is smaller than the photos showed, the tier drops — unprompted.</p>
+      <span class="qc-example">Example only</span>
+    </aside>
+  </div>
 </div>
-</div>
-</div></header>
 
-<main>
-<div class="ghost" aria-hidden="true">VANKO!</div>
-<div class="wrap">
-<p class="kicker rise"><span>Junk removal · Metro Vancouver</span></p>
-<h1 class="rise d1">Pick it. Snap it.<br><span class="hl">Price locked.</span></h1>
-<p class="lede rise d2">Select what you have, add a clear photo, and get a firm price on the spot — before we come, not at your door. We carry it out from inside and haul it away.</p>
+<!-- PRICES: four flat tiers ($99/$199/$349/$499), the two extras
+     (mattress, stairs) plus quote-beat offer, and closing price bar. --><!-- PRICES -->
+<section class="prices" id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Flat prices, published</p>
+      <h2>The price card nobody else shows you.</h2>
+      <p>Four flat tiers. Locked from your photo before we arrive — not estimated by truck
+        volume while we stand in your driveway.</p>
+    </div>
 
-<div class="prices rise d3" id="prices" aria-label="Flat load pricing">
-<div><div class="amt">$99</div><div class="lbl">Single large item</div></div>
-<div><div class="amt">$199</div><div class="lbl">Small load · up to 6</div></div>
-<div><div class="amt">$349</div><div class="lbl">Medium load · up to 12</div></div>
-<div><div class="amt">$499</div><div class="lbl">Full load / cleanout</div></div>
-</div>
-<p class="fine rise d3">Mattress +$39 each · stairs without elevator $25/floor small loads, $50/floor medium/full. Lower written quote? We beat it by 10%.</p>
+    <div class="ladder">
+      <article class="tier">
+        <span class="tag">Single item</span><h3>One large item</h3>
+        <div class="amount">$99</div>
+        <p>A sofa, a fridge-sized piece, one thing that has to go.</p>
+        <ul><li>Carried out from inside</li><li>Haul-away included</li><li>Sweep before we leave</li></ul>
+      </article>
+      <article class="tier pop">
+        <span class="tag">Most common</span><h3>Small load</h3>
+        <div class="amount">$199</div>
+        <p>Up to 6 items — a room refresh, a garage corner, a move-out pile.</p>
+        <ul><li>Carried out from inside</li><li>Haul-away included</li><li>Sweep before we leave</li></ul>
+      </article>
+      <article class="tier">
+        <span class="tag">Bigger clear-out</span><h3>Medium load</h3>
+        <div class="amount">$349</div>
+        <p>Up to 12 items — a suite, a basement section, an estate room.</p>
+        <ul><li>Carried out from inside</li><li>Haul-away included</li><li>Sweep before we leave</li></ul>
+      </article>
+      <article class="tier">
+        <span class="tag">Full cleanout</span><h3>Full load</h3>
+        <div class="amount">$499</div>
+        <p>A full load or cleanout — garage, unit, or whole-home clear.</p>
+        <ul><li>Carried out from inside</li><li>Haul-away included</li><li>Sweep before we leave</li></ul>
+      </article>
+    </div>
 
-<p class="how rise d4">
-<b>1</b>Pick your items<br>
-<b>2</b>Add a clear photo<br>
-<b>3</b>Firm price instantly — pay after the job
-</p>
+    <div class="extras">
+      <div class="extra"><span class="big">+$39</span><b>Per mattress</b>
+        <span>Mattress disposal, shown in your quote up front — never a surprise at the door.</span></div>
+      <div class="extra"><span class="big">$25 / $50</span><b>Stairs, per floor</b>
+        <span>No elevator? $25 per floor for small loads, $50 per floor for medium and full loads.</span></div>
+      <div class="extra"><span class="big">−10%</span><b>Beat a written quote</b>
+        <span>Send us a lower written quote for the same job and we beat it by 10%.</span></div>
+    </div>
 
-<!-- ===== Section ===== -->
-<section class="trust rise d5" aria-label="Why VANKO JUNK">
-<h2>Shervin &amp; Mamzi · your local team</h2>
-<ul>
-<li><b>Price locked from your photos</b> before we arrive — no doorstep surprise</li>
-<li><b>Pay after the job</b>, card or e-transfer · <b>no tip screen</b></li>
-<li><b>30-minute courtesy call</b> and a text when we are on the way</li>
-<li><b>Usable items donated free</b> with your job, where accepted</li>
-<li><b>We sweep up</b> before we leave</li>
-<li>Lower written quote? <b>We beat it by 10%</b></li>
-</ul>
+    <div class="price-foot">
+      <p><strong>Only two extras exist</strong> — mattress and stairs — and both are in your
+        quote before you book. No GST added to the price shown. No tip screen.</p>
+      <a class="btn btn-navy" href="quote">Price my load →</a>
+    </div>
+  </div>
 </section>
 
-<div class="cta rise d5">
-<a class="btn" href="quote">Get my quote <span class="arr">&rarr;</span></a>
-<span class="cta-note">Two minutes · no payment to get your price</span>
-</div>
-</div></main>
+<!-- HOW IT WORKS: three steps - photo/price, crew texts and lifts, sweep/proof/pay. --><!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps. Proof at every one.</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="num">1</div><h3>Photo → firm price</h3>
+        <p>Pick your items at vankojunk.ca/quote, add a clear photo, and your locked flat
+          price shows instantly. A $50 deposit is only due after you accept that firm price.</p>
+        <div class="say">“The price we quote from your photos is the price you pay.”</div>
+      </article>
+      <article class="step">
+        <div class="num">2</div><h3>We text, then we lift</h3>
+        <p>A 30-minute courtesy call, a text when we are on the way, and another when we are
+          nearby — so you know exactly when we are knocking.</p>
+        <div class="say">“You point, we lift. Nothing moves until you say yes.”</div>
+      </article>
+      <article class="step">
+        <div class="num">3</div><h3>Swept, proven, then you pay</h3>
+        <p>We sweep the space before we leave. Usable items are donated free where accepted,
+          and you get a photo of the donation or disposal receipt. Then — only then — you pay.</p>
+        <div class="say">Pay after the job, by card or e-transfer. No tip ask.</div>
+      </article>
+    </div>
+  </div>
+</section>
 
-<div class="marquee" aria-hidden="true"><div class="track"><span>Coquitlam</span><span>Port Coquitlam</span><span>Port Moody</span><span>Burnaby</span><span>Vancouver</span><span>New Westminster</span><span>Surrey</span><span>Richmond</span><span>Langley</span><span>Maple Ridge</span><span>North Vancouver</span><span>Sofas</span><span>Mattresses</span><span>Fridges</span><span>Cleanouts</span><span>Coquitlam</span><span>Port Coquitlam</span><span>Port Moody</span><span>Burnaby</span><span>Vancouver</span><span>New Westminster</span><span>Surrey</span><span>Richmond</span><span>Langley</span><span>Maple Ridge</span><span>North Vancouver</span><span>Sofas</span><span>Mattresses</span><span>Fridges</span><span>Cleanouts</span></div></div>
+<!-- WHY VANKO: typical-junk-removal vs Vanko comparison, then owners card. --><!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Why Vanko</p>
+      <h2>Built against everything people hate about junk removal.</h2>
+      <p>The big franchises price by volume on site. Informal operators price by mood.
+        Vanko prices by photo, in writing, before arrival.</p>
+    </div>
 
-<footer><div class="wrap">
-<a class="logo" href="./" aria-label="VANKO JUNK home">
-<img class="logo-img" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314">
-</a>
-<span>Serving Metro Vancouver · <a class="mail" href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a></span>
-</div></footer>
+    <div class="compare" role="table" aria-label="Vanko compared with typical junk removal">
+      <div class="crow head"><div class="them">Typical junk removal</div><div class="us">Vanko Junk</div></div>
+      <div class="crow"><div class="them">“We’ll tell you the price when we see it” — then it jumps after loading.</div>
+        <div class="us"><b>Firm price before arrival,</b> locked from your photo. Extra items stop before loading and are priced alone — you can decline and keep your original price.</div></div>
+      <div class="crow"><div class="them">A random crew, a wide arrival window, silence until the knock.</div>
+        <div class="us"><b>The owners, on every job.</b> On-our-way and nearby texts, so you are never guessing.</div></div>
+      <div class="crow"><div class="them">Debris left behind; disposal you have to take on faith.</div>
+        <div class="us"><b>We sweep before we leave</b> and send a photo of the donation or dump receipt — proof it went where it should.</div></div>
+      <div class="crow"><div class="them">Pay up front, cancellation fees, a tip screen at the end.</div>
+        <div class="us"><b>Pay after the job</b> by card or e-transfer. <b>No tip ask,</b> no upsell at the door.</div></div>
+      <div class="crow"><div class="them">No published prices anywhere.</div>
+        <div class="us"><b>$99 / $199 / $349 / $499,</b> published — and we <b>beat a lower written quote by 10%.</b></div></div>
+    </div>
 
-<!-- ===== JavaScript: state, pricing, rendering, events (functions commented individually) ===== -->
-<script>
-"use strict";
-(function(){
-var wrap=document.getElementById("navMenu"),btn=document.getElementById("navBtn");
-/* set — Open/close the mobile menu. Input: boolean open. Side effect: toggles CSS class + aria-expanded. Returns nothing. */
-function set(open){wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",open?"true":"false")}
-btn.addEventListener("click",function(e){e.stopPropagation();set(!wrap.classList.contains("open"))});
-document.addEventListener("click",function(e){if(!wrap.contains(e.target))set(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&wrap.classList.contains("open")){set(false);btn.focus()}});
-wrap.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
-})();
-</script>
+    <div class="crew">
+      <div>
+        <h3>The owners, on every job.</h3>
+        <p>No subcontracted strangers. The two people who quote your photo are the two people
+          who carry, sweep, and send your receipt photo. That is the whole quality system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA: cities served and what to do just outside the area. --><!-- AREA -->
+<section id="area">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Service area</p>
+      <h2>Metro Vancouver &amp; the Tri-Cities.</h2>
+      <p>Weekend pickups available. Condos, townhomes, houses, garages and cleanouts —
+        we carry out from inside, so nothing needs to be at the curb.</p>
+    </div>
+    <div class="cities">
+      <span class="city home">Coquitlam</span><span class="city">Port Coquitlam</span>
+      <span class="city">Port Moody</span><span class="city">Burnaby</span>
+      <span class="city">Vancouver</span><span class="city">New Westminster</span>
+    </div>
+    <p class="area-note">Just outside these areas? Send the photo anyway at
+      <a href="quote"><strong>vankojunk.ca/quote</strong></a> or email
+      <a href="mailto:quote@vankojunk.ca"><strong>quote@vankojunk.ca</strong></a> — if we can do it at a flat price, we will say so in writing.</p>
+  </div>
+</section>
+
+<!-- FAQ: decided customer questions only (first open by default). --><!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Straight answers, same as the prices.</h2>
+    </div>
+
+    <details open><summary>How much does junk removal cost?</summary>
+      <p>Flat prices, locked before we arrive: $99 for a single large item, $199 for a small
+        load (up to 6 items), $349 for a medium load (up to 12 items), and $499 for a full
+        load or cleanout. Pick your items, add a clear photo, and you see your firm price
+        instantly — before we come, not at your door.</p></details>
+
+    <details><summary>Are there any extra fees?</summary>
+      <p>Only two, and both are shown in your quote up front: mattress disposal is +$39 per
+        mattress, and carrying down stairs without an elevator is $25 per floor for small
+        loads or $50 per floor for medium and full loads. No GST is added to the price shown,
+        and there is no tip screen.</p></details>
+
+    <details><summary>What if another company quotes me less?</summary>
+      <p>Send us the lower written quote and we beat it by 10%.</p></details>
+
+    <details><summary>Do I have to bring everything outside?</summary>
+      <p>No. We carry items out from inside your home and haul them away, and we sweep up
+        before we leave.</p></details>
+
+    <details><summary>Which areas do you serve?</summary>
+      <p>Metro Vancouver and the Tri-Cities — including Coquitlam, Port Coquitlam, Port
+        Moody, Burnaby, Vancouver and New Westminster. Weekend pickups are available.</p></details>
+
+    <details><summary>When do I pay?</summary>
+      <p>After the job, by card or e-transfer. Getting your price costs nothing and takes
+        about two minutes; a $50 deposit is only due after you accept the firm price.</p></details>
+
+    <details><summary>What happens to usable items?</summary>
+      <p>Where they are accepted, usable items from your job are donated free instead of
+        going to landfill — and you receive a photo of the donation or disposal receipt.</p></details>
+
+    <details><summary>How do I get my price?</summary>
+      <p>Go to vankojunk.ca/quote, pick your items, add a clear photo, and your firm price
+        shows instantly. We send a 30-minute courtesy call and a text when we are on the way.
+        Questions first? Email quote@vankojunk.ca.</p></details>
+  </div>
+</section>
+
+<!-- FINAL CTA: repeat headline, quote button, contact email. --><!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <p class="eyebrow">Two minutes · No obligation</p>
+    <h2>Send a photo.<br>Get a firm price. <span style="color:var(--green)">Gone.</span></h2>
+    <p>Your locked flat price shows instantly — before we arrive, not at your door.
+      You pay after the job, and there is no tip ask.</p>
+    <div class="hero-cta">
+      <a class="btn btn-green" href="quote">Get my firm price at vankojunk.ca/quote →</a>
+    </div>
+    <p class="hero-note">Questions first? <a href="mailto:quote@vankojunk.ca"><strong>quote@vankojunk.ca</strong></a></p>
+  </div>
+</section>
+</main>
+
+<!-- Footer: logo, service summary, email, Facebook link. --><footer>
+  <div class="wrap foot">
+    <img src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314">
+    <span>VANKO JUNK · Metro Vancouver &amp; the Tri-Cities · Flat prices $99–$499</span>
+    <span><a href="mailto:quote@vankojunk.ca"><strong>quote@vankojunk.ca</strong></a></span>
+    <a class="fb" href="https://www.facebook.com/profile.php?id=61598058157777" target="_blank" rel="noopener" aria-label="VANKO JUNK on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
+  </div>
+</footer>
+
+<!-- Sticky bottom quote button, shown on phone widths only (see CSS). --><div class="sticky"><a href="quote">Get my firm price →</a></div>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a383b804e5c7468780e80f7e6747bf55"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
