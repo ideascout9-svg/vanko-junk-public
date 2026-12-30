@@ -224,6 +224,37 @@ h1{font-size:clamp(34px,5vw,58px)!important;line-height:1.05}
 .quote .amount{font-size:40px!important}
 .quote h3{font-size:20px!important}
 .drop .big{font-size:20px!important}
+
+/* Alignment pass 2026-12-29: consistent left alignment, centered only where it belongs */
+body{text-align:left}
+h1,h2,h3,h4,p,li,label{text-align:left}
+button,a.btn,.btn{text-align:center}
+input,select,textarea{text-align:left}
+
+.kicker,h1,.lede,.fine{text-align:left}
+.prices{align-items:stretch}
+.prices>div{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left}
+.prices .amt{text-align:left;font-variant-numeric:tabular-nums;line-height:1}
+.prices .lbl{text-align:left;margin-top:8px;padding-top:0;line-height:1.35}
+.how{display:grid;grid-template-columns:30px 1fr;column-gap:16px;row-gap:14px;align-items:center;line-height:1.45;max-width:840px}
+.how b{margin:0;justify-self:start}
+.how br{display:none}
+.trust h2{text-align:left}
+.trust li{text-align:left}
+.cta{align-items:center}
+.cta .btn{justify-content:center;text-align:center}
+.cta-note{text-align:left}
+.marquee span{text-align:center}
+footer .wrap{align-items:center}
+footer span{text-align:right}
+.menu-panel a{text-align:left}
+@media(max-width:640px){
+ .cta .btn{width:100%}
+ .cta-note{width:100%;text-align:center}
+ footer .wrap{flex-direction:column;align-items:flex-start}
+ footer span{text-align:left}
+ .prices>div{min-height:104px}
+}
 </style>
 </head>
 <body>
