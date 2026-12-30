@@ -25,12 +25,18 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://vankojunk.ca/#business","name":"VANKO JUNK","description":"Junk removal in Metro Vancouver. Firm price from photos before arrival.","email":"quote@vankojunk.ca","url":"https://vankojunk.ca/","logo":"https://vankojunk.ca/logo.png","image":"https://vankojunk.ca/og-image.png","priceRange":"$99-$499","currenciesAccepted":"CAD","areaServed":[{"@type":"AdministrativeArea","name":"Metro Vancouver"},{"@type":"City","name":"Coquitlam"},{"@type":"City","name":"Port Coquitlam"},{"@type":"City","name":"Port Moody"},{"@type":"City","name":"Burnaby"},{"@type":"City","name":"Vancouver"},{"@type":"City","name":"New Westminster"}],"sameAs":["https://www.facebook.com/profile.php?id=61598058157777"]},{"@type":"Service","@id":"https://vankojunk.ca/#junk-removal","name":"Junk removal","serviceType":"Junk removal","description":"Flat-price junk removal in Metro Vancouver and the Tri-Cities: items are carried out from inside and hauled away, with a firm price from photos before arrival. Mattress disposal +$39 each. Stairs without an elevator: $25 per floor for small loads, $50 per floor for medium/full loads. A lower written quote is beaten by 10%. No GST is added to the price shown.","provider":{"@id":"https://vankojunk.ca/#business"},"areaServed":[{"@type":"AdministrativeArea","name":"Metro Vancouver"},{"@type":"City","name":"Coquitlam"},{"@type":"City","name":"Port Coquitlam"},{"@type":"City","name":"Port Moody"},{"@type":"City","name":"Burnaby"},{"@type":"City","name":"Vancouver"},{"@type":"City","name":"New Westminster"}],"url":"https://vankojunk.ca/quote","hasOfferCatalog":{"@type":"OfferCatalog","name":"Flat load pricing","itemListElement":[{"@type":"Offer","name":"Single large item","description":"Flat price for one large item, carried out and hauled away.","price":99,"priceCurrency":"CAD","url":"https://vankojunk.ca/quote","itemOffered":{"@type":"Service","name":"Single large item"}},{"@type":"Offer","name":"Small load (up to 6 items)","description":"Flat price for a small load of up to 6 items, carried out and hauled away.","price":199,"priceCurrency":"CAD","url":"https://vankojunk.ca/quote","itemOffered":{"@type":"Service","name":"Small load (up to 6 items)"}},{"@type":"Offer","name":"Medium load (up to 12 items)","description":"Flat price for a medium load of up to 12 items, carried out and hauled away.","price":349,"priceCurrency":"CAD","url":"https://vankojunk.ca/quote","itemOffered":{"@type":"Service","name":"Medium load (up to 12 items)"}},{"@type":"Offer","name":"Full load / cleanout","description":"Flat price for a full load or cleanout, carried out and hauled away.","price":499,"priceCurrency":"CAD","url":"https://vankojunk.ca/quote","itemOffered":{"@type":"Service","name":"Full load / cleanout"}}]}}]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Self-hosted fonts (fast, no Google request): Archivo for headlines/prices, Public Sans for body/UI. Preloaded; display:swap in @font-face below. -->
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ===== CSS: layout, brand tokens (cream/charcoal/navy/green), components, responsive rules ===== -->
 <style>
-:root{--ink:#111110;--paper:#f5f2ea;--paper2:#ede8dc;--yellow:#ffd400;--grey:#5c594f;--ok:#0c6b34;--warn:#9a4a00;--bad:#a11212;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--cond:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+/* ===== Fonts: self-hosted variable woff2 (65 KB total), SIL OFL licences in fonts/.
+   Archivo = sturdy grotesque for headlines/prices (signage-like, trustworthy, not rounded-startup).
+   Public Sans = highly readable neutral sans for body, forms and buttons. ===== */
+@font-face{font-family:"Archivo";src:url("fonts/archivo-var.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-var.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{--ink:#111110;--paper:#f5f2ea;--paper2:#ede8dc;--yellow:#ffd400;--grey:#5c594f;--ok:#0c6b34;--warn:#9a4a00;--bad:#a11212;--sans:"Public Sans",-apple-system,"Segoe UI",Arial,sans-serif;--cond:"Archivo",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -375,23 +381,23 @@ footer .wrap{align-items:flex-start}
 footer p,footer div{text-align:left}
 .menu-panel a{text-align:left}
 
-/* Quote heading grid fix 2026-12-29: one Manrope scale, shared left edge */
-body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+/* Quote heading grid fix 2026-12-29: one type scale, shared left edge */
+body,button,input,select,textarea{font-family:var(--sans)}
 .builder{padding:48px 0 90px}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;margin:0}
-.sec-head h1{font:800 clamp(32px,4vw,44px)/1.05 "Manrope",sans-serif;letter-spacing:-.02em;text-transform:uppercase;text-align:left;margin:0}
-.sec-head p{font:500 16px/1.55 "Manrope",sans-serif;max-width:42rem;text-align:left;margin:0}
+.sec-head h1{font:800 clamp(32px,4vw,44px)/1.05 "Archivo",sans-serif;letter-spacing:-.02em;text-transform:uppercase;text-align:left;margin:0}
+.sec-head p{font:500 16px/1.55 "Public Sans",sans-serif;max-width:42rem;text-align:left;margin:0}
 .grid{margin-top:36px}
 .step-h{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;align-items:center;margin-bottom:16px}
-.step-h .num{width:42px;height:42px;font:800 18px/1 "Manrope",sans-serif;display:grid;place-items:center}
+.step-h .num{width:42px;height:42px;font:800 18px/1 "Archivo",sans-serif;display:grid;place-items:center}
 .step-copy{display:grid;gap:3px;align-content:center;min-width:0}
-.step-h h3{font:800 22px/1.15 "Manrope",sans-serif;letter-spacing:.01em;text-transform:uppercase;text-align:left;margin:0}
-.step-h p{font:500 14px/1.45 "Manrope",sans-serif;text-align:left;margin:0}
+.step-h h3{font:800 22px/1.15 "Archivo",sans-serif;letter-spacing:.01em;text-transform:uppercase;text-align:left;margin:0}
+.step-h p{font:500 14px/1.45 "Public Sans",sans-serif;text-align:left;margin:0}
 .cat-btn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:14px;padding:14px 22px;text-align:left}
 .cat-main{display:grid;gap:2px;min-width:0}
-.cat-btn .lab{font:800 11px/1.2 "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:left}
-.cat-btn .cur{font:800 20px/1.15 "Manrope",sans-serif;letter-spacing:.01em;text-transform:uppercase;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cat-btn .cnt{font:800 13px/1 "Manrope",sans-serif;justify-self:end}
+.cat-btn .lab{font:800 11px/1.2 "Public Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:left}
+.cat-btn .cur{font:800 20px/1.15 "Archivo",sans-serif;letter-spacing:.01em;text-transform:uppercase;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-btn .cnt{font:800 13px/1 "Public Sans",sans-serif;justify-self:end}
 .cat-btn .chev{margin:0;justify-self:end}
 .cat-btn .cnt[hidden]{display:none}
 @media(max-width:640px){.builder{padding:36px 0 80px}.sec-head h1{font-size:32px}.sec-head p{font-size:15px}.step-h{grid-template-columns:38px minmax(0,1fr);column-gap:12px}.step-h .num{width:38px;height:38px;font-size:16px}.step-h h3{font-size:20px}.cat-btn{padding:13px 18px}.cat-btn .cur{font-size:18px}}

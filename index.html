@@ -26,22 +26,30 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://vankojunk.ca/#business","name":"VANKO JUNK","description":"Junk removal in Metro Vancouver. Firm price from photos before arrival.","email":"quote@vankojunk.ca","url":"https://vankojunk.ca/","logo":"https://vankojunk.ca/logo.png","image":"https://vankojunk.ca/og-image.png","priceRange":"$99-$499","currenciesAccepted":"CAD","areaServed":[{"@type":"AdministrativeArea","name":"Metro Vancouver"},{"@type":"City","name":"Coquitlam"},{"@type":"City","name":"Port Coquitlam"},{"@type":"City","name":"Port Moody"},{"@type":"City","name":"Burnaby"},{"@type":"City","name":"Vancouver"},{"@type":"City","name":"New Westminster"}],"sameAs":["https://www.facebook.com/profile.php?id=61598058157777"]},{"@type":"Service","@id":"https://vankojunk.ca/#junk-removal","name":"Junk removal","serviceType":"Junk removal","description":"Flat-price junk removal in Metro Vancouver and the Tri-Cities: items are carried out from inside and hauled away, with a firm price from photos before arrival. Mattress disposal +$39 each. Stairs without an elevator: $25 per floor for small loads, $50 per floor for medium/full loads. A lower written quote is beaten by 10%. No GST is added to the price shown.","provider":{"@id":"https://vankojunk.ca/#business"},"areaServed":[{"@type":"AdministrativeArea","name":"Metro Vancouver"},{"@type":"City","name":"Coquitlam"},{"@type":"City","name":"Port Coquitlam"},{"@type":"City","name":"Port Moody"},{"@type":"City","name":"Burnaby"},{"@type":"City","name":"Vancouver"},{"@type":"City","name":"New Westminster"}],"url":"https://vankojunk.ca/quote","hasOfferCatalog":{"@type":"OfferCatalog","name":"Flat load pricing","itemListElement":[{"@type":"Offer","name":"Single large item","description":"Flat price for one large item, carried out and hauled away.","price":99,"priceCurrency":"CAD","url":"https://vankojunk.ca/quote","itemOffered":{"@type":"Service","name":"Single large item"}},{"@type":"Offer","name":"Small load (up to 6 items)","description":"Flat price for a small load of up to 6 items, carried out and hauled away.","price":199,"priceCurrency":"CAD","url":"https://vankojunk.ca/quote","itemOffered":{"@type":"Service","name":"Small load (up to 6 items)"}},{"@type":"Offer","name":"Medium load (up to 12 items)","description":"Flat price for a medium load of up to 12 items, carried out and hauled away.","price":349,"priceCurrency":"CAD","url":"https://vankojunk.ca/quote","itemOffered":{"@type":"Service","name":"Medium load (up to 12 items)"}},{"@type":"Offer","name":"Full load / cleanout","description":"Flat price for a full load or cleanout, carried out and hauled away.","price":499,"priceCurrency":"CAD","url":"https://vankojunk.ca/quote","itemOffered":{"@type":"Service","name":"Full load / cleanout"}}]}}]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Self-hosted fonts (fast, no Google request): Archivo for headlines/prices, Public Sans for body/UI. Preloaded; display:swap in @font-face below. -->
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ===== CSS: approved CEO design (cream/navy/green), grouped by section ===== -->
 <style>
+/* ===== Fonts: self-hosted variable woff2 (65 KB total), SIL OFL licences in fonts/.
+   Archivo = sturdy grotesque for headlines/prices (signage-like, trustworthy, not rounded-startup).
+   Public Sans = highly readable neutral sans for body, forms and buttons. ===== */
+@font-face{font-family:"Archivo";src:url("fonts/archivo-var.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-var.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+
 /* Design tokens: brand colours, corner radius, card shadow. */
 :root{
   --cream:#fbf6ec; --paper:#fffdf8; --ink:#20242a; --muted:#62676f;
   --navy:#0f2f44; --green:#6fae16; --green-dark:#4f7d0e; --line:#e6ddcb;
-  --radius:22px; --shadow:0 24px 60px rgba(15,47,68,.12);
+  --radius:22px; --font-display:"Archivo",Arial,sans-serif; --font-body:"Public Sans",-apple-system,"Segoe UI",Arial,sans-serif; --shadow:0 24px 60px rgba(15,47,68,.12);
 }
+/* Prices/numbers use tabular figures so amounts align cleanly. */
+.amount,.extra .big,.qc-row b,.qc-total{font-variant-numeric:tabular-nums}
 /* Base reset and page defaults (cream background, system font stack). */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);
-  font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  font-family:var(--font-body);
   -webkit-font-smoothing:antialiased;line-height:1.55}
 a{color:inherit}
 /* Thin RGB hairline strip shown at the very top of the page. */
@@ -79,7 +87,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.92);backdro
 .fb-link:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 /* Shared typography: eyebrow labels, headings, lead paragraph, section spacing. */
 .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--green-dark);margin:0 0 16px}
-h1,h2,h3{line-height:1.05;letter-spacing:-.035em;margin:0;color:var(--navy)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.05;letter-spacing:-.028em;margin:0;color:var(--navy)}
 h1{font-size:clamp(48px,7vw,88px);font-weight:900}
 h1 .gone{color:var(--green)}
 h2{font-size:clamp(34px,4.4vw,54px);font-weight:900}
@@ -107,7 +115,7 @@ section{padding:88px 0}
   background:linear-gradient(90deg,#e5484d,#6fae16,#2563eb)}
 .qc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .qc-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted)}
-.qc-title{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-top:4px}
+.qc-title{font-family:var(--font-display);font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-top:4px}
 .locked{background:#eef6df;color:var(--green-dark);font-weight:800;font-size:13px;border-radius:999px;padding:7px 13px;white-space:nowrap}
 .qc-photo{margin:22px 0;border:1.5px dashed #cfc4ab;border-radius:18px;background:var(--cream);
   padding:26px 20px;text-align:center;color:var(--muted)}
@@ -136,7 +144,7 @@ section{padding:88px 0}
 .tier .tag{align-self:flex-start;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
   color:var(--green-dark);background:#eef6df;border-radius:999px;padding:6px 11px;margin-bottom:18px}
 .tier.pop .tag{background:var(--green);color:#fff}
-.amount{font-size:56px;font-weight:900;letter-spacing:-.045em;color:var(--navy);line-height:1;margin:14px 0 4px}
+.amount{font-family:var(--font-display);font-size:56px;font-weight:900;letter-spacing:-.045em;color:var(--navy);line-height:1;margin:14px 0 4px}
 .amount small{font-size:15px;letter-spacing:0;color:var(--muted);font-weight:700}
 .tier.pop .amount small{color:#c9d6df}
 .tier p{color:var(--muted);margin:10px 0 0;font-size:15.5px}
@@ -149,7 +157,7 @@ section{padding:88px 0}
 .extra{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff}
 .extra b{display:block;font-size:19px;color:var(--navy);letter-spacing:-.02em}
 .extra span{color:var(--muted);font-size:15px}
-.extra .big{font-size:32px;font-weight:900;color:var(--green-dark);letter-spacing:-.03em}
+.extra .big{font-family:var(--font-display);font-size:32px;font-weight:900;color:var(--green-dark);letter-spacing:-.03em}
 .price-foot{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
   background:#eef6df;border-radius:var(--radius);padding:24px 28px}
 .price-foot p{margin:0;font-size:17px;color:var(--navy)}
