@@ -631,6 +631,10 @@ function mailto(q,firm){var t=quoteText(q,firm);return "mailto:quote@vankojunk.c
    FormSubmit redirects the iframe to _next (?sent=1) on success, which is
    same-origin again, so we can detect it and show the success message here. */
 var FORMSUBMIT_ENDPOINT="https://formsubmit.co/quote@vankojunk.ca";
+/* Own backend switch: set to "https://api.vankojunk.ca/api/quote" once the
+   Cloudflare Worker (owner-system/worker.js) is deployed and tested.
+   Empty = current FormSubmit flow, unchanged. */
+var OWN_QUOTE_ENDPOINT="";
 var sentKey="",sending=false;
 function sendStatus(msg,isErr){var el=$("qSendStatus");el.hidden=!msg;el.textContent=msg||"";el.className="sendstatus"+(isErr?" err":"")}
 function prepareFile(photo,cb){
@@ -662,10 +666,6 @@ function fail(msg){sending=false;btn.disabled=false;update();sendStatus(msg,true
 function post(){
 var total=files.reduce(function(a,f){return a+f.size},0);
 if(total>10*1024*1024){fail("Your photos are over the 10 MB sending limit. Remove a photo, or use one of the options below and attach them there.");return}
-var frame=$("vankoSubmitFrame");
-if(!frame){frame=document.createElement("iframe");frame.id="vankoSubmitFrame";frame.name="vankoSubmitFrame";frame.hidden=true;frame.title="Quote submission";document.body.appendChild(frame)}
-var form=document.createElement("form");
-form.method="POST";form.action=FORMSUBMIT_ENDPOINT;form.enctype="multipart/form-data";form.target="vankoSubmitFrame";form.style.display="none";
 var nextUrl=(location.protocol==="http:"||location.protocol==="https:")?location.origin+location.pathname+"?sent=1":"https://vankojunk.ca/quote.html?sent=1";
 var fields={
 _subject:t.subject,_cc:q.email,_replyto:q.email,_template:"table",_captcha:"false",_next:nextUrl,
@@ -679,6 +679,22 @@ total:money2(q.total),quote_code:key,
 hazards:q.hazards.join(", "),manual_review_items:q.manual.join(", "),
 message:t.body
 };
+if(OWN_QUOTE_ENDPOINT){
+  var fd=new FormData();
+  Object.keys(fields).forEach(function(k){fd.append(k,fields[k])});
+  files.forEach(function(f){fd.append("attachment",f,f.name||"photo.jpg")});
+  fetch(OWN_QUOTE_ENDPOINT,{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(d){
+    sending=false;
+    if(d&&d.ok){sentKey=key;update();
+      sendStatus("✓ Quote sent — thank you! A copy is on its way to "+q.email+". We'll reply from quote@vankojunk.ca to confirm your booking. The $50 deposit is only due after you accept the firm price.");
+    }else{fail("We couldn't send your quote just now. Please use one of the options below — your quote details are ready to go.")}
+  }).catch(function(){fail("We couldn't send your quote just now. Please use one of the options below — your quote details are ready to go.")});
+  return;
+}
+var frame=$("vankoSubmitFrame");
+if(!frame){frame=document.createElement("iframe");frame.id="vankoSubmitFrame";frame.name="vankoSubmitFrame";frame.hidden=true;frame.title="Quote submission";document.body.appendChild(frame)}
+var form=document.createElement("form");
+form.method="POST";form.action=FORMSUBMIT_ENDPOINT;form.enctype="multipart/form-data";form.target="vankoSubmitFrame";form.style.display="none";
 Object.keys(fields).forEach(function(k){var inp=document.createElement("input");inp.type="hidden";inp.name=k;inp.value=fields[k];form.appendChild(inp)});
 var honey=document.createElement("input");honey.type="text";honey.name="_honey";honey.style.display="none";form.appendChild(honey);
 try{

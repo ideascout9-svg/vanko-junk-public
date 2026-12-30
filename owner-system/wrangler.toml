@@ -1,0 +1,19 @@
+name = "vanko-quote"
+main = "worker.js"
+compatibility_date = "2026-12-29"
+# Route after DNS moves to Cloudflare: api.vankojunk.ca/* and app.vankojunk.ca/*
+# routes = [{ pattern = "api.vankojunk.ca/*", zone_name = "vankojunk.ca" }]
+
+[vars]
+ALLOWED_ORIGIN = "https://vankojunk.ca"
+OWNER_EMAILS = "rahmanian.shervin@gmail.com,vankojunk@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vanko-quotes"
+database_id = "REPLACE_AFTER_wrangler_d1_create"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "vanko-quote-photos"
+# Secrets via: wrangler secret put TURNSTILE_SECRET / RESEND_API_KEY (never commit)
