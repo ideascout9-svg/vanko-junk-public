@@ -468,6 +468,55 @@ select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(111
 footer{background:var(--cream);border-top:1px solid var(--line);color:var(--mut)}
 footer a{color:var(--navy)}
 @media(max-width:960px){.mbar{background:rgba(15,47,68,.97);color:#fff;border-top:none}.mbar .sub{color:#bfe39a}.mbar a{background:var(--green);color:#fff;border-radius:999px}}
+
+/* ===== Multi-open category accordion 2026-12-30: every category header
+   toggles only its own item panel; several panels can stay open at once
+   and selections in closed categories are kept and counted. ===== */
+.cat-acc{display:grid;gap:12px}
+.cat-sec{border:1px solid var(--line);border-radius:22px;background:var(--paper);overflow:hidden;box-shadow:0 14px 36px rgba(15,47,68,.07)}
+.cat-head{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:14px;padding:16px 22px;background:var(--paper);color:var(--navy);border:none;cursor:pointer;text-align:left;transition:background .18s}
+.cat-head:hover{background:#f3f9e8}
+.cat-head:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.cat-sec.open .cat-head{background:var(--navy);color:#fff}
+.cat-head .lab{display:block;font:800 11px/1.2 "Public Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green-dark)}
+.cat-sec.open .cat-head .lab{color:#bfe39a}
+.cat-head .cur{display:block;font:800 20px/1.15 "Archivo",sans-serif;letter-spacing:.01em}
+.cat-head .cnt{background:#eef6df;color:var(--green-dark);border-radius:999px;padding:5px 12px;font:800 13px/1 "Public Sans",sans-serif;white-space:nowrap}
+.cat-sec.open .cat-head .cnt{background:var(--green);color:#fff}
+.cat-head .cnt[hidden]{display:none}
+.cat-head .chev{stroke:var(--navy);background:#eef6df;border-radius:50%;padding:5px;width:32px;height:32px;transition:transform .25s}
+.cat-sec.open .cat-head .chev{stroke:#fff;background:var(--green);transform:rotate(180deg)}
+.cat-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1)}
+.cat-sec.open .cat-panel{grid-template-rows:1fr}
+.cat-panel-in{overflow:hidden;min-height:0}
+.cat-panel .item:last-child{border-bottom:none}
+@media(max-width:640px){.cat-head{padding:14px 18px}.cat-head .cur{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.cat-panel,.cat-head .chev{transition:none}}
+
+/* Smooth accordion motion: panels ease open/closed, items stagger in
+   when their category opens, chevron rotates, badge pops on change.
+   All of it is disabled under prefers-reduced-motion below. */
+.cat-panel{opacity:.35;transition:grid-template-rows .38s cubic-bezier(.22,.9,.24,1),opacity .3s ease}
+.cat-sec.open .cat-panel{opacity:1}
+.cat-head{transition:background .25s ease,color .25s ease}
+.cat-head .chev{transition:transform .38s cubic-bezier(.22,.9,.24,1),background .25s ease}
+.cat-sec.open .cat-panel .item{animation:itemIn .42s cubic-bezier(.22,.9,.24,1) both}
+.cat-sec.open .cat-panel .item:nth-child(1){animation-delay:.02s}
+.cat-sec.open .cat-panel .item:nth-child(2){animation-delay:.05s}
+.cat-sec.open .cat-panel .item:nth-child(3){animation-delay:.08s}
+.cat-sec.open .cat-panel .item:nth-child(4){animation-delay:.11s}
+.cat-sec.open .cat-panel .item:nth-child(5){animation-delay:.14s}
+.cat-sec.open .cat-panel .item:nth-child(6){animation-delay:.17s}
+.cat-sec.open .cat-panel .item:nth-child(7){animation-delay:.2s}
+.cat-sec.open .cat-panel .item:nth-child(8){animation-delay:.23s}
+.cat-sec.open .cat-panel .item:nth-child(n+9){animation-delay:.26s}
+@keyframes itemIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cat-head .cnt{animation:badgePop .3s cubic-bezier(.22,.9,.24,1)}
+@keyframes badgePop{from{transform:scale(.8)}to{transform:scale(1)}}
+.item{transition:background .25s ease}
+.stepper button{transition:background .18s ease,transform .12s ease}
+.stepper button:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){.cat-panel,.cat-head,.cat-head .chev,.item,.stepper button{transition:none}.cat-sec.open .cat-panel .item,.cat-head .cnt{animation:none}}
 </style>
 </head>
 <!-- ===== PAGE BODY: visible sections in reading order ===== -->
@@ -499,16 +548,9 @@ footer a{color:var(--navy)}
 <div>
 <!-- ===== Section ===== -->
 <section class="step" aria-labelledby="s1">
-<div class="step-h"><div class="num">1</div><div class="step-copy"><h3 id="s1">What have you got?</h3><p>Open the dropdown, pick a category, set quantities. Everything you pick shows in your quote.</p></div></div>
-<div class="cat-wrap" id="catWrap">
-<button class="cat-btn" id="catBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose a category">
-<span class="cat-main"><span class="lab">Category</span><span class="cur" id="catCur">Furniture</span></span>
-<span class="cnt" id="catCnt" hidden>0</span>
-<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6f6a5f" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
-</button>
-<div class="cat-menu" id="catMenu" role="listbox" aria-label="Item categories"></div>
-</div>
-<div class="panel" id="panel"></div>
+<div class="step-h"><div class="num">1</div><div class="step-copy"><h3 id="s1">What have you got?</h3><p>Tap a category to open its items. Open as many categories as you like — everything you pick stays in your quote.</p></div></div>
+<!-- Multi-open category accordion: headers + item panels are rendered by renderCats() below. -->
+<div class="cat-acc" id="catAcc"></div>
 </section>
 
 <!-- ===== Section ===== -->
@@ -600,37 +642,61 @@ var CATS=[
 var ITEMS={};
 CATS.forEach(function(c){c.items.forEach(function(it){ITEMS[it[0]]={qty:0,cat:c.id,mattress:!!(it[2]&&it[2].mattress),manual:!!(it[2]&&it[2].manual),cleanout:!!(it[2]&&it[2].cleanout),count:(it[2]&&it[2].count)||1}})});
 ["Coquitlam","Port Coquitlam","Port Moody","Burnaby","Vancouver","New Westminster","Surrey","Langley","Maple Ridge","Pitt Meadows","Richmond","North Vancouver","West Vancouver","Delta","White Rock","Other Metro Vancouver"].forEach(function(c){var o=document.createElement("option");o.textContent=c;$("city").appendChild(o)});
-var activeTab="furniture";
+/* Open-category state: a set of category ids whose item panels are open.
+   Several categories can be open at once; closing one never clears its
+   selections, which stay counted in the quote. Furniture starts open. */
+var openCats={furniture:true};
 /* catCount — Count selected items in one category. Input: category object. Returns total quantity (number). No side effects. */
 function catCount(c){return c.items.reduce(function(s,it){return s+ITEMS[it[0]].qty},0)}
-/* renderTabs — Rebuild category tab buttons from state. No inputs. Side effect: rewrites tab DOM + active styling. Returns nothing. */
-function renderTabs(){
-var cur=CATS.filter(function(x){return x.id===activeTab})[0];
-$("catCur").textContent=cur.label;
-var n=catCount(cur);$("catCnt").hidden=!n;$("catCnt").textContent=n;
-$("catMenu").innerHTML=CATS.map(function(c){var k=catCount(c);
-return '<button type="button" class="cat-opt'+(c.id===activeTab?' sel':'')+'" role="option" tabindex="-1" data-tab="'+c.id+'" aria-selected="'+(c.id===activeTab)+'">'+c.label+(k?' <span class="cnt">'+k+'</span>':'')+'<span class="tick" aria-hidden="true">&#10003;</span></button>'}).join("");
-Array.prototype.forEach.call($("catMenu").children,function(b){b.addEventListener("click",function(){selectCat(b.dataset.tab)})});
+/* itemRow — Build the HTML for one item row with its quantity stepper.
+   Input: item tuple [name, note, flags]. Returns an HTML string. No side effects. */
+function itemRow(it){var d=ITEMS[it[0]];
+var flag=d.manual?'<span class="flag manual">Manual review</span>':(d.mattress?'<span class="flag">+$39</span>':"");
+return '<div class="item'+(d.qty?' on':'')+'" data-row="'+it[0]+'"><div class="info"><div class="name">'+it[0]+flag+'</div>'+(it[1]?'<div class="note">'+it[1]+'</div>':'')+'</div><div class="stepper"><button type="button" data-dec="'+it[0]+'" aria-label="Remove one '+it[0]+'">\u2212</button><div class="q">'+d.qty+'</div><button type="button" data-inc="'+it[0]+'" aria-label="Add one '+it[0]+'">+</button></div></div>'}
+/* renderCats — Render every category as an accordion section: a header
+   button (label, selected-count badge, chevron) plus its item panel.
+   Panels listed in openCats start open; the rest start closed.
+   No inputs. Side effect: rewrites the accordion DOM and binds header
+   toggles and quantity steppers. Returns nothing. */
+function renderCats(){
+$("catAcc").innerHTML=CATS.map(function(c){var k=catCount(c),open=!!openCats[c.id];
+return '<div class="cat-sec'+(open?' open':'')+'" data-cat="'+c.id+'">'
++'<button type="button" class="cat-head" data-head="'+c.id+'" aria-expanded="'+open+'" aria-controls="catPanel-'+c.id+'">'
++'<span class="cat-main"><span class="lab">Category</span><span class="cur">'+c.label+'</span></span>'
++'<span class="cnt" data-cnt="'+c.id+'"'+(k?'':' hidden')+'>'+k+' selected</span>'
++'<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></button>'
++'<div class="cat-panel" id="catPanel-'+c.id+'"><div class="cat-panel-in">'
++c.items.map(itemRow).join("")
++'</div></div></div>'}).join("");
+Array.prototype.forEach.call($("catAcc").querySelectorAll("[data-head]"),function(b){b.addEventListener("click",function(){toggleCat(b.dataset.head)})});
+Array.prototype.forEach.call($("catAcc").querySelectorAll("[data-inc]"),function(b){b.addEventListener("click",function(){changeQty(b.dataset.inc,1)})});
+Array.prototype.forEach.call($("catAcc").querySelectorAll("[data-dec]"),function(b){b.addEventListener("click",function(){changeQty(b.dataset.dec,-1)})});
 }
-/* selectCat — Switch active item category. Input: category id. Side effects: re-renders tabs/panel, closes picker, restores focus. Returns nothing. */
-function selectCat(id){activeTab=id;renderTabs();renderPanel(true);setCat(false);$("catBtn").focus()}
-/* setCat — Open/close category picker. Input: boolean. Side effect: CSS class + aria-expanded. Returns nothing. */
-function setCat(open){$("catWrap").classList.toggle("open",open);$("catBtn").setAttribute("aria-expanded",open?"true":"false")}
-$("catBtn").addEventListener("click",function(e){e.stopPropagation();setCat(!$("catWrap").classList.contains("open"))});
-$("catBtn").addEventListener("keydown",function(e){
-if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();setCat(true);
-var opts=$("catMenu").children,idx=CATS.map(function(c){return c.id}).indexOf(activeTab);
-opts[idx].focus()}});
-$("catMenu").addEventListener("keydown",function(e){
-var opts=Array.prototype.slice.call($("catMenu").children),i=opts.indexOf(document.activeElement);
-if(e.key==="ArrowDown"){e.preventDefault();opts[(i+1)%opts.length].focus()}
-else if(e.key==="ArrowUp"){e.preventDefault();opts[(i-1+opts.length)%opts.length].focus()}
-else if(e.key==="Home"){e.preventDefault();opts[0].focus()}
-else if(e.key==="End"){e.preventDefault();opts[opts.length-1].focus()}
-else if(e.key==="Escape"){e.preventDefault();setCat(false);$("catBtn").focus()}
-else if(e.key==="Tab"){setCat(false)}});
-document.addEventListener("click",function(e){if(!$("catWrap").contains(e.target))setCat(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")setCat(false)});
+/* toggleCat — Open or close one category panel without touching the
+   others, so multiple categories can stay open together.
+   Input: category id. Side effects: flips openCats, the section class
+   and aria-expanded. Selections are never cleared. Returns nothing. */
+function toggleCat(id){
+openCats[id]=!openCats[id];
+var sec=$("catAcc").querySelector('[data-cat="'+id+'"]');
+sec.classList.toggle("open",!!openCats[id]);
+sec.querySelector("[data-head]").setAttribute("aria-expanded",openCats[id]?"true":"false");
+}
+/* changeQty — Add or remove one of an item, then refresh only that row,
+   its category badge and the quote (no full re-render, so open panels,
+   scroll position and focus stay put).
+   Inputs: item name, delta (+1 or -1). Returns nothing. */
+function changeQty(name,delta){
+var d=ITEMS[name];
+d.qty=Math.max(0,Math.min(50,d.qty+delta));
+var row=$("catAcc").querySelector('[data-row="'+name+'"]');
+row.classList.toggle("on",d.qty>0);
+row.querySelector(".q").textContent=d.qty;
+var c=CATS.filter(function(x){return x.id===d.cat})[0],k=catCount(c);
+var badge=$("catAcc").querySelector('[data-cnt="'+c.id+'"]');
+badge.hidden=!k;badge.textContent=k+" selected";
+update();
+}
 (function(){var wrap=$("navMenu"),btn=$("navBtn");
 /* set — Open/close the mobile menu. Input: boolean open. Side effect: toggles CSS class + aria-expanded. Returns nothing. */
 function set(open){wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",open?"true":"false")}
@@ -639,16 +705,6 @@ document.addEventListener("click",function(e){if(!wrap.contains(e.target))set(fa
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&wrap.classList.contains("open")){set(false);btn.focus()}});
 wrap.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
 })();
-/* renderPanel — Render item rows for active category. Input: animate flag. Side effect: rewrites panel DOM, binds quantity controls. Returns nothing. */
-function renderPanel(anim){
-var c=CATS.filter(function(x){return x.id===activeTab})[0];
-$("panel").innerHTML=c.items.map(function(it){var d=ITEMS[it[0]];
-var flag=d.manual?'<span class="flag manual">Manual review</span>':(d.mattress?'<span class="flag">+$39</span>':"");
-return '<div class="item'+(d.qty?' on':'')+'"><div class="info"><div class="name">'+it[0]+flag+'</div>'+(it[1]?'<div class="note">'+it[1]+'</div>':'')+'</div><div class="stepper"><button type="button" data-dec="'+it[0]+'" aria-label="Remove one '+it[0]+'">−</button><div class="q">'+d.qty+'</div><button type="button" data-inc="'+it[0]+'" aria-label="Add one '+it[0]+'">+</button></div></div>'}).join("");
-Array.prototype.forEach.call($("panel").querySelectorAll("[data-inc]"),function(b){b.addEventListener("click",function(){ITEMS[b.dataset.inc].qty=Math.min(50,ITEMS[b.dataset.inc].qty+1);renderTabs();renderPanel();update()})});
-Array.prototype.forEach.call($("panel").querySelectorAll("[data-dec]"),function(b){b.addEventListener("click",function(){ITEMS[b.dataset.dec].qty=Math.max(0,ITEMS[b.dataset.dec].qty-1);renderTabs();renderPanel();update()})});
-if(anim){var p=$("panel");p.classList.remove("anim");void p.offsetWidth;p.classList.add("anim")}
-}
 /* Photo state: accepted photos plus in-flight checks, capped at MAX_PHOTOS (matches the quote worker). */
 var photos=[],pendingPhotos=0;
 var MAX_PHOTOS=10;
@@ -905,7 +961,7 @@ return q;
 ["city","building","floor","elevator","parking","carry","date","urgency","name","mobile","email","stairs","confirm"].forEach(function(id){$(id).addEventListener("input",update);$(id).addEventListener("change",update)});
 $("elevator").addEventListener("change",function(){var no=$("elevator").value==="no";$("stairsWrap").hidden=!no;if(no){var f=parseInt($("floor").value)||0;$("stairs").value=Math.max(1,f-1||1)}update()});
 Array.prototype.forEach.call($("hazards").querySelectorAll("input"),function(i){i.addEventListener("change",function(){i.closest(".haz").classList.toggle("on",i.checked);update()})});
-renderTabs();renderPanel();update();
+renderCats();update();
 if(/[?&]sent=1(&|$)/.test(location.search)&&window===window.top){
 sendStatus("✓ Quote sent — thank you! A copy is on its way to your email. We'll reply from quote@vankojunk.ca to confirm your booking. The $50 deposit is only due after you accept the firm price.");
 if(history.replaceState)history.replaceState(null,"",location.pathname+location.hash);
