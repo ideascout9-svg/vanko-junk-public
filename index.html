@@ -53,7 +53,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
   -webkit-font-smoothing:antialiased;line-height:1.55}
 a{color:inherit}
 /* Thin RGB hairline strip shown at the very top of the page. */
-.rgb{height:3px;background:linear-gradient(90deg,#e5484d 0 33%,#6fae16 33% 66%,#2563eb 66% 100%)}
+.rgb{height:3px;background:linear-gradient(90deg,#e5484d 0%,#f59e0b 22%,#6fae16 48%,#14b8a6 72%,#2563eb 100%)}
 /* Centred content column shared by every section. */
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 /* Sticky top header: logo, section links, quote button. */
@@ -112,7 +112,7 @@ section{padding:88px 0}
 .quote-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
   padding:28px;position:relative}
 .quote-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:28px 28px 0 0;
-  background:linear-gradient(90deg,#e5484d,#6fae16,#2563eb)}
+  background:linear-gradient(90deg,#e5484d,#f59e0b,#6fae16,#14b8a6,#2563eb)}
 .qc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .qc-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted)}
 .qc-title{font-family:var(--font-display);font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-top:4px}
@@ -236,7 +236,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);
   .wrap{padding:0 20px}
   .logo{height:44px}
   /* Phone header: tighter gaps and a slightly smaller quote button so the
-     logo, Facebook icon and button all fit on one row without overflow. */
+     logo and button all fit on one row without overflow. */
   .nav{gap:12px}
   .nav-actions{gap:10px}
   .nav .btn-sm{padding:10px 16px;font-size:14.5px;white-space:nowrap}
@@ -259,11 +259,40 @@ footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);
   footer{padding-bottom:120px}
 }
 
-/* Facebook icon link: header + footer, navy circle with white f glyph. */
+/* Facebook icon link: footer only, navy circle with white f glyph. */
 .fb{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;
   border-radius:50%;background:var(--navy);color:#fff;text-decoration:none;transition:background .15s ease}
 .fb:hover{background:#1877f2}
 .fb svg{width:20px;height:20px;fill:currentColor;display:block}
+
+/* Header polish 2026-12-30: cleaner top bar, logo in a soft white pill,
+   pill nav links, one clear quote button. Facebook lives in footer only. */
+header{background:rgba(251,246,236,.96);box-shadow:0 10px 34px rgba(15,47,68,.07)}
+.nav{padding:12px 0;gap:26px}
+.nav>a:first-child{background:#fff;border:1px solid var(--line);border-radius:18px;padding:7px 14px;box-shadow:0 8px 24px rgba(15,47,68,.06)}
+.logo{height:46px}
+.navlinks{gap:4px;background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:999px;padding:5px}
+.navlinks a{padding:8px 14px;border-radius:999px;transition:background .15s ease,color .15s ease}
+.navlinks a:hover{background:#eef6df;color:var(--green-dark)}
+.nav .btn-sm{padding:13px 22px;box-shadow:0 12px 28px rgba(111,174,22,.30)}
+@media(max-width:640px){.nav{padding:10px 0}.nav>a:first-child{padding:5px 10px;border-radius:14px}.logo{height:38px}.nav .btn-sm{padding:11px 16px}}
+/* Example job photo: real licensed stock photo, clearly labelled as an
+   example only (not VANKO work), with the flat example price. */
+.example{background:var(--cream)}
+.example-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:stretch}
+.example-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);min-height:420px;background:#ddd}
+.example-photo img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.example-badge{position:absolute;left:18px;top:18px;background:rgba(15,47,68,.92);color:#fff;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:900;padding:9px 14px;border-radius:999px}
+.example-credit{position:absolute;left:18px;bottom:16px;background:rgba(255,253,248,.92);color:var(--navy);font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px}
+.example-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:34px;display:flex;flex-direction:column;justify-content:center}
+.example-price{font-family:var(--font-display);font-size:76px;line-height:1;font-weight:900;letter-spacing:-.05em;color:var(--navy);margin:14px 0 4px}
+.example-card p{color:var(--muted);font-size:17px;margin:14px 0 0}
+.example-list{list-style:none;padding:0;margin:24px 0}
+.example-list li{padding:9px 0 9px 28px;position:relative;border-top:1px solid var(--line);font-weight:650;color:#2c333c}
+.example-list li::before{content:"✓";position:absolute;left:0;color:var(--green-dark);font-weight:900}
+@media(max-width:900px){.example-grid{grid-template-columns:1fr}.example-photo{min-height:340px}}
+@media(max-width:640px){.example-photo{min-height:280px}.example-card{padding:26px}.example-price{font-size:62px}}
+
 /* Safety: never allow horizontal page overflow on small screens. */
 html,body{overflow-x:hidden}
 </style>
@@ -273,8 +302,7 @@ html,body{overflow-x:hidden}
 <!-- Top decoration: thin RGB hairline. -->
 <div class="rgb" aria-hidden="true"></div>
 
-<!-- Sticky header: logo (back to top), section anchor links, Facebook
-     icon link and quote CTA (grouped in .nav-actions). -->
+<!-- Sticky header: logo (back to top), section anchor links and quote CTA. -->
 <header>
   <div class="wrap nav">
     <a href="./" aria-label="VANKO JUNK home"><img class="logo" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
@@ -283,8 +311,6 @@ html,body{overflow-x:hidden}
       <a href="#area">Service area</a><a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
-      <!-- Facebook page link: inline SVG "f" icon (currentColor, no emoji). -->
-      <a class="fb-link" href="https://www.facebook.com/profile.php?id=61598058157777" target="_blank" rel="noopener" aria-label="VANKO JUNK on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.947 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
       <a class="btn btn-green btn-sm" href="quote">Get my firm price</a>
     </div>
   </div>
@@ -391,6 +417,39 @@ html,body{overflow-x:hidden}
       <p><strong>Only two extras exist</strong> — mattress and stairs — and both are in your
         quote before you book. No GST added to the price shown. No tip screen.</p>
       <a class="btn btn-navy" href="quote">Price my load →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- EXAMPLE JOB: real licensed stock photo, clearly labelled example only
+     (not VANKO work), showing how one sofa prices at the $99 flat tier. -->
+<section class="example" id="example">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Example job</p>
+      <h2>One sofa out. One flat price.</h2>
+      <p>This is an example photo — not our crew and not a past Vanko job. It shows the kind of photo that gets you a firm price.</p>
+    </div>
+    <div class="example-grid">
+      <figure class="example-photo">
+        <img src="example-sofa.jpg" alt="Example photo of two people lifting a wrapped sofa in a living room" width="1125" height="750" loading="lazy">
+        <span class="example-badge">Example photo</span>
+        <figcaption class="example-credit">Real stock photo · Blue Bird / Pexels</figcaption>
+      </figure>
+      <article class="example-card">
+        <p class="eyebrow">Example price</p>
+        <h3>Single large item</h3>
+        <div class="example-price">$99</div>
+        <p>One sofa, carried out from inside and hauled away. The price is locked from your photo before we arrive.</p>
+        <ul class="example-list">
+          <li>Carried out from inside</li>
+          <li>Haul-away included</li>
+          <li>Sweep before we leave</li>
+          <li>Pay after the job · no tip ask</li>
+        </ul>
+        <a class="btn btn-green" href="quote">Price my item →</a>
+      </article>
     </div>
   </div>
 </section>
@@ -544,7 +603,7 @@ html,body{overflow-x:hidden}
   <div class="wrap foot">
     <img src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314">
     <span>VANKO JUNK · Metro Vancouver &amp; the Tri-Cities · Flat prices $99–$499</span>
-    <span><a href="mailto:quote@vankojunk.ca"><strong>quote@vankojunk.ca</strong></a></span>
+    <span><a href="mailto:quote@vankojunk.ca"><strong>quote@vankojunk.ca</strong></a><br><a href="mailto:info@vankojunk.ca"><strong>info@vankojunk.ca</strong></a></span>
     <a class="fb" href="https://www.facebook.com/profile.php?id=61598058157777" target="_blank" rel="noopener" aria-label="VANKO JUNK on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
   </div>
 </footer>

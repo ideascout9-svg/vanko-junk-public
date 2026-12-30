@@ -409,7 +409,7 @@ body,button,input,select,textarea{font-family:var(--sans)}
    item, submit, tracking, SEO, schema or analytics behaviour changes. ===== */
 :root{--cream:#fbf6ec;--paper:#fffdf8;--ink:#20242a;--navy:#0f2f44;--green:#6fae16;--green-dark:#4f7d0e;--line:#e6ddcb;--mut:#62676f;--txt:#20242a;--bg:#fbf6ec;--panel:#fffdf8;--shadow:0 24px 60px rgba(15,47,68,.12)}
 body{background:var(--cream);color:var(--ink)}
-.rgb{height:3px;background:linear-gradient(90deg,#e5484d 0 33%,#6fae16 33% 66%,#2563eb 66% 100%)}
+.rgb{height:3px;background:linear-gradient(90deg,#e5484d 0%,#f59e0b 22%,#6fae16 48%,#14b8a6 72%,#2563eb 100%)}
 header{background:rgba(251,246,236,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);background-image:none;animation:none}
 .fb-link{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid #cfc4ab;background:var(--paper);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;transition:background .18s,color .18s,transform .18s}
 .fb-link svg{width:20px;height:20px;display:block;fill:currentColor}
@@ -456,7 +456,7 @@ select,input[type=text],input[type=tel],input[type=email],input[type=date],input
 select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(111,174,22,.18)}
 .haz{background:#fff;border:1px solid #cfc4ab;border-radius:999px}
 .quote{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.quote::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#e5484d,#6fae16,#2563eb)}
+.quote::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#e5484d,#f59e0b,#6fae16,#14b8a6,#2563eb)}
 .quote h3{color:var(--navy);text-transform:none;letter-spacing:-.02em}
 .quote .amount{color:var(--navy);letter-spacing:-.04em}
 .status.firm{color:var(--green-dark)}
@@ -517,6 +517,15 @@ footer a{color:var(--navy)}
 .stepper button{transition:background .18s ease,transform .12s ease}
 .stepper button:active{transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){.cat-panel,.cat-head,.cat-head .chev,.item,.stepper button{transition:none}.cat-sec.open .cat-panel .item,.cat-head .cnt{animation:none}}
+
+/* Header polish 2026-12-30: cleaner top bar matching home; Facebook in footer only. */
+header{background:rgba(251,246,236,.96);box-shadow:0 10px 34px rgba(15,47,68,.07)}
+.hbar{padding-top:12px;padding-bottom:12px}
+header .logo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:7px 14px;box-shadow:0 8px 24px rgba(15,47,68,.06);display:inline-flex}
+.logo-img{height:46px}
+header .mail{background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;color:var(--navy);text-decoration:none}
+.menu-btn{padding:11px 18px;font-weight:800;box-shadow:0 8px 24px rgba(15,47,68,.06)}
+@media(max-width:640px){header .logo{padding:5px 10px;border-radius:14px}.logo-img{height:38px}header .mail{display:none}}
 </style>
 </head>
 <!-- ===== PAGE BODY: visible sections in reading order ===== -->
@@ -526,7 +535,6 @@ footer a{color:var(--navy)}
 <a class="logo" href="./" aria-label="VANKO JUNK home"><img class="logo-img" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
 <div class="right">
 <a class="mail" href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a>
-<!-- Facebook Page link (icon only, opens in a new tab). --><a class="fb-link" href="https://www.facebook.com/profile.php?id=61598058157777" target="_blank" rel="noopener" aria-label="VANKO JUNK on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.947 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
 <div class="menu-wrap" id="navMenu">
 <button class="menu-btn" id="navBtn" aria-haspopup="true" aria-expanded="false">Menu
 <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
@@ -618,7 +626,7 @@ footer a{color:var(--navy)}
 <footer><div class="wrap">
 <div><a class="logo" href="./" aria-label="VANKO JUNK home"><img class="logo-img" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
 <p>Junk removal across Metro Vancouver — Coquitlam, Port Coquitlam, Port Moody, Burnaby, Vancouver, Surrey and beyond. Send a photo. Get a firm price. Gone.</p></div>
-<div><p style="margin-top:0">Quotes &amp; booking<br><a href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a></p>
+<div><p style="margin-top:0">Quotes &amp; booking<br><a href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a><br><a href="mailto:info@vankojunk.ca">info@vankojunk.ca</a></p>
 <p>Weekend pickups available.<br>Flat prices. No tax added.</p>
 <!-- Facebook Page link (icon only, opens in a new tab). --><a class="fb-link" href="https://www.facebook.com/profile.php?id=61598058157777" target="_blank" rel="noopener" aria-label="VANKO JUNK on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.947 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></div>
 </div></footer>
