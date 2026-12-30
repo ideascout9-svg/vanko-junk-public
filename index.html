@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- CODE COMMENTS: VANKO JUNK home page. Purpose: explain flat-price photo quote, show prices/trust/service area, send visitors to /quote. Inputs: none (static). Side effects: menu toggle + analytics beacon only. -->
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
@@ -28,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- ===== CSS: layout, brand tokens (cream/charcoal/navy/green), components, responsive rules ===== -->
 <style>
 :root{--ink:#111110;--paper:#f5f2ea;--yellow:#ffd400;--grey:#5c594f;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--cond:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -273,6 +275,7 @@ footer span{text-align:right}
 @media(prefers-reduced-motion:reduce){.ghost{animation:none}}
 </style>
 </head>
+<!-- ===== PAGE BODY: visible sections in reading order ===== -->
 <body>
 <header><div class="wrap hbar">
 <a class="logo" href="./" aria-label="VANKO JUNK home">
@@ -315,6 +318,7 @@ footer span{text-align:right}
 <b>3</b>Firm price instantly — pay after the job
 </p>
 
+<!-- ===== Section ===== -->
 <section class="trust rise d5" aria-label="Why VANKO JUNK">
 <h2>Shervin &amp; Mamzi · your local team</h2>
 <ul>
@@ -342,10 +346,12 @@ footer span{text-align:right}
 <span>Serving Metro Vancouver · <a class="mail" href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a></span>
 </div></footer>
 
+<!-- ===== JavaScript: state, pricing, rendering, events (functions commented individually) ===== -->
 <script>
 "use strict";
 (function(){
 var wrap=document.getElementById("navMenu"),btn=document.getElementById("navBtn");
+/* set — Open/close the mobile menu. Input: boolean open. Side effect: toggles CSS class + aria-expanded. Returns nothing. */
 function set(open){wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",open?"true":"false")}
 btn.addEventListener("click",function(e){e.stopPropagation();set(!wrap.classList.contains("open"))});
 document.addEventListener("click",function(e){if(!wrap.contains(e.target))set(false)});

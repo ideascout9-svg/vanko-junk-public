@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- CODE COMMENTS: VANKO JUNK quote builder. Purpose: pick items/photos, compute firm flat price, submit to api.vankojunk.ca (mailto fallback). Side effects: sessionStorage source, network POST on submit. -->
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
@@ -27,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- ===== CSS: layout, brand tokens (cream/charcoal/navy/green), components, responsive rules ===== -->
 <style>
 :root{--ink:#111110;--paper:#f5f2ea;--paper2:#ede8dc;--yellow:#ffd400;--grey:#5c594f;--ok:#0c6b34;--warn:#9a4a00;--bad:#a11212;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--cond:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -396,6 +398,7 @@ body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSy
 .logo-img{height:54px;width:auto;display:block}@media(max-width:640px){.logo-img{height:42px}}footer .logo-img{height:48px}
 </style>
 </head>
+<!-- ===== PAGE BODY: visible sections in reading order ===== -->
 <body>
 <header><div class="wrap hbar">
 <a class="logo" href="./" aria-label="VANKO JUNK home"><img class="logo-img" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
@@ -420,6 +423,7 @@ body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSy
 <p>Two minutes. If your photo is clear and your selection is complete, your price is firm — locked before booking.</p></div>
 <div class="grid">
 <div>
+<!-- ===== Section ===== -->
 <section class="step" aria-labelledby="s1">
 <div class="step-h"><div class="num">1</div><div class="step-copy"><h3 id="s1">What have you got?</h3><p>Open the dropdown, pick a category, set quantities. Everything you pick shows in your quote.</p></div></div>
 <div class="cat-wrap" id="catWrap">
@@ -433,6 +437,7 @@ body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSy
 <div class="panel" id="panel"></div>
 </section>
 
+<!-- ===== Section ===== -->
 <section class="step" aria-labelledby="s2">
 <div class="step-h"><div class="num">2</div><div class="step-copy"><h3 id="s2">Add photos</h3><p>One clear, well-lit photo of everything is enough. We check clarity right here.</p></div></div>
 <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add photos">
@@ -445,6 +450,7 @@ body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSy
 <label class="confirm"><input type="checkbox" id="confirm"><span>Everything is in the photos and my selection is complete.</span></label>
 </section>
 
+<!-- ===== Section ===== -->
 <section class="step" aria-labelledby="s3">
 <div class="step-h"><div class="num">3</div><div class="step-copy"><h3 id="s3">Access &amp; details</h3><p>So the firm price holds on the day — no doorstep surprises.</p></div></div>
 <div class="fields">
@@ -500,6 +506,7 @@ body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSy
 
 <div class="mbar"><div><div class="sub" id="mSub">Your quote</div><div class="amt" id="mAmt">$0</div></div><a href="#result">See quote</a></div>
 
+<!-- ===== JavaScript: state, pricing, rendering, events (functions commented individually) ===== -->
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -517,7 +524,9 @@ var ITEMS={};
 CATS.forEach(function(c){c.items.forEach(function(it){ITEMS[it[0]]={qty:0,cat:c.id,mattress:!!(it[2]&&it[2].mattress),manual:!!(it[2]&&it[2].manual),cleanout:!!(it[2]&&it[2].cleanout),count:(it[2]&&it[2].count)||1}})});
 ["Coquitlam","Port Coquitlam","Port Moody","Burnaby","Vancouver","New Westminster","Surrey","Langley","Maple Ridge","Pitt Meadows","Richmond","North Vancouver","West Vancouver","Delta","White Rock","Other Metro Vancouver"].forEach(function(c){var o=document.createElement("option");o.textContent=c;$("city").appendChild(o)});
 var activeTab="furniture";
+/* catCount — Count selected items in one category. Input: category object. Returns total quantity (number). No side effects. */
 function catCount(c){return c.items.reduce(function(s,it){return s+ITEMS[it[0]].qty},0)}
+/* renderTabs — Rebuild category tab buttons from state. No inputs. Side effect: rewrites tab DOM + active styling. Returns nothing. */
 function renderTabs(){
 var cur=CATS.filter(function(x){return x.id===activeTab})[0];
 $("catCur").textContent=cur.label;
@@ -526,7 +535,9 @@ $("catMenu").innerHTML=CATS.map(function(c){var k=catCount(c);
 return '<button type="button" class="cat-opt'+(c.id===activeTab?' sel':'')+'" role="option" tabindex="-1" data-tab="'+c.id+'" aria-selected="'+(c.id===activeTab)+'">'+c.label+(k?' <span class="cnt">'+k+'</span>':'')+'<span class="tick" aria-hidden="true">&#10003;</span></button>'}).join("");
 Array.prototype.forEach.call($("catMenu").children,function(b){b.addEventListener("click",function(){selectCat(b.dataset.tab)})});
 }
+/* selectCat — Switch active item category. Input: category id. Side effects: re-renders tabs/panel, closes picker, restores focus. Returns nothing. */
 function selectCat(id){activeTab=id;renderTabs();renderPanel(true);setCat(false);$("catBtn").focus()}
+/* setCat — Open/close category picker. Input: boolean. Side effect: CSS class + aria-expanded. Returns nothing. */
 function setCat(open){$("catWrap").classList.toggle("open",open);$("catBtn").setAttribute("aria-expanded",open?"true":"false")}
 $("catBtn").addEventListener("click",function(e){e.stopPropagation();setCat(!$("catWrap").classList.contains("open"))});
 $("catBtn").addEventListener("keydown",function(e){
@@ -544,12 +555,14 @@ else if(e.key==="Tab"){setCat(false)}});
 document.addEventListener("click",function(e){if(!$("catWrap").contains(e.target))setCat(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")setCat(false)});
 (function(){var wrap=$("navMenu"),btn=$("navBtn");
+/* set — Open/close the mobile menu. Input: boolean open. Side effect: toggles CSS class + aria-expanded. Returns nothing. */
 function set(open){wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",open?"true":"false")}
 btn.addEventListener("click",function(e){e.stopPropagation();set(!wrap.classList.contains("open"))});
 document.addEventListener("click",function(e){if(!wrap.contains(e.target))set(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&wrap.classList.contains("open")){set(false);btn.focus()}});
 wrap.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
 })();
+/* renderPanel — Render item rows for active category. Input: animate flag. Side effect: rewrites panel DOM, binds quantity controls. Returns nothing. */
 function renderPanel(anim){
 var c=CATS.filter(function(x){return x.id===activeTab})[0];
 $("panel").innerHTML=c.items.map(function(it){var d=ITEMS[it[0]];
@@ -560,6 +573,7 @@ Array.prototype.forEach.call($("panel").querySelectorAll("[data-dec]"),function(
 if(anim){var p=$("panel");p.classList.remove("anim");void p.offsetWidth;p.classList.add("anim")}
 }
 var photos=[];
+/* checkPhoto — Validate/compress one photo before accepting it. Inputs: File, callback. Output: callback(photo object or error state). Side effect: reads image via browser APIs. */
 function checkPhoto(file,cb){
 var url=URL.createObjectURL(file),img=new Image();
 img.onload=function(){
@@ -582,7 +596,9 @@ cb({name:file.name,file:file,url:url,w:w,h:h,status:status,label:label});
 img.onerror=function(){cb({name:file.name,file:file,url:url,w:0,h:0,status:"bad",label:"Couldn't read this file"})};
 img.src=url;
 }
+/* addFiles — Accept image files from picker/drop. Input: FileList. Side effects: validates each, appends to photos, re-renders, updates quote. Returns nothing. */
 function addFiles(list){Array.prototype.forEach.call(list,function(f){if(!/^image\//.test(f.type))return;checkPhoto(f,function(p){photos.push(p);renderPhotos();update()})})}
+/* renderPhotos — Render photo thumbnails + remove controls. Side effect: rewrites photo DOM. Returns nothing. */
 function renderPhotos(){
 $("photos").innerHTML=photos.map(function(p,i){return '<div class="photo"><img src="'+p.url+'" alt="Your photo '+(i+1)+'"><div class="meta"><div class="st '+p.status+'">'+p.label+'</div><div>'+(p.w?p.w+"×"+p.h:"")+'</div></div><button type="button" data-rm="'+i+'">Remove</button></div>'}).join("");
 Array.prototype.forEach.call($("photos").querySelectorAll("[data-rm]"),function(b){b.addEventListener("click",function(){photos.splice(+b.dataset.rm,1);renderPhotos();update()})});
@@ -593,7 +609,9 @@ $("file").addEventListener("change",function(){addFiles($("file").files);$("file
 ["dragover","dragenter"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.add("over")})});
 ["dragleave","drop"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.remove("over")})});
 $("drop").addEventListener("drop",function(e){addFiles(e.dataTransfer.files)});
+/* selected — List item names with quantity > 0. Returns array of names. No side effects. */
 function selected(){return Object.keys(ITEMS).filter(function(n){return ITEMS[n].qty>0})}
+/* tier — Map item count/cleanout flag to flat price tier. Inputs: count, cleanout boolean. Returns tier object/price. No side effects. */
 function tier(count,cleanout){
 if(cleanout)return{base:499,label:"Full load / cleanout"};
 if(count===0)return{base:0,label:""};
@@ -602,6 +620,7 @@ if(count<=6)return{base:199,label:"Small load (up to 6 items)"};
 if(count<=12)return{base:349,label:"Medium load (up to 12 items)"};
 return{base:499,label:"Full load"};
 }
+/* compute — Compute current quote from items, stairs, mattress, cleanout, contact fields. Returns quote object (names, count, tier, extras, total, validity). Reads DOM/state; no submission. */
 function compute(){
 var names=selected(),count=0,tierCount=0,mattresses=0,manual=[],cleanout=false;
 names.forEach(function(n){var d=ITEMS[n];if(d.manual)manual.push(n);if(d.cleanout)cleanout=true;count+=d.qty*d.count;if(d.mattress)mattresses+=d.qty;else tierCount+=d.qty*d.count});
@@ -622,9 +641,11 @@ if(!email)missing.push("add your email so we can send you the quote");else if(!e
 var firm=names.length>0&&clearPhoto&&$("confirm").checked&&accessDone&&emailValid&&!manual.length&&!hazards.length;
 return{email:email,emailValid:emailValid,names:names,count:count,mattresses:mattresses,manual:manual,cleanout:cleanout,tier:t,stairs:stairs,mattressFee:mattressFee,stairsFee:stairsFee,stairsRate:stairsRate,subtotal:subtotal,gst:gst,total:total,hazards:hazards,clearPhoto:clearPhoto,accessDone:accessDone,missing:missing,firm:firm};
 }
+/* quoteCode — Build VJ1 import code for owner app. Input: quote object. Returns encoded code string. No side effects. */
 function quoteCode(q){var items={};q.names.forEach(function(n){items[n]=ITEMS[n].qty});
 var p={v:1,name:$("name").value.trim(),mobile:$("mobile").value.trim(),email:q.email,city:$("city").value,date:$("date").value,stairs:q.stairs,notes:($("building").value||"")+" floor "+($("floor").value||"")+" elevator "+($("elevator").value||"")+" parking "+($("parking").value||"")+" carry "+($("carry").value||""),items:items,custom:[],override:"",total:q.total};
 return "VJ1."+btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+/* quoteText — Build subject/body text for quote email. Inputs: quote, firm flag. Returns {subject, body}. No side effects. */
 function quoteText(q,firm){
 var lines=[firm?"Hi VANKO JUNK, I'd like to book at my firm price.":"Hi VANKO JUNK, please confirm my firm price from the attached photos.","","Items:"];
 q.names.forEach(function(n){lines.push("- "+n+" x "+ITEMS[n].qty)});
@@ -641,6 +662,7 @@ lines.push("","Quote code (for our team): "+quoteCode(q),"","Name: "+($("name").
 var subject=(firm?"Booking — firm price "+money2(q.total):"Quote request")+" — VANKO JUNK";
 return{subject:subject,body:lines.join("\n")};
 }
+/* mailto — Build fallback mailto URL. Inputs: quote, firm flag. Returns URL string. No side effects. */
 function mailto(q,firm){var t=quoteText(q,firm);return "mailto:quote@vankojunk.ca?"+(q.emailValid?"cc="+encodeURIComponent(q.email)+"&":"")+"subject="+encodeURIComponent(t.subject)+"&body="+encodeURIComponent(t.body)}
 
 /* Direct one-tap submit via FormSubmit (multipart, photos attached).
@@ -653,9 +675,12 @@ var FORMSUBMIT_ENDPOINT="https://formsubmit.co/quote@vankojunk.ca";
    which stores the quote+photos and emails owner + customer from our domain.
    FormSubmit code below is retained only as a dormant fallback if this is emptied. */
 var OWN_QUOTE_ENDPOINT="https://api.vankojunk.ca/api/quote";
+/* quoteSource — Detect marketing source (utm/source/ref, session, referrer). Returns source string (max 80 chars, default 'direct'). Side effect: may store source in sessionStorage. */
 function quoteSource(){try{var u=new URLSearchParams(location.search);var src=u.get("utm_source")||u.get("source")||u.get("ref")||"";if(src){sessionStorage.setItem("vj_source",src)}else{src=sessionStorage.getItem("vj_source")||""}if(!src&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)src=h}return (src||"direct").slice(0,80)}catch(e){return "direct"}}
 var sentKey="",sending=false;
+/* sendStatus — Show/hide send status message. Inputs: message, isError. Side effect: updates status element text/class. Returns nothing. */
 function sendStatus(msg,isErr){var el=$("qSendStatus");el.hidden=!msg;el.textContent=msg||"";el.className="sendstatus"+(isErr?" err":"")}
+/* prepareFile — Prepare photo for upload (resize/encode). Inputs: photo, callback. Output via callback with upload-ready data. Side effect: canvas/image processing. */
 function prepareFile(photo,cb){
 var f=photo.file;
 if(!f||f.size<=2*1024*1024){cb(f);return}
@@ -669,6 +694,7 @@ if(cv.toBlob){cv.toBlob(function(b){cb(b&&b.size<f.size?new File([b],photo.name.
 img.onerror=function(){cb(f)};
 img.src=photo.url;
 }
+/* submitQuote — Submit quote to API with photos; falls back on failure. No inputs (reads state/DOM). Side effects: network POST, button/status updates. Returns nothing. */
 function submitQuote(){
 var q=compute();
 if(!q.names.length||sending)return;
@@ -677,11 +703,14 @@ var t=quoteText(q,q.firm),key=quoteCode(q);
 sending=true;var btn=$("qBtn");btn.disabled=true;btn.textContent="Sending…";
 sendStatus("Sending your quote and photos…");
 var files=[],i=0;
+/* next — Sequentially prepare each photo for upload, then post(). Side effect: advances queue. Returns nothing. */
 (function next(){
 if(i>=photos.length){post();return}
 prepareFile(photos[i++],function(f){if(f)files.push(f);next()});
 })();
+/* fail — Handle submission failure. Input: message. Side effects: re-enables button, refreshes UI, shows error. Returns nothing. */
 function fail(msg){sending=false;btn.disabled=false;update();sendStatus(msg,true)}
+/* post — POST prepared quote payload to quote API. Side effects: network request, success/failure UI. Returns nothing. */
 function post(){
 var total=files.reduce(function(a,f){return a+f.size},0);
 if(total>10*1024*1024){fail("Your photos are over the 10 MB sending limit. Remove a photo and try again.");return}
@@ -741,6 +770,7 @@ form.submit();
 setTimeout(function(){if(form.parentNode&&done)form.remove()},21000);
 }
 }
+/* update — Refresh quote summary, price, validation and submit button from current state. Side effect: rewrites summary DOM. Returns nothing. */
 function update(){
 var q=compute(),st=$("qStatus"),amt=$("qAmount"),btn=$("qBtn");
 $("qSel").innerHTML=q.names.length?q.names.map(function(n){return "<b>"+n+"</b>"+(ITEMS[n].qty>1?" × "+ITEMS[n].qty:"")}).join("<br>"):"Nothing selected yet.";
