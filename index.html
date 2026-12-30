@@ -122,11 +122,14 @@ section{padding:88px 0}
 .qc-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted)}
 .qc-title{font-family:var(--font-display);font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-top:4px}
 .locked{background:#eef6df;color:var(--green-dark);font-weight:800;font-size:13px;border-radius:999px;padding:7px 13px;white-space:nowrap}
-.qc-photo{margin:22px 0;border:1.5px dashed #cfc4ab;border-radius:18px;background:var(--cream);
-  padding:26px 20px;text-align:center;color:var(--muted)}
-.qc-photo .cam{font-size:30px;line-height:1}
-.qc-photo strong{display:block;color:var(--navy);margin-top:8px;font-size:16px}
-.qc-photo small{font-size:13px}
+/* Real example photo inside the quote card: a mattress, matching the
+   mattress line in this $238 small-load example. The caption makes clear
+   the photo shows a mattress and dresser within the small load,
+   so the image matches the items and $238 total in this example. */
+.qc-photo{margin:22px 0;border-radius:18px;overflow:hidden;position:relative;background:var(--cream)}
+.qc-photo img{width:100%;height:190px;object-fit:cover;object-position:center;display:block}
+.qc-photo figcaption{padding:10px 14px;color:var(--muted);font-size:13px;background:var(--cream)}
+.qc-photo .example-badge{position:absolute;left:12px;top:12px;background:rgba(15,47,68,.92);color:#fff;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;padding:6px 10px;border-radius:999px}
 .qc-rows{border-top:1px solid var(--line)}
 .qc-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .qc-row span{color:#454c55}
@@ -337,11 +340,13 @@ html,body{overflow-x:hidden}
         </div>
         <span class="locked">🔒 Locked</span>
       </div>
-      <div class="qc-photo">
-        <div class="cam" aria-hidden="true">▣</div>
-        <strong>Your photo goes here</strong>
-        <small>One clear photo of everything going</small>
-      </div>
+      <!-- Example photo only, not a VANKO job: mattress shown because this
+           example quote includes one mattress within a small load. -->
+      <figure class="qc-photo">
+        <img src="quote-example-mattress.jpg" alt="Example photo of a mattress and dresser" width="900" height="601" loading="eager">
+        <span class="example-badge">Example photo</span>
+        <figcaption>Example: mattress + dresser, within a small load of up to 6 items.</figcaption>
+      </figure>
       <div class="qc-rows">
         <div class="qc-row"><span>Small load — flat price</span><b>$199</b></div>
         <div class="qc-row"><span>Mattress disposal × 1</span><b>+$39</b></div>
