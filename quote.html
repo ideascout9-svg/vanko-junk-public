@@ -301,6 +301,25 @@ select:focus,input:focus{border-color:rgba(28,28,26,.55);outline:none;box-shadow
 .quote .btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#f7f4ec;border:none;box-shadow:none}
 .quote .btn:hover{filter:brightness(1.15)}
 @media(max-width:960px){.mbar{background:rgba(247,244,236,.98);color:var(--txt);border-top:1px solid var(--line)}.mbar .sub{color:var(--mut)}.mbar a{background:var(--txt);color:#f7f4ec}}
+.sendbox{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.45)}
+.sendbox h4{margin:0 0 6px;font-size:15px}.sendbox p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.sendgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sendgrid button,.sendgrid a{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);font:700 14px var(--sans);text-decoration:none;cursor:pointer}
+.sendgrid button:disabled{opacity:.45;cursor:not-allowed}.sendnote{font-size:12.5px!important;margin-top:10px!important}
+
+/* smaller premium type scale */
+body{font-size:15px}
+h1{font-size:clamp(34px,5vw,58px)!important;line-height:1.05}
+.lede{font-size:16px!important;line-height:1.6}
+.prices .amt{font-size:32px!important}
+.how{font-size:15px}
+.trust ul{font-size:14.5px}
+.sec-head h2{font-size:clamp(30px,4vw,44px)!important}
+.step-h h3{font-size:22px!important}
+.cat-btn .cur{font-size:22px!important}
+.item .name{font-size:15px}
+.quote .amount{font-size:40px!important}
+.quote h3{font-size:20px!important}
+.drop .big{font-size:20px!important}
 </style>
 </head>
 <body>
@@ -390,6 +409,19 @@ select:focus,input:focus{border-color:rgba(28,28,26,.55);outline:none;box-shadow
 <div class="lines" id="qLines"></div>
 <div class="missing" id="qMissing"></div>
 <button class="btn yellow" id="qBtn" disabled>Email my quote</button>
+<div class="sendbox" id="sendBox">
+<h4>Send it your way</h4>
+<p><b>Important:</b> links cannot attach your photos automatically. In Gmail / your email app, tap <b>Attach</b> and add the same photos you picked above before pressing Send.</p>
+<div class="sendgrid">
+<button type="button" id="sendGmail" disabled>Open Gmail</button>
+<button type="button" id="sendCopy" disabled>Copy quote</button>
+<button type="button" id="sendDownload" disabled>Download quote</button>
+<button type="button" id="sendShare" disabled>Share…</button>
+<button type="button" id="sendWhatsApp" disabled>WhatsApp</button>
+<button type="button" id="sendSms" disabled>Text message</button>
+</div>
+<p class="sendnote" id="sendNote">No email app? Copy or download the quote, then send it to quote@vankojunk.ca with your photos attached.</p>
+</div>
 <p class="terms">A $50 deposit holds your spot only after you accept the firm price — deducted from the total, refundable until 48 hours before. The rest is paid after the job, by card or e-transfer. Quote valid 7 days.</p>
 <div class="beat">Lower written quote? We beat it by 10%.</div>
 </div>
@@ -532,7 +564,7 @@ return{email:email,emailValid:emailValid,names:names,count:count,mattresses:matt
 function quoteCode(q){var items={};q.names.forEach(function(n){items[n]=ITEMS[n].qty});
 var p={v:1,name:$("name").value.trim(),mobile:$("mobile").value.trim(),email:q.email,city:$("city").value,date:$("date").value,stairs:q.stairs,notes:($("building").value||"")+" floor "+($("floor").value||"")+" elevator "+($("elevator").value||"")+" parking "+($("parking").value||"")+" carry "+($("carry").value||""),items:items,custom:[],override:"",total:q.total};
 return "VJ1."+btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function mailto(q,firm){
+function quoteText(q,firm){
 var lines=[firm?"Hi VANKO JUNK, I'd like to book at my firm price.":"Hi VANKO JUNK, please confirm my firm price from the attached photos.","","Items:"];
 q.names.forEach(function(n){lines.push("- "+n+" x "+ITEMS[n].qty)});
 lines.push("");
@@ -546,8 +578,33 @@ if(q.hazards.length)lines.push("HAZARD flagged: "+q.hazards.join(", "));
 if(q.manual.length)lines.push("Manual-review items: "+q.manual.join(", "));
 lines.push("","Quote code (for our team): "+quoteCode(q),"","Name: "+($("name").value||"-"),"Mobile: "+($("mobile").value||"-"),"Email: "+(q.email||"-"),"","(Photos attached — please attach the same photos you added on the site. You are cc\u2019d on this email so you keep a copy of your quote.)");
 var subject=(firm?"Booking — firm price "+money2(q.total):"Quote request")+" — VANKO JUNK";
-return "mailto:quote@vankojunk.ca?"+(q.emailValid?"cc="+encodeURIComponent(q.email)+"&":"")+"subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+return{subject:subject,body:lines.join("\n")};
 }
+function mailto(q,firm){var t=quoteText(q,firm);return "mailto:quote@vankojunk.ca?"+(q.emailValid?"cc="+encodeURIComponent(q.email)+"&":"")+"subject="+encodeURIComponent(t.subject)+"&body="+encodeURIComponent(t.body)}
+function sendNote(msg){$("sendNote").textContent=msg}
+function currentQuote(){var q=compute();return q.names.length?q:null}
+function wireSend(){
+$("sendGmail").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
+var u="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("quote@vankojunk.ca")+(q.emailValid?"&cc="+encodeURIComponent(q.email):"")+"&su="+encodeURIComponent(t.subject)+"&body="+encodeURIComponent(t.body);
+window.open(u,"_blank","noopener");sendNote("Gmail opened. Attach your photos there, then press Send.")};
+$("sendCopy").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);var text="To: quote@vankojunk.ca\nSubject: "+t.subject+"\n\n"+t.body;
+function done(){sendNote("Quote copied. Paste it into any email to quote@vankojunk.ca and attach your photos.")}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
+function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){sendNote("Copy failed — use Download quote instead.")}ta.remove()}};
+$("sendDownload").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
+var blob=new Blob(["To: quote@vankojunk.ca\nSubject: "+t.subject+"\n\n"+t.body],{type:"text/plain"});
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vanko-junk-quote.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+sendNote("Quote downloaded. Email it to quote@vankojunk.ca with your photos attached.")};
+$("sendWhatsApp").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
+window.open("https://wa.me/?text="+encodeURIComponent(t.subject+"\n\n"+t.body),"_blank","noopener");
+sendNote("WhatsApp opened — pick the chat, then attach your photos in WhatsApp.")};
+$("sendSms").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
+window.location.href="sms:?&body="+encodeURIComponent(t.subject+"\n\n"+t.body)};
+$("sendShare").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
+var data={title:t.subject,text:t.subject+"\n\n"+t.body};
+if(navigator.share){navigator.share(data).catch(function(){})}else{$("sendCopy").click()}};
+}
+wireSend();
 function update(){
 var q=compute(),st=$("qStatus"),amt=$("qAmount"),btn=$("qBtn");
 $("qSel").innerHTML=q.names.length?q.names.map(function(n){return "<b>"+n+"</b>"+(ITEMS[n].qty>1?" × "+ITEMS[n].qty:"")}).join("<br>"):"Nothing selected yet.";
@@ -562,6 +619,7 @@ rows+='<div class="tot"><span>Total</span><span>'+money2(q.total)+"</span></div>
 }
 $("qLines").innerHTML=rows;
 btn.disabled=!q.names.length;
+["sendGmail","sendCopy","sendDownload","sendShare","sendWhatsApp","sendSms"].forEach(function(id){$(id).disabled=!q.names.length});
 if(q.hazards.length){
 st.className="status block";st.textContent="Manual review — hazardous items";
 amt.innerHTML=q.subtotal?money(q.subtotal)+"<small> est.</small>":"$0";
