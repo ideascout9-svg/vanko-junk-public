@@ -652,10 +652,10 @@ function mailto(q,firm){var t=quoteText(q,firm);return "mailto:quote@vankojunk.c
    FormSubmit redirects the iframe to _next (?sent=1) on success, which is
    same-origin again, so we can detect it and show the success message here. */
 var FORMSUBMIT_ENDPOINT="https://formsubmit.co/quote@vankojunk.ca";
-/* Own backend switch: set to "https://api.vankojunk.ca/api/quote" once the
-   Cloudflare Worker (owner-system/worker.js) is deployed and tested.
-   Empty = current FormSubmit flow, unchanged. */
-var OWN_QUOTE_ENDPOINT="";
+/* Own backend: quotes POST to our Cloudflare Worker (owner-system/worker.js),
+   which stores the quote+photos and emails owner + customer from our domain.
+   FormSubmit code below is retained only as a dormant fallback if this is emptied. */
+var OWN_QUOTE_ENDPOINT="https://api.vankojunk.ca/api/quote";
 var sentKey="",sending=false;
 function sendStatus(msg,isErr){var el=$("qSendStatus");el.hidden=!msg;el.textContent=msg||"";el.className="sendstatus"+(isErr?" err":"")}
 function prepareFile(photo,cb){
