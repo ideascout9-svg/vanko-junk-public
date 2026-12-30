@@ -256,6 +256,11 @@ footer span{text-align:right}
  .prices>div{min-height:104px}
 }
 .logo-img{height:54px;width:auto;display:block}@media(max-width:640px){.logo-img{height:42px}}footer .logo-img{height:48px}
+/* Animated VANCO! outline 2026-12-29: final-logo navy/green */
+.ghost{display:block;font-size:clamp(120px,18vw,240px);right:-10px;bottom:-18px;color:transparent;background:linear-gradient(90deg,rgba(8,45,64,.05),rgba(128,191,0,.09));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px rgba(8,45,64,.16);animation:vanco-drift 9s ease-in-out infinite alternate}
+@keyframes vanco-drift{from{transform:translateX(28px)}to{transform:translateX(-56px)}}
+@media(max-width:640px){.ghost{font-size:112px;right:-16px;bottom:-8px;-webkit-text-stroke-width:1.5px}}
+@media(prefers-reduced-motion:reduce){.ghost{animation:none}}
 </style>
 </head>
 <body>
@@ -280,7 +285,7 @@ footer span{text-align:right}
 </div></header>
 
 <main>
-<div class="ghost" aria-hidden="true">Gone!</div>
+<div class="ghost" aria-hidden="true">VANCO!</div>
 <div class="wrap">
 <p class="kicker rise"><span>Junk removal · Metro Vancouver</span></p>
 <h1 class="rise d1">Pick it. Snap it.<br><span class="hl">Price locked.</span></h1>
