@@ -396,14 +396,79 @@ body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSy
 .cat-btn .cnt[hidden]{display:none}
 @media(max-width:640px){.builder{padding:36px 0 80px}.sec-head h1{font-size:32px}.sec-head p{font-size:15px}.step-h{grid-template-columns:38px minmax(0,1fr);column-gap:12px}.step-h .num{width:38px;height:38px;font-size:16px}.step-h h3{font-size:20px}.cat-btn{padding:13px 18px}.cat-btn .cur{font-size:18px}}
 .logo-img{height:54px;width:auto;display:block}@media(max-width:640px){.logo-img{height:42px}}footer .logo-img{height:48px}
+
+/* ===== CEO design restyle 2026-12-30: match approved home design.
+   Cream/charcoal base, navy headings, green accents, thin RGB hairline,
+   rounded cards, fancy category dropdown. Visual only: no pricing,
+   item, submit, tracking, SEO, schema or analytics behaviour changes. ===== */
+:root{--cream:#fbf6ec;--paper:#fffdf8;--ink:#20242a;--navy:#0f2f44;--green:#6fae16;--green-dark:#4f7d0e;--line:#e6ddcb;--mut:#62676f;--txt:#20242a;--bg:#fbf6ec;--panel:#fffdf8;--shadow:0 24px 60px rgba(15,47,68,.12)}
+body{background:var(--cream);color:var(--ink)}
+.rgb{height:3px;background:linear-gradient(90deg,#e5484d 0 33%,#6fae16 33% 66%,#2563eb 66% 100%)}
+header{background:rgba(251,246,236,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);background-image:none;animation:none}
+.fb-link{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid #cfc4ab;background:var(--paper);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;transition:background .18s,color .18s,transform .18s}
+.fb-link svg{width:20px;height:20px;display:block;fill:currentColor}
+.fb-link:hover{background:var(--green);border-color:var(--green);color:#fff;transform:translateY(-1px)}
+.fb-link:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.menu-btn{border:1px solid #cfc4ab;background:var(--paper);color:var(--navy);border-radius:999px}
+.menu-btn:hover,.menu-wrap.open .menu-btn{border-color:var(--green);color:var(--green-dark)}
+.menu-panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.menu-panel a:hover{background:#eef6df;color:var(--navy)}
+.sec-head h1{color:var(--navy);text-transform:none;letter-spacing:-.035em}
+.sec-head p{color:var(--mut)}
+.step-h .num{background:var(--navy);color:#fff;border:none;border-radius:50%;font-weight:900}
+.step:nth-of-type(2) .step-h .num{background:var(--green)}
+.step-h h3{color:var(--navy);text-transform:none;letter-spacing:-.02em}
+.cat-btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:999px;box-shadow:0 16px 36px rgba(15,47,68,.22);padding:16px 24px}
+.cat-btn:hover{border-color:var(--navy);box-shadow:0 20px 42px rgba(15,47,68,.26);transform:translateY(-1px)}
+.cat-btn .lab{color:#bfe39a}
+.cat-btn .cur{color:#fff;text-transform:none;letter-spacing:-.01em}
+.cat-btn .cnt{background:var(--green);color:#fff;border:none}
+.cat-btn .chev{stroke:#fff;background:var(--green);border-radius:50%;padding:5px;width:32px;height:32px}
+.cat-menu{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.cat-opt{color:var(--navy);border-bottom:1px solid var(--line);padding:17px 22px}
+.cat-opt:hover,.cat-opt:focus-visible{background:#eef6df;padding-left:28px}
+.cat-opt.sel{background:var(--navy);color:#fff}
+.cat-opt .cnt{background:#eef6df;color:var(--green-dark);border:none}
+.cat-opt.sel .cnt{background:var(--green);color:#fff;border:none}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 36px rgba(15,47,68,.07)}
+.item{border-bottom:1px solid var(--line);padding:16px 20px}
+.item .name{color:var(--navy)}
+.item.on{background:#f3f9e8}
+.stepper{border:1px solid #cfc4ab;border-radius:999px;overflow:hidden;background:#fff}
+.stepper button:hover{background:#eef6df;color:var(--green-dark)}
+.item.on .q{color:var(--green-dark)}
+.drop{border:1.5px dashed #cfc4ab;background:var(--paper);border-radius:22px}
+.drop:hover,.drop.over{background:#f3f9e8;border-color:var(--green)}
+.drop .big{color:var(--navy);text-transform:none}
+.confirm{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.confirm input{accent-color:var(--green)}
+label.f{color:var(--navy);text-transform:none;letter-spacing:0;font-size:14px}
+select,input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number]{background:#fff;border:1px solid #cfc4ab;border-radius:14px;padding:14px}
+select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(111,174,22,.18)}
+.haz{background:#fff;border:1px solid #cfc4ab;border-radius:999px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#e5484d,#6fae16,#2563eb)}
+.quote h3{color:var(--navy);text-transform:none;letter-spacing:-.02em}
+.quote .amount{color:var(--navy);letter-spacing:-.04em}
+.status.firm{color:var(--green-dark)}
+.beat{border:1px solid #cfe3ae;background:#eef6df;color:var(--green-dark);border-radius:16px}
+.quote .btn{background:var(--green);color:#fff;border:none;border-radius:999px;box-shadow:0 12px 28px rgba(111,174,22,.28);text-transform:none;letter-spacing:0;animation:none}
+.quote .btn:hover{background:var(--green-dark);filter:none}
+.sendbox,.sendstatus{border-radius:16px;border-color:var(--line)}
+.sendgrid button,.sendgrid a{border-radius:999px;border-color:#cfc4ab;color:var(--navy)}
+footer{background:var(--cream);border-top:1px solid var(--line);color:var(--mut)}
+footer a{color:var(--navy)}
+@media(max-width:960px){.mbar{background:rgba(15,47,68,.97);color:#fff;border-top:none}.mbar .sub{color:#bfe39a}.mbar a{background:var(--green);color:#fff;border-radius:999px}}
 </style>
 </head>
 <!-- ===== PAGE BODY: visible sections in reading order ===== -->
 <body>
+<div class="rgb" aria-hidden="true"></div>
 <header><div class="wrap hbar">
 <a class="logo" href="./" aria-label="VANKO JUNK home"><img class="logo-img" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
 <div class="right">
 <a class="mail" href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a>
+<!-- Facebook Page link (icon only, opens in a new tab). --><a class="fb-link" href="https://www.facebook.com/profile.php?id=61598058157777" target="_blank" rel="noopener" aria-label="VANKO JUNK on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.947 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
 <div class="menu-wrap" id="navMenu">
 <button class="menu-btn" id="navBtn" aria-haspopup="true" aria-expanded="false">Menu
 <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
@@ -501,7 +566,8 @@ body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSy
 <div><a class="logo" href="./" aria-label="VANKO JUNK home"><img class="logo-img" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
 <p>Junk removal across Metro Vancouver — Coquitlam, Port Coquitlam, Port Moody, Burnaby, Vancouver, Surrey and beyond. Send a photo. Get a firm price. Gone.</p></div>
 <div><p style="margin-top:0">Quotes &amp; booking<br><a href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a></p>
-<p>Weekend pickups available.<br>Flat prices. No tax added.</p></div>
+<p>Weekend pickups available.<br>Flat prices. No tax added.</p>
+<!-- Facebook Page link (icon only, opens in a new tab). --><a class="fb-link" href="https://www.facebook.com/profile.php?id=61598058157777" target="_blank" rel="noopener" aria-label="VANKO JUNK on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.947 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></div>
 </div></footer>
 
 <div class="mbar"><div><div class="sub" id="mSub">Your quote</div><div class="amt" id="mAmt">$0</div></div><a href="#result">See quote</a></div>
