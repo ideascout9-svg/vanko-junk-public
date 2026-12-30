@@ -8,11 +8,11 @@
    Security: origin check, honeypot, size/type caps, per-IP rate limit in D1,
    no customer data in logs, owner routes fail closed without Access identity. */
 const MAX_TOTAL=10*1024*1024, MAX_FILES=10;
-/* json — Build JSON Response. Inputs: object, status. Returns Response, no-store. */
+/* json — Build JSON Response. Inputs: object, status. Returns Response with no-store caching. No side effects. */
 const json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json','cache-control':'no-store'}});
-/* esc — Escape HTML. Input: any value. Returns safe string. */
+/* esc — Escape HTML. Input: any value. Returns safe string. No side effects. */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* ownerOk — Check Cloudflare Access identity + allowlist. Inputs: request, env. Returns boolean; fail-closed. */
+/* ownerOk — Check Cloudflare Access identity + allowlist. Inputs: request, env. Returns boolean; fail-closed. No side effects. */
 function ownerOk(req,env){
   const email=(req.headers.get('cf-access-authenticated-user-email')||'').toLowerCase();
   const allow=(env.OWNER_EMAILS||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
@@ -35,7 +35,7 @@ async function sendEmail(env,to,subject,text){
     body:JSON.stringify({from:'VANKO JUNK <quote@vankojunk.ca>',to:[to],subject,text})});
   return r.ok?'sent':'failed-'+r.status;
 }
-/* fetch — Router: GET /api/quotes + /api/photo (owner only), POST /api/quote (public, validated, stores D1+R2, emails). Inputs: request, env bindings. Returns Response. */
+/* fetch — Router: GET /api/quotes + /api/photo (owner only), POST /api/quote (public, validated; up to 10 photos / 10 MB). Inputs: request, env bindings. Returns Response. Side effects on POST: rate-limit counter, D1 quote row, R2 photos, owner/customer emails. */
 export default{async fetch(req,env){
   const url=new URL(req.url);
   if(url.pathname==='/api/quotes'&&req.method==='GET'){
@@ -65,7 +65,7 @@ export default{async fetch(req,env){
       body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:String(tok),remoteip:ip})}).then(r=>r.json()).catch(()=>({success:false}));
     if(!v.success)return json({error:'captcha failed'},403);
   }
-  /* f — Read trimmed form field (max 4000 chars). Input: field name. Returns string. */
+  /* f — Read one form field, capped at 4000 chars. Input: field name. Returns string. No side effects. */
   const f=k=>String(form.get(k)||'').slice(0,4000);
   const email=f('email');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return json({error:'valid email required'},400);

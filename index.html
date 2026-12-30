@@ -45,7 +45,8 @@
 }
 /* Prices/numbers use tabular figures so amounts align cleanly. */
 .amount,.extra .big,.qc-row b,.qc-total{font-variant-numeric:tabular-nums}
-/* Base reset and page defaults (cream background, system font stack). */
+/* Base reset and page defaults: cream background, Public Sans body text
+   (Archivo is reserved for headlines/prices; see font note above). */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);
@@ -74,7 +75,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.92);backdro
 .btn-ghost{background:transparent;border-color:#cfc4ab;color:var(--navy)}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-sm{padding:11px 20px;font-size:15px}
-/* Facebook icon button (header and footer): circular bordered link holding
+/* Facebook icon button (footer only; header stays quote-focused):
+   circular bordered link holding
    an inline SVG "f" in currentColor; navy on paper, green fill on hover.
    .nav-actions groups it with the header quote button so they stay together. */
 .nav-actions{display:flex;align-items:center;gap:14px;flex:none}
@@ -306,7 +308,8 @@ html,body{overflow-x:hidden}
 <!-- Top decoration: thin RGB hairline. -->
 <div class="rgb" aria-hidden="true"></div>
 
-<!-- Sticky header: logo (back to top), section anchor links and quote CTA. -->
+<!-- Sticky header: logo in a white pill (back to top), section links,
+     one quote button. No Facebook icon here; it lives in the footer only. -->
 <header>
   <div class="wrap nav">
     <a href="./" aria-label="VANKO JUNK home"><img class="logo" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
@@ -428,7 +431,9 @@ html,body{overflow-x:hidden}
 
 <!-- EXAMPLE ITEMS: real licensed stock photos of the items themselves,
      clearly labelled example only (not VANKO work). Prices here are
-     labelled example prices only and do not change quote-system logic. -->
+     labelled example prices only (mattress $89, 55-inch TV $69 because
+     TV size affects price, microwave $49, table $79, sofa $99, all five
+     $238) and do not change quote-system logic or tier pricing. -->
 <section class="example" id="example">
   <div class="wrap">
     <div class="sec-head">
@@ -610,7 +615,8 @@ html,body{overflow-x:hidden}
 </section>
 </main>
 
-<!-- Footer: logo, service summary, email, Facebook link. --><footer>
+<!-- Footer: logo, service summary, both public emails (quote@ for
+     quotes/booking, info@ for general questions), Facebook link. --><footer>
   <div class="wrap foot">
     <img src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314">
     <span>VANKO JUNK · Metro Vancouver &amp; the Tri-Cities · Flat prices $99–$499</span>

@@ -47,7 +47,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center}
 <a class="btn" id="reviewBtn" href="https://vankojunk.ca/quote">Leave a Google review</a>
 <a class="btn alt" href="https://vankojunk.ca/quote">Get another firm quote</a>
 <p class="small">Something not right? Email <a href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a> and we will make it right.</p>
-</main><!-- ===== JavaScript: state, pricing, rendering, events (functions commented individually) ===== -->
+</main><!-- ===== JavaScript: one setup line only. When GOOGLE_REVIEW_URL is set,
+     point the review button at it so printed QR codes never change.
+     No inputs; side effect is that single href change. ===== -->
 <script>
 var GOOGLE_REVIEW_URL=""; /* <-- paste review link here, one line, then QR codes never change */
 if(GOOGLE_REVIEW_URL)document.getElementById("reviewBtn").href=GOOGLE_REVIEW_URL;

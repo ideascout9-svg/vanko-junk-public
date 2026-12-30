@@ -448,7 +448,9 @@ header{background:rgba(251,246,236,.94);backdrop-filter:blur(12px);border-bottom
 .drop .big{color:var(--navy);text-transform:none}
 .confirm{background:var(--paper);border:1px solid var(--line);border-radius:16px}
 .confirm input{accent-color:var(--green)}
-/* Photo counter + limit message: shows x/8 and a friendly note when the 8-photo cap is hit. */
+/* Photo counter + limit message: shows x/10 because customers may send
+   up to 10 photos (wide shot plus close-ups); warns when that cap is hit.
+   The 10 MB total upload cap is enforced again at submit time. */
 .photo-count{margin-top:12px;font-weight:700;color:var(--navy);font-size:14px}
 .photo-msg{margin-top:6px;color:var(--green-dark);font-weight:600;font-size:14px}
 label.f{color:var(--navy);text-transform:none;letter-spacing:0;font-size:14px}
@@ -528,7 +530,9 @@ header .mail{background:rgba(255,253,248,.82);border:1px solid var(--line);borde
 @media(max-width:640px){header .logo{padding:5px 10px;border-radius:14px}.logo-img{height:38px}header .mail{display:none}}
 </style>
 </head>
-<!-- ===== PAGE BODY: visible sections in reading order ===== -->
+<!-- ===== PAGE BODY: header (logo, quote email, menu; Facebook is footer-only
+     so the top stays focused on getting a quote), three quote steps,
+     live price panel, footer (both quote@ and info@ emails + Facebook). ===== -->
 <body>
 <div class="rgb" aria-hidden="true"></div>
 <header><div class="wrap hbar">
@@ -554,14 +558,17 @@ header .mail{background:rgba(255,253,248,.82);border:1px solid var(--line);borde
 <p>Two minutes. If your photo is clear and your selection is complete, your price is firm — locked before booking.</p></div>
 <div class="grid">
 <div>
-<!-- ===== Section ===== -->
+<!-- Step 1: item catalog. Six categories / 68 items, all closed on load
+     for a clean first screen; several can be opened at once and picks in
+     closed categories stay selected and priced. -->
 <section class="step" aria-labelledby="s1">
 <div class="step-h"><div class="num">1</div><div class="step-copy"><h3 id="s1">What have you got?</h3><p>Tap a category to open its items. Open as many categories as you like — everything you pick stays in your quote.</p></div></div>
 <!-- Multi-open category accordion: headers + item panels are rendered by renderCats() below. -->
 <div class="cat-acc" id="catAcc"></div>
 </section>
 
-<!-- ===== Section ===== -->
+<!-- Step 2: photos. Up to 10, because the firm price covers only items
+     shown in the photos and selection; customer confirms completeness. -->
 <section class="step" aria-labelledby="s2">
 <div class="step-h"><div class="num">2</div><div class="step-copy"><h3 id="s2">Add photos</h3><p>Add up to 10 photos. Show every item you selected — one wide photo of everything, plus close-ups if needed. Your firm price covers only the items in your photos and selection.</p></div></div>
 <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add up to 10 photos">
@@ -576,7 +583,8 @@ header .mail{background:rgba(255,253,248,.82);border:1px solid var(--line);borde
 <label class="confirm"><input type="checkbox" id="confirm"><span>Every item I selected is shown in my photos, and my selection is complete. I understand my firm price covers only these items.</span></label>
 </section>
 
-<!-- ===== Section ===== -->
+<!-- Step 3: access/contact details that decide stairs fees, manual
+     review and where the quote copy is emailed. -->
 <section class="step" aria-labelledby="s3">
 <div class="step-h"><div class="num">3</div><div class="step-copy"><h3 id="s3">Access &amp; details</h3><p>So the firm price holds on the day — no doorstep surprises.</p></div></div>
 <div class="fields">
@@ -636,9 +644,16 @@ header .mail{background:rgba(255,253,248,.82);border:1px solid var(--line);borde
 <!-- ===== JavaScript: state, pricing, rendering, events (functions commented individually) ===== -->
 <script>
 "use strict";
+/* $ — Find an element by id. Input: id string. Returns the element or null. No side effects. */
 var $=function(id){return document.getElementById(id)};
+/* money — Format a whole-dollar amount. Input: number. Returns "$" plus rounded en-CA text. No side effects. */
 var money=function(n){return "$"+Math.round(n).toLocaleString("en-CA")};
+/* money2 — Format an amount with cents for exact totals. Input: number. Returns "$" plus two-decimal text. No side effects. */
 var money2=function(n){return "$"+n.toFixed(2)};
+/* Item catalog: 6 categories, 68 items. Tuple = [name, customer note, flags].
+   Flags drive pricing: mattress = +$39 disposal and never bumps the tier,
+   manual = estimate/manual review, cleanout = full-load tier,
+   count:2 = bulky items that use two tier slots. Keep in sync with app.html. */
 var CATS=[
 {id:"furniture",label:"Furniture",items:[["Sofa (3-seat)","We take the legs off if it's tight"],["Loveseat / 2-seat sofa",""],["Sectional sofa","Counts as 2 items",{count:2}],["Armchair / recliner",""],["Dresser / wardrobe",""],["Dining table",""],["Chair (each)",""],["Desk",""],["Bookshelf",""],["TV stand / cabinet",""],["Coffee table",""],["Nightstand (each)",""],["Office chair",""],["Futon / sofa bed",""],["Rug / carpet roll",""],["BBQ grill","Propane tank removed first"],["Bicycle",""],["Filing cabinet",""],["End table / side table",""],["Ottoman",""],["Patio furniture set","Counts as 2 items",{count:2}],["Crib / kids furniture",""]]},
 {id:"beds",label:"Mattresses & beds",items:[["Mattress — twin / single","Disposal fee added in quote",{mattress:1}],["Mattress — double / queen","Disposal fee added in quote",{mattress:1}],["Mattress — king","Disposal fee added in quote",{mattress:1}],["Box spring","Disposal fee added in quote",{mattress:1}],["Bed frame","We take it apart"],["Headboard",""],["Bunk bed / loft bed","We take it apart"]]},
@@ -693,7 +708,8 @@ sec.querySelector("[data-head]").setAttribute("aria-expanded",openCats[id]?"true
 /* changeQty — Add or remove one of an item, then refresh only that row,
    its category badge and the quote (no full re-render, so open panels,
    scroll position and focus stay put).
-   Inputs: item name, delta (+1 or -1). Returns nothing. */
+   Inputs: item name, delta (+1 or -1). Side effects: updates quantity,
+   row/badge DOM and the live quote. Returns nothing. */
 function changeQty(name,delta){
 var d=ITEMS[name];
 d.qty=Math.max(0,Math.min(50,d.qty+delta));
@@ -713,7 +729,9 @@ document.addEventListener("click",function(e){if(!wrap.contains(e.target))set(fa
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&wrap.classList.contains("open")){set(false);btn.focus()}});
 wrap.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){set(false)})});
 })();
-/* Photo state: accepted photos plus in-flight checks, capped at MAX_PHOTOS (matches the quote worker). */
+/* Photo state: accepted photos plus in-flight checks, capped at
+   MAX_PHOTOS=10 so customers can show every selected item (one wide
+   photo plus close-ups). Worker must allow the same 10; total stays 10 MB. */
 var photos=[],pendingPhotos=0;
 var MAX_PHOTOS=10;
 /* checkPhoto — Validate/compress one photo before accepting it. Inputs: File, callback. Output: callback(photo object or error state). Side effect: reads image via browser APIs. */
@@ -741,7 +759,7 @@ img.src=url;
 }
 /* photoMsg — Show or clear the friendly photo-limit message. Input: text (empty hides). Side effect: updates message element. Returns nothing. */
 function photoMsg(msg){var el=$("photoMsg");el.hidden=!msg;el.textContent=msg||""}
-/* addFiles — Accept image files from picker/drop, enforcing the 8-photo cap (counting in-flight checks so a 9th photo is blocked). Input: FileList. Side effects: validates each accepted file, appends to photos, re-renders, updates quote, shows limit message when full. Returns nothing. */
+/* addFiles — Accept image files from picker/drop, enforcing the 10-photo cap (counting in-flight checks so an 11th photo is blocked). Input: FileList. Side effects: validates each accepted file, appends to photos, re-renders, updates quote, shows limit message when full. Returns nothing. */
 function addFiles(list){
 var images=Array.prototype.filter.call(list,function(f){return /^image\//.test(f.type)});
 var room=MAX_PHOTOS-photos.length-pendingPhotos;
@@ -749,7 +767,7 @@ if(images.length>room)photoMsg("That's the maximum of 10 photos — that's plent
 images.slice(0,Math.max(0,room)).forEach(function(f){pendingPhotos++;checkPhoto(f,function(p){pendingPhotos--;if(photos.length<MAX_PHOTOS)photos.push(p);renderPhotos();update()})});
 renderPhotos();
 }
-/* renderPhotos — Render photo thumbnails, remove controls, and the x/8 counter. Side effect: rewrites photo DOM and counter. Returns nothing. */
+/* renderPhotos — Render photo thumbnails, remove controls, and the x/10 counter. Side effect: rewrites photo DOM and counter. Returns nothing. */
 function renderPhotos(){
 $("photoCount").textContent=photos.length+" / "+MAX_PHOTOS+" photos";
 $("photos").innerHTML=photos.map(function(p,i){return '<div class="photo"><img src="'+p.url+'" alt="Your photo '+(i+1)+'"><div class="meta"><div class="st '+p.status+'">'+p.label+'</div><div>'+(p.w?p.w+"×"+p.h:"")+'</div></div><button type="button" data-rm="'+i+'">Remove</button></div>'}).join("");
