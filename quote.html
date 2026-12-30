@@ -167,11 +167,11 @@ html,body{overflow-x:hidden}
 .haz{min-height:44px}
 footer a{display:inline-block;padding:12px 0}
 
-/* Chic theme 2026-12-29: charcoal + off-white, one thin animated RGB hairline only (owner: full RGB too much) */
-:root{--rgb:linear-gradient(90deg,#ff2e63,#ff8a00,#ffe600,#2eff8f,#00d5ff,#7c4dff,#ff2ee6,#ff2e63);--bg:#101012;--panel:#161619;--line:rgba(244,241,234,.14);--txt:#f4f1ea;--mut:#a8a49b}
-@keyframes rgbFlow{to{background-position:300% 50%}}
+/* Chic theme 2026-12-29: charcoal + off-white, one thin animated navy/green brand hairline only (owner: full RGB too much) */
+:root{--brand-gradient:linear-gradient(90deg,#082d40,#80bf00,#082d40);--bg:#101012;--panel:#161619;--line:rgba(244,241,234,.14);--txt:#f4f1ea;--mut:#a8a49b}
+@keyframes brandFlow{to{background-position:300% 50%}}
 body{background:var(--bg);color:var(--txt)}
-header{background:rgba(16,16,18,.96);border-bottom:1px solid transparent;background-image:linear-gradient(rgba(16,16,18,.96),rgba(16,16,18,.96)),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:rgbFlow 14s linear infinite}
+header{background:rgba(16,16,18,.96);border-bottom:1px solid transparent;background-image:linear-gradient(rgba(16,16,18,.96),rgba(16,16,18,.96)),var(--brand-gradient);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%;animation:brandFlow 14s linear infinite}
 .logo svg{border:1px solid var(--line);border-radius:8px}
 .logo svg rect{fill:transparent}
 .logo svg polygon{fill:var(--txt)}
@@ -239,14 +239,14 @@ select:focus,input:focus{border-color:rgba(244,241,234,.55);box-shadow:none;outl
 .missing{color:#d8b98a}
 .quote .terms{color:var(--mut)}
 .beat{border:1px solid var(--line);color:var(--mut);font-weight:600}
-.quote .btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#101012;border:none;box-shadow:none;font-weight:700;animation:rgbFlow 14s linear infinite}
+.quote .btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--brand-gradient);background-size:100% calc(100% - 2px),300% 100%;color:#101012;border:none;box-shadow:none;font-weight:700;animation:brandFlow 14s linear infinite}
 .quote .btn:hover{filter:brightness(1.06)}
 @media(max-width:960px){.mbar{background:rgba(16,16,18,.97);border-top:1px solid var(--line)}.mbar .sub{color:var(--mut)}.mbar a{background:var(--txt);color:#101012;font-weight:700}}
 
-/* Light premium chic 2026-12-29: ivory bg, charcoal text, thin RGB hairline ONLY */
+/* Light premium chic 2026-12-29: ivory bg, charcoal text, thin navy/green brand hairline ONLY */
 :root{--bg:#f7f4ec;--panel:#fffdf8;--line:rgba(28,28,26,.15);--txt:#1c1c1a;--mut:#6f6a5f;--ink:#1c1c1a;--paper:#f7f4ec;--grey:#6f6a5f}
 body{background:var(--bg);color:var(--txt)}
-header{background:rgba(247,244,236,.97);color:var(--txt);border-bottom:2px solid transparent;background-image:linear-gradient(rgba(247,244,236,.97),rgba(247,244,236,.97)),var(--rgb);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%}
+header{background:rgba(247,244,236,.97);color:var(--txt);border-bottom:2px solid transparent;background-image:linear-gradient(rgba(247,244,236,.97),rgba(247,244,236,.97)),var(--brand-gradient);background-origin:border-box;background-clip:padding-box,border-box;background-size:auto,300% 100%}
 .logo svg{border:1px solid var(--line);background:var(--panel)}
 .logo svg rect{fill:transparent}
 .logo svg polygon{fill:var(--txt)}
@@ -298,7 +298,7 @@ select:focus,input:focus{border-color:rgba(28,28,26,.55);outline:none;box-shadow
 .sel-list{color:var(--mut)} .sel-list b{color:var(--txt)}
 .missing{color:#9a4a00} .quote .terms{color:var(--mut)}
 .beat{border:1px solid var(--line);color:var(--mut)}
-.quote .btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--rgb);background-size:100% calc(100% - 2px),300% 100%;color:#f7f4ec;border:none;box-shadow:none}
+.quote .btn{background:linear-gradient(var(--txt),var(--txt)) top/100% calc(100% - 2px) no-repeat,var(--brand-gradient);background-size:100% calc(100% - 2px),300% 100%;color:#f7f4ec;border:none;box-shadow:none}
 .quote .btn:hover{filter:brightness(1.15)}
 @media(max-width:960px){.mbar{background:rgba(247,244,236,.98);color:var(--txt);border-top:1px solid var(--line)}.mbar .sub{color:var(--mut)}.mbar a{background:var(--txt);color:#f7f4ec}}
 .sendbox{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.45)}
