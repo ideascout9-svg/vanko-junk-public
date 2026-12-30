@@ -525,20 +525,20 @@ header{background:rgba(251,246,236,.96);box-shadow:0 10px 34px rgba(15,47,68,.07
 .hbar{padding-top:12px;padding-bottom:12px}
 header .logo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:7px 14px;box-shadow:0 8px 24px rgba(15,47,68,.06);display:inline-flex}
 .logo-img{height:46px}
-header .mail{background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;color:var(--navy);text-decoration:none}
+/* Owner request 2026-12-30: no quote@ email pill in the top header —
+   it crowded the bar; both emails stay in the footer and menu. */
 .menu-btn{padding:11px 18px;font-weight:800;box-shadow:0 8px 24px rgba(15,47,68,.06)}
-@media(max-width:640px){header .logo{padding:5px 10px;border-radius:14px}.logo-img{height:38px}header .mail{display:none}}
+@media(max-width:640px){header .logo{padding:5px 10px;border-radius:14px}.logo-img{height:38px}}
 </style>
 </head>
-<!-- ===== PAGE BODY: header (logo, quote email, menu; Facebook is footer-only
-     so the top stays focused on getting a quote), three quote steps,
+<!-- ===== PAGE BODY: header (logo + menu only; no email pill on top per
+     owner 2026-12-30, Facebook is footer-only), three quote steps,
      live price panel, footer (both quote@ and info@ emails + Facebook). ===== -->
 <body>
 <div class="rgb" aria-hidden="true"></div>
 <header><div class="wrap hbar">
 <a class="logo" href="./" aria-label="VANKO JUNK home"><img class="logo-img" src="logo.png" alt="VANKO JUNK junk removal logo" width="600" height="314"></a>
 <div class="right">
-<a class="mail" href="mailto:quote@vankojunk.ca">quote@vankojunk.ca</a>
 <div class="menu-wrap" id="navMenu">
 <button class="menu-btn" id="navBtn" aria-haspopup="true" aria-expanded="false">Menu
 <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
