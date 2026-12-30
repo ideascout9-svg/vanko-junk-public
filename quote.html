@@ -643,6 +643,7 @@ var FORMSUBMIT_ENDPOINT="https://formsubmit.co/quote@vankojunk.ca";
    which stores the quote+photos and emails owner + customer from our domain.
    FormSubmit code below is retained only as a dormant fallback if this is emptied. */
 var OWN_QUOTE_ENDPOINT="https://api.vankojunk.ca/api/quote";
+function quoteSource(){try{var u=new URLSearchParams(location.search);var src=u.get("utm_source")||u.get("source")||u.get("ref")||"";if(src){sessionStorage.setItem("vj_source",src)}else{src=sessionStorage.getItem("vj_source")||""}if(!src&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)src=h}return (src||"direct").slice(0,80)}catch(e){return "direct"}}
 var sentKey="",sending=false;
 function sendStatus(msg,isErr){var el=$("qSendStatus");el.hidden=!msg;el.textContent=msg||"";el.className="sendstatus"+(isErr?" err":"")}
 function prepareFile(photo,cb){
@@ -673,7 +674,7 @@ prepareFile(photos[i++],function(f){if(f)files.push(f);next()});
 function fail(msg){sending=false;btn.disabled=false;update();sendStatus(msg,true)}
 function post(){
 var total=files.reduce(function(a,f){return a+f.size},0);
-if(total>10*1024*1024){fail("Your photos are over the 10 MB sending limit. Remove a photo, or use one of the options below and attach them there.");return}
+if(total>10*1024*1024){fail("Your photos are over the 10 MB sending limit. Remove a photo and try again.");return}
 var nextUrl=(location.protocol==="http:"||location.protocol==="https:")?location.origin+location.pathname+"?sent=1":"https://vankojunk.ca/quote.html?sent=1";
 var fields={
 _subject:t.subject,_cc:q.email,_replyto:q.email,_template:"table",_captcha:"false",_next:nextUrl,
@@ -685,7 +686,8 @@ items:q.names.map(function(n){return n+" x "+ITEMS[n].qty}).join(", "),
 price_status:q.firm?"FIRM PRICE - LOCKED":(q.hazards.length?"MANUAL REVIEW - HAZARD":(q.manual.length?"ESTIMATE - MANUAL REVIEW ITEM":"ESTIMATE - ALMOST FIRM")),
 total:money2(q.total),quote_code:key,
 hazards:q.hazards.join(", "),manual_review_items:q.manual.join(", "),
-message:t.body
+message:t.body+"\nSource: "+quoteSource(),
+source:quoteSource()
 };
 if(OWN_QUOTE_ENDPOINT){
   var fd=new FormData();
@@ -695,8 +697,8 @@ if(OWN_QUOTE_ENDPOINT){
     sending=false;
     if(d&&d.ok){sentKey=key;update();
       sendStatus("✓ Quote sent — thank you! A copy is on its way to "+q.email+". We'll reply from quote@vankojunk.ca to confirm your booking. The $50 deposit is only due after you accept the firm price.");
-    }else{fail("We couldn't send your quote just now. Please use one of the options below — your quote details are ready to go.")}
-  }).catch(function(){fail("We couldn't send your quote just now. Please use one of the options below — your quote details are ready to go.")});
+    }else{fail("We couldn't send your quote just now. Please try again in a moment, or email quote@vankojunk.ca.")}
+  }).catch(function(){fail("We couldn't send your quote just now. Please try again in a moment, or email quote@vankojunk.ca.")});
   return;
 }
 var frame=$("vankoSubmitFrame");
@@ -715,7 +717,7 @@ document.body.appendChild(form);
 var done=false;
 var timer=setTimeout(function(){
 if(done)return;done=true;
-fail("We couldn't confirm the send from here. If you don't get your copy by email in a few minutes, please use one of the options below — your quote details are ready to go.");
+fail("We couldn't confirm the send from here. If you don't get your copy by email in a few minutes, please email quote@vankojunk.ca.");
 },20000);
 frame.onload=function(){
 if(done||!sending)return;
@@ -781,5 +783,6 @@ sendStatus("✓ Quote sent — thank you! A copy is on its way to your email. We
 if(history.replaceState)history.replaceState(null,"",location.pathname+location.hash);
 }
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a383b804e5c7468780e80f7e6747bf55"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
