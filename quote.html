@@ -448,6 +448,9 @@ header{background:rgba(251,246,236,.94);backdrop-filter:blur(12px);border-bottom
 .drop .big{color:var(--navy);text-transform:none}
 .confirm{background:var(--paper);border:1px solid var(--line);border-radius:16px}
 .confirm input{accent-color:var(--green)}
+/* Photo counter + limit message: shows x/8 and a friendly note when the 8-photo cap is hit. */
+.photo-count{margin-top:12px;font-weight:700;color:var(--navy);font-size:14px}
+.photo-msg{margin-top:6px;color:var(--green-dark);font-weight:600;font-size:14px}
 label.f{color:var(--navy);text-transform:none;letter-spacing:0;font-size:14px}
 select,input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number]{background:#fff;border:1px solid #cfc4ab;border-radius:14px;padding:14px}
 select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(111,174,22,.18)}
@@ -510,15 +513,17 @@ footer a{color:var(--navy)}
 
 <!-- ===== Section ===== -->
 <section class="step" aria-labelledby="s2">
-<div class="step-h"><div class="num">2</div><div class="step-copy"><h3 id="s2">Add photos</h3><p>One clear, well-lit photo of everything is enough. We check clarity right here.</p></div></div>
-<div class="drop" id="drop" tabindex="0" role="button" aria-label="Add photos">
+<div class="step-h"><div class="num">2</div><div class="step-copy"><h3 id="s2">Add photos</h3><p>Add up to 8 photos. Show every item you selected — one wide photo of everything, plus close-ups if needed. Your firm price covers only the items in your photos and selection.</p></div></div>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Add up to 8 photos">
 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
 <div class="big">Tap to add photos</div>
-<p>or drag them here · nothing is uploaded until you send</p>
+<p>Up to 8 photos · or drag them here · nothing is uploaded until you send</p>
 </div>
 <input type="file" id="file" accept="image/*" multiple hidden>
+<div class="photo-count" id="photoCount" aria-live="polite">0 / 8 photos</div>
+<div class="photo-msg" id="photoMsg" aria-live="polite" hidden></div>
 <div class="photos" id="photos"></div>
-<label class="confirm"><input type="checkbox" id="confirm"><span>Everything is in the photos and my selection is complete.</span></label>
+<label class="confirm"><input type="checkbox" id="confirm"><span>Every item I selected is shown in my photos, and my selection is complete. I understand my firm price covers only these items.</span></label>
 </section>
 
 <!-- ===== Section ===== -->
@@ -644,7 +649,9 @@ Array.prototype.forEach.call($("panel").querySelectorAll("[data-inc]"),function(
 Array.prototype.forEach.call($("panel").querySelectorAll("[data-dec]"),function(b){b.addEventListener("click",function(){ITEMS[b.dataset.dec].qty=Math.max(0,ITEMS[b.dataset.dec].qty-1);renderTabs();renderPanel();update()})});
 if(anim){var p=$("panel");p.classList.remove("anim");void p.offsetWidth;p.classList.add("anim")}
 }
-var photos=[];
+/* Photo state: accepted photos plus in-flight checks, capped at MAX_PHOTOS (matches the quote worker). */
+var photos=[],pendingPhotos=0;
+var MAX_PHOTOS=8;
 /* checkPhoto — Validate/compress one photo before accepting it. Inputs: File, callback. Output: callback(photo object or error state). Side effect: reads image via browser APIs. */
 function checkPhoto(file,cb){
 var url=URL.createObjectURL(file),img=new Image();
@@ -668,12 +675,21 @@ cb({name:file.name,file:file,url:url,w:w,h:h,status:status,label:label});
 img.onerror=function(){cb({name:file.name,file:file,url:url,w:0,h:0,status:"bad",label:"Couldn't read this file"})};
 img.src=url;
 }
-/* addFiles — Accept image files from picker/drop. Input: FileList. Side effects: validates each, appends to photos, re-renders, updates quote. Returns nothing. */
-function addFiles(list){Array.prototype.forEach.call(list,function(f){if(!/^image\//.test(f.type))return;checkPhoto(f,function(p){photos.push(p);renderPhotos();update()})})}
-/* renderPhotos — Render photo thumbnails + remove controls. Side effect: rewrites photo DOM. Returns nothing. */
+/* photoMsg — Show or clear the friendly photo-limit message. Input: text (empty hides). Side effect: updates message element. Returns nothing. */
+function photoMsg(msg){var el=$("photoMsg");el.hidden=!msg;el.textContent=msg||""}
+/* addFiles — Accept image files from picker/drop, enforcing the 8-photo cap (counting in-flight checks so a 9th photo is blocked). Input: FileList. Side effects: validates each accepted file, appends to photos, re-renders, updates quote, shows limit message when full. Returns nothing. */
+function addFiles(list){
+var images=Array.prototype.filter.call(list,function(f){return /^image\//.test(f.type)});
+var room=MAX_PHOTOS-photos.length-pendingPhotos;
+if(images.length>room)photoMsg("That's the maximum of 8 photos — that's plenty. Remove one if you want to swap it.");else photoMsg("");
+images.slice(0,Math.max(0,room)).forEach(function(f){pendingPhotos++;checkPhoto(f,function(p){pendingPhotos--;if(photos.length<MAX_PHOTOS)photos.push(p);renderPhotos();update()})});
+renderPhotos();
+}
+/* renderPhotos — Render photo thumbnails, remove controls, and the x/8 counter. Side effect: rewrites photo DOM and counter. Returns nothing. */
 function renderPhotos(){
+$("photoCount").textContent=photos.length+" / "+MAX_PHOTOS+" photos";
 $("photos").innerHTML=photos.map(function(p,i){return '<div class="photo"><img src="'+p.url+'" alt="Your photo '+(i+1)+'"><div class="meta"><div class="st '+p.status+'">'+p.label+'</div><div>'+(p.w?p.w+"×"+p.h:"")+'</div></div><button type="button" data-rm="'+i+'">Remove</button></div>'}).join("");
-Array.prototype.forEach.call($("photos").querySelectorAll("[data-rm]"),function(b){b.addEventListener("click",function(){photos.splice(+b.dataset.rm,1);renderPhotos();update()})});
+Array.prototype.forEach.call($("photos").querySelectorAll("[data-rm]"),function(b){b.addEventListener("click",function(){photos.splice(+b.dataset.rm,1);photoMsg("");renderPhotos();update()})});
 }
 $("drop").addEventListener("click",function(){$("file").click()});
 $("drop").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}});
