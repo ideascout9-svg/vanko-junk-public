@@ -473,19 +473,6 @@ body,button,input,select,textarea{font-family:"Manrope",-apple-system,BlinkMacSy
 <div class="missing" id="qMissing"></div>
 <button class="btn yellow" id="qBtn" disabled>Send my quote</button>
 <div class="sendstatus" id="qSendStatus" role="status" hidden></div>
-<div class="sendbox" id="sendBox">
-<h4>Send it your way</h4>
-<p>The button above sends your quote <b>and photos</b> straight to us, with a copy to your email. Prefer your own app? These options can't attach photos automatically — tap <b>Attach</b> in Gmail / your email app and add the same photos before pressing Send.</p>
-<div class="sendgrid">
-<button type="button" id="sendGmail" disabled>Open Gmail</button>
-<button type="button" id="sendCopy" disabled>Copy quote</button>
-<button type="button" id="sendDownload" disabled>Download quote</button>
-<button type="button" id="sendShare" disabled>Share…</button>
-<button type="button" id="sendWhatsApp" disabled>WhatsApp</button>
-<button type="button" id="sendSms" disabled>Text message</button>
-</div>
-<p class="sendnote" id="sendNote">No email app? Copy or download the quote, then send it to quote@vankojunk.ca with your photos attached.</p>
-</div>
 <p class="terms">A $50 deposit holds your spot only after you accept the firm price — deducted from the total, refundable until 48 hours before. The rest is paid after the job, by card or e-transfer. Quote valid 7 days.</p>
 <div class="beat">Lower written quote? We beat it by 10%.</div>
 </div>
@@ -742,30 +729,6 @@ form.submit();
 setTimeout(function(){if(form.parentNode&&done)form.remove()},21000);
 }
 }
-function sendNote(msg){$("sendNote").textContent=msg}
-function currentQuote(){var q=compute();return q.names.length?q:null}
-function wireSend(){
-$("sendGmail").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
-var u="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("quote@vankojunk.ca")+(q.emailValid?"&cc="+encodeURIComponent(q.email):"")+"&su="+encodeURIComponent(t.subject)+"&body="+encodeURIComponent(t.body);
-window.open(u,"_blank","noopener");sendNote("Gmail opened. Attach your photos there, then press Send.")};
-$("sendCopy").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);var text="To: quote@vankojunk.ca\nSubject: "+t.subject+"\n\n"+t.body;
-function done(){sendNote("Quote copied. Paste it into any email to quote@vankojunk.ca and attach your photos.")}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
-function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){sendNote("Copy failed — use Download quote instead.")}ta.remove()}};
-$("sendDownload").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
-var blob=new Blob(["To: quote@vankojunk.ca\nSubject: "+t.subject+"\n\n"+t.body],{type:"text/plain"});
-var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vanko-junk-quote.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-sendNote("Quote downloaded. Email it to quote@vankojunk.ca with your photos attached.")};
-$("sendWhatsApp").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
-window.open("https://wa.me/?text="+encodeURIComponent(t.subject+"\n\n"+t.body),"_blank","noopener");
-sendNote("WhatsApp opened — pick the chat, then attach your photos in WhatsApp.")};
-$("sendSms").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
-window.location.href="sms:?&body="+encodeURIComponent(t.subject+"\n\n"+t.body)};
-$("sendShare").onclick=function(){var q=currentQuote();if(!q)return;var t=quoteText(q,q.firm);
-var data={title:t.subject,text:t.subject+"\n\n"+t.body};
-if(navigator.share){navigator.share(data).catch(function(){})}else{$("sendCopy").click()}};
-}
-wireSend();
 function update(){
 var q=compute(),st=$("qStatus"),amt=$("qAmount"),btn=$("qBtn");
 $("qSel").innerHTML=q.names.length?q.names.map(function(n){return "<b>"+n+"</b>"+(ITEMS[n].qty>1?" × "+ITEMS[n].qty:"")}).join("<br>"):"Nothing selected yet.";
@@ -780,7 +743,6 @@ rows+='<div class="tot"><span>Total</span><span>'+money2(q.total)+"</span></div>
 }
 $("qLines").innerHTML=rows;
 btn.disabled=!q.names.length;
-["sendGmail","sendCopy","sendDownload","sendShare","sendWhatsApp","sendSms"].forEach(function(id){$(id).disabled=!q.names.length});
 if(q.hazards.length){
 st.className="status block";st.textContent="Manual review — hazardous items";
 amt.innerHTML=q.subtotal?money(q.subtotal)+"<small> est.</small>":"$0";
