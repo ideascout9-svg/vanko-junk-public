@@ -305,6 +305,9 @@ select:focus,input:focus{border-color:rgba(28,28,26,.55);outline:none;box-shadow
 .sendbox h4{margin:0 0 6px;font-size:15px}.sendbox p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:var(--mut)}
 .sendgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sendgrid button,.sendgrid a{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);font:700 14px var(--sans);text-decoration:none;cursor:pointer}
 .sendgrid button:disabled{opacity:.45;cursor:not-allowed}.sendnote{font-size:12.5px!important;margin-top:10px!important}
+.sendstatus{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;background:rgba(12,107,52,.07);color:var(--txt)}
+.sendstatus.err{background:rgba(161,18,18,.06)}
+.sendstatus[hidden]{display:none}
 
 /* smaller premium type scale */
 body{font-size:15px}
@@ -408,10 +411,11 @@ h1{font-size:clamp(34px,5vw,58px)!important;line-height:1.05}
 <div class="sel-list" id="qSel">Nothing selected yet.</div>
 <div class="lines" id="qLines"></div>
 <div class="missing" id="qMissing"></div>
-<button class="btn yellow" id="qBtn" disabled>Email my quote</button>
+<button class="btn yellow" id="qBtn" disabled>Send my quote</button>
+<div class="sendstatus" id="qSendStatus" role="status" hidden></div>
 <div class="sendbox" id="sendBox">
 <h4>Send it your way</h4>
-<p><b>Important:</b> links cannot attach your photos automatically. In Gmail / your email app, tap <b>Attach</b> and add the same photos you picked above before pressing Send.</p>
+<p>The button above sends your quote <b>and photos</b> straight to us, with a copy to your email. Prefer your own app? These options can't attach photos automatically — tap <b>Attach</b> in Gmail / your email app and add the same photos before pressing Send.</p>
 <div class="sendgrid">
 <button type="button" id="sendGmail" disabled>Open Gmail</button>
 <button type="button" id="sendCopy" disabled>Copy quote</button>
@@ -505,7 +509,7 @@ img.onload=function(){
 var w=img.naturalWidth,h=img.naturalHeight,scale=Math.min(1,320/Math.max(w,h));
 var cv=document.createElement("canvas");cv.width=Math.max(2,Math.round(w*scale));cv.height=Math.max(2,Math.round(h*scale));
 var ctx=cv.getContext("2d");ctx.drawImage(img,0,0,cv.width,cv.height);
-var data;try{data=ctx.getImageData(0,0,cv.width,cv.height).data}catch(e){cb({name:file.name,url:url,w:w,h:h,status:"warn",label:"Couldn't check — we'll review it"});return}
+var data;try{data=ctx.getImageData(0,0,cv.width,cv.height).data}catch(e){cb({name:file.name,file:file,url:url,w:w,h:h,status:"warn",label:"Couldn't check — we'll review it"});return}
 var lum=[],sum=0;
 for(var i=0;i<data.length;i+=4){var l=0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2];lum.push(l);sum+=l}
 var mean=sum/lum.length,grad=0,gn=0,W=cv.width;
@@ -516,9 +520,9 @@ else if(mean<52){status="bad";label="Too dark — add light"}
 else if(mean>242){status="warn";label="Very bright — check glare"}
 else if(sharp<3.2){status="bad";label="Looks blurry — hold steady"}
 else{status="clear";label="Clear ✓"}
-cb({name:file.name,url:url,w:w,h:h,status:status,label:label});
+cb({name:file.name,file:file,url:url,w:w,h:h,status:status,label:label});
 };
-img.onerror=function(){cb({name:file.name,url:url,w:0,h:0,status:"bad",label:"Couldn't read this file"})};
+img.onerror=function(){cb({name:file.name,file:file,url:url,w:0,h:0,status:"bad",label:"Couldn't read this file"})};
 img.src=url;
 }
 function addFiles(list){Array.prototype.forEach.call(list,function(f){if(!/^image\//.test(f.type))return;checkPhoto(f,function(p){photos.push(p);renderPhotos();update()})})}
@@ -576,11 +580,92 @@ lines.push("Parking: "+($("parking").value||"-")+" · Carry: "+($("carry").value
 lines.push("Preferred date: "+($("date").value||"-")+" · "+($("urgency").value||"-"));
 if(q.hazards.length)lines.push("HAZARD flagged: "+q.hazards.join(", "));
 if(q.manual.length)lines.push("Manual-review items: "+q.manual.join(", "));
-lines.push("","Quote code (for our team): "+quoteCode(q),"","Name: "+($("name").value||"-"),"Mobile: "+($("mobile").value||"-"),"Email: "+(q.email||"-"),"","(Photos attached — please attach the same photos you added on the site. You are cc\u2019d on this email so you keep a copy of your quote.)");
+lines.push("","Quote code (for our team): "+quoteCode(q),"","Name: "+($("name").value||"-"),"Mobile: "+($("mobile").value||"-"),"Email: "+(q.email||"-"),"","(Photos are attached to this submission. If you are sending this yourself from your own email app, please attach the same photos you added on the site. You are cc\u2019d so you keep a copy of your quote.)");
 var subject=(firm?"Booking — firm price "+money2(q.total):"Quote request")+" — VANKO JUNK";
 return{subject:subject,body:lines.join("\n")};
 }
 function mailto(q,firm){var t=quoteText(q,firm);return "mailto:quote@vankojunk.ca?"+(q.emailValid?"cc="+encodeURIComponent(q.email)+"&":"")+"subject="+encodeURIComponent(t.subject)+"&body="+encodeURIComponent(t.body)}
+
+/* Direct one-tap submit via FormSubmit (multipart, photos attached).
+   Classic form POST into a hidden iframe: the AJAX endpoint drops attachments,
+   and a top-level POST would take the customer off the quote page.
+   FormSubmit redirects the iframe to _next (?sent=1) on success, which is
+   same-origin again, so we can detect it and show the success message here. */
+var FORMSUBMIT_ENDPOINT="https://formsubmit.co/quote@vankojunk.ca";
+var sentKey="",sending=false;
+function sendStatus(msg,isErr){var el=$("qSendStatus");el.hidden=!msg;el.textContent=msg||"";el.className="sendstatus"+(isErr?" err":"")}
+function prepareFile(photo,cb){
+var f=photo.file;
+if(!f||f.size<=2*1024*1024){cb(f);return}
+var img=new Image();
+img.onload=function(){
+var scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+var cv=document.createElement("canvas");cv.width=Math.round(img.naturalWidth*scale);cv.height=Math.round(img.naturalHeight*scale);
+try{cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height)}catch(e){cb(f);return}
+if(cv.toBlob){cv.toBlob(function(b){cb(b&&b.size<f.size?new File([b],photo.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}):f)},"image/jpeg",0.82)}else cb(f);
+};
+img.onerror=function(){cb(f)};
+img.src=photo.url;
+}
+function submitQuote(){
+var q=compute();
+if(!q.names.length||sending)return;
+if(!q.emailValid){sendStatus("Add your email above first — we send your copy of the quote there.",true);$("email").focus();return}
+var t=quoteText(q,q.firm),key=quoteCode(q);
+sending=true;var btn=$("qBtn");btn.disabled=true;btn.textContent="Sending…";
+sendStatus("Sending your quote and photos…");
+var files=[],i=0;
+(function next(){
+if(i>=photos.length){post();return}
+prepareFile(photos[i++],function(f){if(f)files.push(f);next()});
+})();
+function fail(msg){sending=false;btn.disabled=false;update();sendStatus(msg,true)}
+function post(){
+var total=files.reduce(function(a,f){return a+f.size},0);
+if(total>10*1024*1024){fail("Your photos are over the 10 MB sending limit. Remove a photo, or use one of the options below and attach them there.");return}
+var frame=$("vankoSubmitFrame");
+if(!frame){frame=document.createElement("iframe");frame.id="vankoSubmitFrame";frame.name="vankoSubmitFrame";frame.hidden=true;frame.title="Quote submission";document.body.appendChild(frame)}
+var form=document.createElement("form");
+form.method="POST";form.action=FORMSUBMIT_ENDPOINT;form.enctype="multipart/form-data";form.target="vankoSubmitFrame";form.style.display="none";
+var nextUrl=(location.protocol==="http:"||location.protocol==="https:")?location.origin+location.pathname+"?sent=1":"https://vankojunk.ca/quote.html?sent=1";
+var fields={
+_subject:t.subject,_cc:q.email,_replyto:q.email,_template:"table",_captcha:"false",_next:nextUrl,
+name:$("name").value.trim(),email:q.email,mobile:$("mobile").value.trim(),
+city:$("city").value,building:$("building").value,floor:$("floor").value,elevator:$("elevator").value,
+stairs_floors:q.stairs,parking:$("parking").value,carry_distance:$("carry").value,
+preferred_date:$("date").value,urgency:$("urgency").value,
+items:q.names.map(function(n){return n+" x "+ITEMS[n].qty}).join(", "),
+price_status:q.firm?"FIRM PRICE - LOCKED":(q.hazards.length?"MANUAL REVIEW - HAZARD":(q.manual.length?"ESTIMATE - MANUAL REVIEW ITEM":"ESTIMATE - ALMOST FIRM")),
+total:money2(q.total),quote_code:key,
+hazards:q.hazards.join(", "),manual_review_items:q.manual.join(", "),
+message:t.body
+};
+Object.keys(fields).forEach(function(k){var inp=document.createElement("input");inp.type="hidden";inp.name=k;inp.value=fields[k];form.appendChild(inp)});
+var honey=document.createElement("input");honey.type="text";honey.name="_honey";honey.style.display="none";form.appendChild(honey);
+try{
+files.forEach(function(f){
+var inp=document.createElement("input");inp.type="file";inp.name="attachment";
+var dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;form.appendChild(inp);
+});
+}catch(e){fail("This browser couldn't attach your photos automatically. Use Open Gmail or Copy quote below and attach the photos there.");return}
+document.body.appendChild(form);
+var done=false;
+var timer=setTimeout(function(){
+if(done)return;done=true;
+fail("We couldn't confirm the send from here. If you don't get your copy by email in a few minutes, please use one of the options below — your quote details are ready to go.");
+},20000);
+frame.onload=function(){
+if(done||!sending)return;
+var href="";try{href=frame.contentWindow.location.href}catch(e){return} /* still on formsubmit.co */
+if(href.indexOf("sent=1")===-1)return;
+done=true;clearTimeout(timer);sending=false;sentKey=key;
+form.remove();update();
+sendStatus("✓ Quote sent — thank you! A copy is on its way to "+q.email+". We'll reply from quote@vankojunk.ca to confirm your booking. The $50 deposit is only due after you accept the firm price.");
+};
+form.submit();
+setTimeout(function(){if(form.parentNode&&done)form.remove()},21000);
+}
+}
 function sendNote(msg){$("sendNote").textContent=msg}
 function currentQuote(){var q=compute();return q.names.length?q:null}
 function wireSend(){
@@ -624,26 +709,27 @@ if(q.hazards.length){
 st.className="status block";st.textContent="Manual review — hazardous items";
 amt.innerHTML=q.subtotal?money(q.subtotal)+"<small> est.</small>":"$0";
 $("qMissing").textContent="We can't price "+q.hazards.join(", ").toLowerCase()+" instantly. Send the details and photos — we'll review and reply with next steps. Never mix asbestos into a load.";
-btn.textContent="Email for manual review";
+btn.textContent="Send for manual review";
 }else if(q.firm){
 st.className="status firm";st.textContent="✓ Firm price — locked";
 amt.innerHTML=money2(q.total);
 $("qMissing").textContent="Clear photo + complete selection. This price covers exactly the items listed, carried out from inside. Valid 7 days.";
-btn.textContent="Email my quote — $50 deposit to book";
+btn.textContent="Send my quote — $50 deposit to book";
 }else if(q.manual.length){
 st.className="status est";st.textContent="Estimate — manual review item";
 amt.innerHTML=money(q.subtotal*0.85)+"–"+money(q.subtotal*1.15)+"";
 $("qMissing").textContent=q.manual.join(", ")+" is priced by weight/volume. Send your photos and we confirm one firm price before booking — no surprises.";
-btn.textContent="Email photos for firm price";
+btn.textContent="Send photos for firm price";
 }else if(q.names.length){
 st.className="status est";st.textContent="Estimate — almost firm";
 amt.innerHTML=money(q.subtotal)+"";
 $("qMissing").textContent="To lock this price instantly: "+q.missing.join(", ")+".";
-btn.textContent="Email photos for firm price";
+btn.textContent="Send photos for firm price";
 }else{
-st.className="status wait";st.textContent="Pick items to start";amt.textContent="$0";$("qMissing").textContent="";btn.textContent="Email my quote";
+st.className="status wait";st.textContent="Pick items to start";amt.textContent="$0";$("qMissing").textContent="";btn.textContent="Send my quote";
 }
-btn.onclick=function(){if(q.names.length)window.location.href=mailto(q,q.firm)};
+btn.onclick=submitQuote;
+if(sentKey&&q.names.length&&quoteCode(q)===sentKey){btn.disabled=true;btn.textContent="✓ Quote sent"}
 $("mAmt").textContent=q.firm?money2(q.total):(q.subtotal?money(q.subtotal):"$0");
 $("mSub").textContent=q.firm?"Firm price ✓":(q.count?q.count+" item(s) · estimate":"Your quote");
 return q;
@@ -652,6 +738,10 @@ return q;
 $("elevator").addEventListener("change",function(){var no=$("elevator").value==="no";$("stairsWrap").hidden=!no;if(no){var f=parseInt($("floor").value)||0;$("stairs").value=Math.max(1,f-1||1)}update()});
 Array.prototype.forEach.call($("hazards").querySelectorAll("input"),function(i){i.addEventListener("change",function(){i.closest(".haz").classList.toggle("on",i.checked);update()})});
 renderTabs();renderPanel();update();
+if(/[?&]sent=1(&|$)/.test(location.search)&&window===window.top){
+sendStatus("✓ Quote sent — thank you! A copy is on its way to your email. We'll reply from quote@vankojunk.ca to confirm your booking. The $50 deposit is only due after you accept the firm price.");
+if(history.replaceState)history.replaceState(null,"",location.pathname+location.hash);
+}
 </script>
 </body>
 </html>
