@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /tool
+Disallow: /tool.html
+Disallow: /app
+Disallow: /app.html
+Disallow: /review
+Disallow: /review.html
+
+Sitemap: https://vankojunk.ca/sitemap.xml
