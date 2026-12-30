@@ -276,22 +276,26 @@ header{background:rgba(251,246,236,.96);box-shadow:0 10px 34px rgba(15,47,68,.07
 .navlinks a:hover{background:#eef6df;color:var(--green-dark)}
 .nav .btn-sm{padding:13px 22px;box-shadow:0 12px 28px rgba(111,174,22,.30)}
 @media(max-width:640px){.nav{padding:10px 0}.nav>a:first-child{padding:5px 10px;border-radius:14px}.logo{height:38px}.nav .btn-sm{padding:11px 16px}}
-/* Example job photo: real licensed stock photo, clearly labelled as an
-   example only (not VANKO work), with the flat example price. */
+/* Example items gallery: real licensed stock photos of the items
+   themselves, each labelled as an example only (not VANKO work),
+   with the flat example price for that single item. Desktop shows a
+   clean grid; mobile becomes a swipeable row of cards. */
 .example{background:var(--cream)}
-.example-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:stretch}
-.example-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);min-height:420px;background:#ddd}
-.example-photo img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
-.example-badge{position:absolute;left:18px;top:18px;background:rgba(15,47,68,.92);color:#fff;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:900;padding:9px 14px;border-radius:999px}
-.example-credit{position:absolute;left:18px;bottom:16px;background:rgba(255,253,248,.92);color:var(--navy);font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px}
-.example-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:34px;display:flex;flex-direction:column;justify-content:center}
-.example-price{font-family:var(--font-display);font-size:76px;line-height:1;font-weight:900;letter-spacing:-.05em;color:var(--navy);margin:14px 0 4px}
-.example-card p{color:var(--muted);font-size:17px;margin:14px 0 0}
-.example-list{list-style:none;padding:0;margin:24px 0}
-.example-list li{padding:9px 0 9px 28px;position:relative;border-top:1px solid var(--line);font-weight:650;color:#2c333c}
-.example-list li::before{content:"✓";position:absolute;left:0;color:var(--green-dark);font-weight:900}
-@media(max-width:900px){.example-grid{grid-template-columns:1fr}.example-photo{min-height:340px}}
-@media(max-width:640px){.example-photo{min-height:280px}.example-card{padding:26px}.example-price{font-size:62px}}
+.example-items{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.example-item{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+.example-item .ph{position:relative;aspect-ratio:4/3;background:#ddd}
+.example-item img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.example-badge{position:absolute;left:12px;top:12px;background:rgba(15,47,68,.92);color:#fff;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;padding:6px 10px;border-radius:999px}
+.example-item figcaption{padding:16px 18px 18px}
+.example-item h3{margin:0;font-size:19px;color:var(--navy)}
+.example-item .price{font-family:var(--font-display);font-size:34px;font-weight:900;letter-spacing:-.04em;color:var(--navy);margin:6px 0 2px}
+.example-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.example-combo{margin-top:22px;background:var(--navy);color:#fff;border-radius:24px;padding:26px 30px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.example-combo h3{margin:0;font-size:22px}
+.example-combo p{margin:4px 0 0;color:#cfe0ea;font-size:15px}
+.example-combo .total{font-family:var(--font-display);font-size:52px;font-weight:900;letter-spacing:-.04em}
+@media(max-width:1000px){.example-items{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.example-items{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}.example-item{flex:0 0 78%;scroll-snap-align:start}.example-combo{padding:22px}.example-combo .total{font-size:44px}}
 
 /* Safety: never allow horizontal page overflow on small screens. */
 html,body{overflow-x:hidden}
@@ -422,34 +426,41 @@ html,body{overflow-x:hidden}
 </section>
 
 
-<!-- EXAMPLE JOB: real licensed stock photo, clearly labelled example only
-     (not VANKO work), showing how one sofa prices at the $99 flat tier. -->
+<!-- EXAMPLE ITEMS: real licensed stock photos of the items themselves,
+     clearly labelled example only (not VANKO work), each with its flat
+     single-item example price; mattress shows the +$39 disposal add-on. -->
 <section class="example" id="example">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Example job</p>
-      <h2>One sofa out. One flat price.</h2>
-      <p>This is an example photo — not our crew and not a past Vanko job. It shows the kind of photo that gets you a firm price.</p>
+      <p class="eyebrow">Example items</p>
+      <h2>Send a photo of the item. Get its flat price.</h2>
+      <p>These are example photos of the items themselves — not our crew and not past Vanko jobs. This is the kind of photo that gets you a firm price.</p>
     </div>
-    <div class="example-grid">
-      <figure class="example-photo">
-        <img src="example-sofa.jpg" alt="Example photo of two people lifting a wrapped sofa in a living room" width="1125" height="750" loading="lazy">
-        <span class="example-badge">Example photo</span>
-        <figcaption class="example-credit">Real stock photo · Blue Bird / Pexels</figcaption>
+    <div class="example-items">
+      <figure class="example-item">
+        <div class="ph"><img src="example-mattress.jpg" alt="Example photo of a mattress corner" width="640" height="480" loading="lazy" style="object-position:right center"><span class="example-badge">Example photo</span></div>
+        <figcaption><h3>Mattress</h3><div class="price">$138</div><p>One mattress on its own: $99 base + $39 mattress disposal. Added to another item, it is just +$39.</p></figcaption>
       </figure>
-      <article class="example-card">
-        <p class="eyebrow">Example price</p>
-        <h3>Single large item</h3>
-        <div class="example-price">$99</div>
-        <p>One sofa, carried out from inside and hauled away. The price is locked from your photo before we arrive.</p>
-        <ul class="example-list">
-          <li>Carried out from inside</li>
-          <li>Haul-away included</li>
-          <li>Sweep before we leave</li>
-          <li>Pay after the job · no tip ask</li>
-        </ul>
-        <a class="btn btn-green" href="quote">Price my item →</a>
-      </article>
+      <figure class="example-item">
+        <div class="ph"><img src="example-tv.jpg" alt="Example photo of a flat-screen TV on a wall" width="640" height="480" loading="lazy" style="object-position:center"><span class="example-badge">Example photo</span></div>
+        <figcaption><h3>TV</h3><div class="price">$99</div><p>One TV, carried out and hauled away at the single-item flat price.</p></figcaption>
+      </figure>
+      <figure class="example-item">
+        <div class="ph"><img src="example-microwave.jpg" alt="Example photo of a microwave on a kitchen counter" width="640" height="480" loading="lazy" style="object-position:center"><span class="example-badge">Example photo</span></div>
+        <figcaption><h3>Microwave</h3><div class="price">$99</div><p>One microwave picked up from inside at the single-item flat price.</p></figcaption>
+      </figure>
+      <figure class="example-item">
+        <div class="ph"><img src="example-table.jpg" alt="Example photo of a wooden dining table" width="640" height="480" loading="lazy" style="object-position:center"><span class="example-badge">Example photo</span></div>
+        <figcaption><h3>Table</h3><div class="price">$99</div><p>One dining table, carried out and hauled away at the single-item flat price.</p></figcaption>
+      </figure>
+      <figure class="example-item">
+        <div class="ph"><img src="example-sofa.jpg" alt="Example photo of a white sofa" width="640" height="480" loading="lazy" style="object-position:center"><span class="example-badge">Example photo</span></div>
+        <figcaption><h3>Sofa</h3><div class="price">$99</div><p>One sofa, carried out from inside and hauled away at the single-item flat price.</p></figcaption>
+      </figure>
+    </div>
+    <div class="example-combo">
+      <div><h3>All five together?</h3><p>Sofa + TV + microwave + table is a small load ($199), plus mattress disposal (+$39). Locked from your photos before we arrive.</p></div>
+      <div class="total">$238</div>
     </div>
   </div>
 </section>
